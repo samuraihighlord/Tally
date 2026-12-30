@@ -38,10 +38,52 @@ const ui = (k, s = 20, c = "currentColor", w = 1.6) =>
   `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="${c}"
     stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${UI[k] || ""}</svg>`;
 
-/** An item's picture: a photo when the catalogue has one, otherwise its drawing. */
-const pic = (it, size) => it.image
-  ? `<img src="${esc(it.image)}" alt="" loading="lazy">`
-  : icon(it.icon, size, "#8d8898", 1.4);
+/* ---------------------------------------------------------------- pictures
+   An item shows a photo if one exists at assets/products/<id>.<ext>, and its
+   drawing otherwise. Nothing has to be registered: drop a file in that folder
+   named after the item id and it appears. Results are cached, so a missing
+   photo is looked for once per session, not once per render. */
+const EXT = ["webp", "png", "jpg", "jpeg"];
+const imgCache = new Map();          // id -> url, or null when there is no photo
+
+function findPhoto(it){
+  if (it.image) return Promise.resolve(it.image);
+  if (imgCache.has(it.id)) return Promise.resolve(imgCache.get(it.id));
+  return new Promise(resolve => {
+    let n = 0;
+    const next = () => {
+      if (n >= EXT.length){ imgCache.set(it.id, null); return resolve(null); }
+      const url = `assets/products/${it.id}.${EXT[n++]}`;
+      const probe = new Image();
+      probe.onload  = () => { imgCache.set(it.id, url); resolve(url); };
+      probe.onerror = next;
+      probe.src = url;
+    };
+    next();
+  });
+}
+
+/** The drawing, marked so hydratePhotos() can swap a photo in behind it. */
+const pic = (it, size) => {
+  const known = it.image || imgCache.get(it.id);
+  if (known) return `<img src="${esc(known)}" alt="" loading="lazy">`;
+  return `<span data-pic="${esc(it.id)}" data-size="${size}" style="display:contents">${icon(it.icon, size, "#8d8898", 1.4)}</span>`;
+};
+
+/** After a view renders, look for photos and swap them in where they exist. */
+function hydratePhotos(){
+  for (const node of document.querySelectorAll("[data-pic]")){
+    const it = Store.item(node.dataset.pic);
+    if (!it) continue;
+    findPhoto(it).then(url => {
+      if (!url || !node.isConnected) return;
+      const img = document.createElement("img");
+      img.src = url; img.alt = ""; img.loading = "lazy";
+      img.style.cssText = "width:100%;height:100%;object-fit:cover;border-radius:inherit";
+      node.replaceWith(img);
+    });
+  }
+}
 
 /* ------------------------------------------------------------------ toast */
 let toastT;
@@ -78,13 +120,7 @@ function emptyState(mark, title, body, cta){
 
 /* ------------------------------------------------------------------- nav */
 function paintNav(){
-  $("#searchIcon").innerHTML = ui(mode === "agent" ? "spark" : "search", 18, mode === "agent" ? "#b45309" : "#86838f");
-  $("#searchInput").placeholder = mode === "agent"
-    ? "I'm moving into a bare flat with a $1,000 budget…"
-    : "Search for products, categories…";
-  $("#searchWrap").classList.toggle("agent", mode === "agent");
-  $("#modeNormal").setAttribute("aria-pressed", String(mode !== "agent"));
-  $("#modeAgent").setAttribute("aria-pressed", String(mode === "agent"));
+  $("#searchIcon").innerHTML = ui("search", 18, "#86838f");
 
   const n = Shop.notifications().length, f = Shop.state.favourites.length, c = Shop.cart().count;
   $("#navNotif").innerHTML   = ui("bell") + (n ? `<span class="badge">${n}</span>` : "");
@@ -109,14 +145,11 @@ const iconForCat = c => ({ sleep:"bed", kitchen:"pan", cleaning:"spray", storage
   power:"bulb", tech:"laptop", care:"soap", wear:"shirt", study:"notebook", active:"dumbbell" }[c] || "box");
 
 /* ----------------------------------------------------------------- search */
-let mode = "normal";
-function setMode(m){ mode = m; paintNav(); $("#searchInput").focus(); }
-
+/* Products only. The agent has its own panel on the home page, so there is one
+   place to type a product name and one place to describe a budget. */
 function runSearch(){
   const q = $("#searchInput").value.trim();
-  if (!q) return;
-  if (mode === "agent"){ location.hash = "#home"; setTimeout(() => runPlan(q), 40); }
-  else location.hash = "#search/" + encodeURIComponent(q);
+  if (q) location.hash = "#search/" + encodeURIComponent(q);
 }
 
 /* ------------------------------------------------------------------ views */
@@ -235,6 +268,7 @@ function applyFilters(){
     : emptyState("search","Nothing matched","Try a wider price range, or clear the filters.",
         `<button class="primary" id="fclear2">Clear filters</button>`);
   const c = $("#resultCount"); if (c) c.textContent = `${items.length} of ${Store.catalog().items.length} products`;
+  hydratePhotos();
 }
 
 /* ---- product detail ---- */
@@ -568,6 +602,7 @@ function runPlan(text){
         </aside>
       </div>`;
     paintNav();
+    hydratePhotos();
   }, 420);
 }
 
@@ -581,6 +616,7 @@ function route(){
   paintNav();
   window.scrollTo({ top:0, behavior:"smooth" });
   afterRender(name);
+  hydratePhotos();
 }
 
 function afterRender(name){
@@ -668,8 +704,6 @@ document.addEventListener("change", e => {
 });
 
 /* ------------------------------------------------------------------- boot */
-$("#modeNormal").onclick = () => setMode("normal");
-$("#modeAgent").onclick  = () => setMode("agent");
 $("#searchGo").onclick   = runSearch;
 $("#searchInput").addEventListener("keydown", e => { if (e.key === "Enter") runSearch(); });
 $("#navNotif").onclick   = () => location.hash = "#notifications";

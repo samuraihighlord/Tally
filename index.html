@@ -73,13 +73,7 @@ header{position:sticky;top:0;z-index:40;padding:14px 0 10px}
 .searchwrap{flex:1 1 auto;display:flex;align-items:center;gap:8px;min-width:0;background:var(--glass-3);
   border:1px solid var(--edge);border-radius:999px;padding:5px 6px 5px 15px;transition:.2s}
 .searchwrap:focus-within{box-shadow:0 0 0 3px var(--accent-wash);border-color:rgba(212,134,11,.4)}
-.searchwrap.agent{background:linear-gradient(90deg,rgba(212,134,11,.12),var(--glass-3) 46%);border-color:rgba(212,134,11,.4)}
 .searchwrap input{flex:1 1 auto;min-width:0;border:0;background:transparent;font:inherit;color:inherit;outline:none;padding:6px 0}
-.modeswitch{display:flex;background:rgba(22,21,26,.06);border-radius:999px;padding:3px;flex:0 0 auto}
-.modeswitch button{padding:5px 12px;font-size:12.5px;border:0;background:transparent;box-shadow:none;
-  border-radius:999px;color:var(--ink-3);backdrop-filter:none}
-.modeswitch button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
-.modeswitch button:hover{transform:none}
 .navicons{display:flex;align-items:center;gap:3px;flex:0 0 auto}
 .iconbtn{position:relative;width:40px;height:40px;padding:0;justify-content:center;border-radius:50%;
   background:transparent;border-color:transparent}
@@ -215,12 +209,9 @@ details.log ol{margin:0;padding:0 14px 12px 32px;font-family:var(--mono);font-si
 
       <div class="searchwrap" id="searchWrap">
         <span id="searchIcon" aria-hidden="true"></span>
-        <input id="searchInput" type="search" autocomplete="off" aria-label="Search">
-        <div class="modeswitch" role="group" aria-label="Search mode">
-          <button id="modeNormal" aria-pressed="true">Search</button>
-          <button id="modeAgent"  aria-pressed="false">Agent</button>
-        </div>
-        <button class="primary sq" id="searchGo">Go</button>
+        <input id="searchInput" type="search" autocomplete="off" aria-label="Search products"
+               placeholder="Search for products, categories…">
+        <button class="primary sq" id="searchGo">Search</button>
       </div>
 
       <div class="navicons">
