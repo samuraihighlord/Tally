@@ -1,0 +1,73 @@
+{
+  "brand": "Tally",
+  "networks": [
+    {
+      "name": "tally",
+      "front_man": "tally_assistant",
+      "hocon": "./tally.network.json",
+      "description": "Say what you need and what you can spend. Tally splits the budget, fills a basket from this shop, explains its trade-offs, and leaves the checkout to you.",
+      "tags": ["agentified-website"],
+      "sample_queries": [
+        "Moving into a bare flat, 200,000, cooking and sleeping matter most.",
+        "Kitting out a kitchen with 90,000. What would you buy?",
+        "Home office setup for 150,000, I type all day.",
+        "Is the cheap frying pan actually cheaper than the one with a lid?",
+        "I have 60,000 to start training at home. Fill a basket.",
+        "Take the knife block out and put two separate knives in instead."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Tally calls no partner shops yet. Add an origin here before listing its network in an agent's tools."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "tally",
+    "front_man": "tally_assistant",
+    "available": false,
+    "reason": "Static bundle; a public MCP facade needs an application host."
+  },
+  "theme": { "primary": "#b45309" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "tally",
+        "front_man": "tally_assistant",
+        "aliases": ["tally", "tally_assistant"],
+        "url": "tally"
+      }
+    ],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_store_state",
+      "search_products",
+      "compare_value",
+      "add_to_cart",
+      "remove_from_cart",
+      "checkout"
+    ]
+  }
+}
