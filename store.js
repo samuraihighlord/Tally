@@ -175,21 +175,39 @@ export function checkout({ expected_total } = {}) {
 /** Read a plain-language request. Used by zero-key mode; the LLM does better. */
 export function readRequest(text) {
   const t = (text || "").toLowerCase();
-  const m = t.replace(/[,\s]/g, "").match(/(?:₦|ngn|n)?(\d+(?:\.\d+)?)(k|m)?/);
-  let budget = CONFIG?.budget?.default ?? 200000;
-  if (m) {
-    budget = parseFloat(m[1]) * (m[2] === "k" ? 1e3 : m[2] === "m" ? 1e6 : 1);
-    if (budget < 1000) budget *= 1000;
+
+  // Find the budget. Prefer a number that carries a currency symbol or sits next to
+  // a budget word; fall back to the largest number in the sentence. A bare "2" in
+  // "2 bedrooms" must never be read as the budget.
+  const sym = Object.values(CONFIG?.currencies || {}).map(c => c.symbol).join("");
+  const num = "(\\d[\\d,.]*)\\s*([km])?";
+  const patterns = [
+    new RegExp("[" + (sym || "$") .replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "]\\s*" + num),
+    new RegExp(num + "\\s*(?:dollars?|usd|bucks|naira|euros?|pounds?)"),
+    new RegExp("(?:budget|spend|under|up to|max(?:imum)?|around|about)\\s*(?:of\\s*)?[^\\d]{0,4}" + num)
+  ];
+  let budget = null;
+  for (const re of patterns) {
+    const m = t.match(re);
+    if (m) { budget = scale(m[1], m[2]); break; }
   }
+  if (budget == null) {
+    const all = [...t.matchAll(new RegExp(num, "g"))].map(m => scale(m[1], m[2]));
+    if (all.length) budget = Math.max(...all);
+  }
+  const lim = CONFIG?.budget || {};
+  if (budget == null) budget = lim.default ?? 1000;
+  budget = Math.min(Math.max(budget, lim.min ?? 1), lim.max ?? 1e9);
+
   const WORDS = {
     sleep:["sleep","bed","bedroom","mattress","rest"],
     kitchen:["kitchen","cook","cooking","food","meal","eat"],
     cleaning:["clean","cleaning","laundry","wash","tidy"],
-    storage:["storage","store","wardrobe","shelf","clothes away"],
+    storage:["storage","store","wardrobe","shelf"],
     power:["light","lighting","lamp","power","electric","fan"],
     tech:["tech","laptop","computer","gadget","headphone","print"],
     care:["bathroom","toiletries","shave","hygiene","grooming","towel"],
-    wear:["clothes","clothing","wear","shoes","outfit","wardrobe of"],
+    wear:["clothes","clothing","wear","shoes","outfit"],
     study:["study","school","student","desk","office","work","writing"],
     active:["gym","train","training","sport","exercise","fitness","workout","bike"]
   };
@@ -198,12 +216,29 @@ export function readRequest(text) {
   if (furnishing || !picked.length) picked = ["sleep","kitchen","cleaning","storage","power"];
 
   const weights = Object.fromEntries(picked.map(c => [c, 1]));
+  // Check every keyword of a category, not just the first: "I already have a bed"
+  // must drop Sleep even though the word "sleep" never appears.
   for (const c of picked) {
-    if (new RegExp(`${WORDS[c][0]}[^.]{0,40}(matter|most|priority|important)`).test(t)) weights[c] = 2.2;
-    if (new RegExp(`(already have|got)[^.]{0,20}${WORDS[c][0]}`).test(t)) weights[c] = 0;
+    const any = WORDS[c].join("|");
+    if (new RegExp(`(${any})[^.]{0,40}(matter|most|priority|important|focus)`).test(t)) weights[c] = 2.2;
+    if (new RegExp(`(already (have|got)|don'?t need|no need for|skip|without)[^.]{0,25}(${any})`).test(t)) weights[c] = 0;
   }
-  const kept = picked.filter(c => weights[c] > 0);
+  let kept = picked.filter(c => weights[c] > 0);
+  // If the only thing named was then excluded ("no need for a kitchen"), fall back to
+  // the household default minus whatever was ruled out, rather than returning nothing.
+  if (!kept.length) {
+    const base = ["sleep", "kitchen", "cleaning", "storage", "power"].filter(c => weights[c] !== 0);
+    kept = base.length ? base : ["sleep", "kitchen"];
+    for (const c of kept) if (weights[c] == null) weights[c] = 1;
+  }
   return { budget, categories: kept, weights, raw: text };
+}
+
+/** "1,200" -> 1200 ; "2k" -> 2000 ; "1.5m" -> 1500000 */
+function scale(digits, suffix) {
+  const n = parseFloat(String(digits).replace(/,/g, ""));
+  if (!isFinite(n)) return null;
+  return suffix === "k" ? n * 1e3 : suffix === "m" ? n * 1e6 : n;
 }
 
 /**

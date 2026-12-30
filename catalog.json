@@ -49,7 +49,7 @@
    "id": "mattress-foam-q",
    "name": "Queen foam mattress, 15cm",
    "category": "sleep",
-   "price": 38000,
+   "price": 190,
    "icon": "mattress",
    "attrs": {
     "size": "queen",
@@ -60,7 +60,7 @@
    "id": "mattress-ortho-q",
    "name": "Queen orthopaedic mattress, 25cm",
    "category": "sleep",
-   "price": 95000,
+   "price": 475,
    "icon": "mattress",
    "attrs": {
     "size": "queen",
@@ -71,7 +71,7 @@
    "id": "mattress-foam-s",
    "name": "Single foam mattress, 15cm",
    "category": "sleep",
-   "price": 22000,
+   "price": 110,
    "icon": "mattress",
    "attrs": {
     "size": "single",
@@ -82,7 +82,7 @@
    "id": "bedframe-basic-q",
    "name": "Queen bed frame, metal",
    "category": "sleep",
-   "price": 31000,
+   "price": 155,
    "icon": "bed",
    "attrs": {
     "slats_included": false
@@ -96,7 +96,7 @@
    "id": "bedframe-slatted-q",
    "name": "Queen bed frame with sprung slats",
    "category": "sleep",
-   "price": 46500,
+   "price": 230,
    "icon": "bed",
    "attrs": {
     "slats_included": true
@@ -106,14 +106,14 @@
    "id": "slats-q",
    "name": "Queen slat base",
    "category": "sleep",
-   "price": 19000,
+   "price": 95,
    "icon": "bed"
   },
   {
    "id": "pillow-std",
    "name": "Standard pillow",
    "category": "sleep",
-   "price": 3400,
+   "price": 17.0,
    "icon": "pillow",
    "attrs": {
     "pack_size": 1
@@ -123,7 +123,7 @@
    "id": "pillow-pack2",
    "name": "Standard pillows, pack of 2",
    "category": "sleep",
-   "price": 6200,
+   "price": 31,
    "icon": "pillow",
    "attrs": {
     "pack_size": 2
@@ -133,14 +133,14 @@
    "id": "duvet-q",
    "name": "Queen duvet, 4 tog",
    "category": "sleep",
-   "price": 14500,
+   "price": 72,
    "icon": "duvet"
   },
   {
    "id": "sheets-q",
    "name": "Queen sheet set",
    "category": "sleep",
-   "price": 9800,
+   "price": 49,
    "icon": "sheets",
    "attrs": {
     "pieces": 3
@@ -150,7 +150,7 @@
    "id": "sheets-q-premium",
    "name": "Queen sheet set, 400 thread",
    "category": "sleep",
-   "price": 26000,
+   "price": 130,
    "icon": "sheets",
    "attrs": {
     "pieces": 3
@@ -160,14 +160,14 @@
    "id": "mosquito-net",
    "name": "Mosquito net, queen",
    "category": "sleep",
-   "price": 5400,
+   "price": 27,
    "icon": "duvet"
   },
   {
    "id": "pan-20-basic",
    "name": "20cm non-stick frying pan",
    "category": "kitchen",
-   "price": 6500,
+   "price": 32,
    "icon": "pan",
    "attrs": {
     "diameter_cm": 20,
@@ -182,7 +182,7 @@
    "id": "lid-20",
    "name": "20cm glass pan lid",
    "category": "kitchen",
-   "price": 3200,
+   "price": 16.0,
    "icon": "lid",
    "attrs": {
     "diameter_cm": 20
@@ -192,7 +192,7 @@
    "id": "pan-24-lidded",
    "name": "24cm non-stick frying pan with lid",
    "category": "kitchen",
-   "price": 8900,
+   "price": 44,
    "icon": "pan",
    "attrs": {
     "diameter_cm": 24,
@@ -203,7 +203,7 @@
    "id": "pan-28-pro",
    "name": "28cm cast iron skillet",
    "category": "kitchen",
-   "price": 21000,
+   "price": 105,
    "icon": "pan",
    "attrs": {
     "diameter_cm": 28,
@@ -214,7 +214,7 @@
    "id": "kettle-1l",
    "name": "Electric kettle, 1.0 litre",
    "category": "kitchen",
-   "price": 7000,
+   "price": 35,
    "icon": "kettle",
    "attrs": {
     "capacity_l": 1.0
@@ -225,7 +225,7 @@
    "id": "kettle-17l",
    "name": "Electric kettle, 1.7 litre",
    "category": "kitchen",
-   "price": 11500,
+   "price": 58,
    "icon": "kettle",
    "attrs": {
     "capacity_l": 1.7
@@ -235,7 +235,7 @@
    "id": "kettle-filter",
    "name": "Filter kettle, 1.5 litre",
    "category": "kitchen",
-   "price": 13500,
+   "price": 68,
    "icon": "kettle",
    "attrs": {
     "capacity_l": 1.5
@@ -249,7 +249,7 @@
    "id": "filter-cart",
    "name": "Kettle filter cartridge",
    "category": "kitchen",
-   "price": 2800,
+   "price": 14.0,
    "icon": "bottle",
    "attrs": {
     "lasts_months": 1
@@ -259,7 +259,7 @@
    "id": "pot-2l",
    "name": "Saucepan, 2 litre",
    "category": "kitchen",
-   "price": 5200,
+   "price": 26,
    "icon": "pot",
    "attrs": {
     "capacity_l": 2,
@@ -270,7 +270,7 @@
    "id": "pot-4l",
    "name": "Stockpot, 4 litre",
    "category": "kitchen",
-   "price": 8500,
+   "price": 42,
    "icon": "pot",
    "attrs": {
     "capacity_l": 4,
@@ -281,7 +281,7 @@
    "id": "pot-set-4",
    "name": "Pot set, 4 pieces",
    "category": "kitchen",
-   "price": 28000,
+   "price": 140,
    "icon": "pot",
    "attrs": {
     "pieces": 4
@@ -291,21 +291,21 @@
    "id": "knife-chef",
    "name": "Chef's knife, 20cm",
    "category": "kitchen",
-   "price": 5500,
+   "price": 28,
    "icon": "knife"
   },
   {
    "id": "knife-paring",
    "name": "Paring knife, 9cm",
    "category": "kitchen",
-   "price": 3500,
+   "price": 17.5,
    "icon": "knife"
   },
   {
    "id": "knife-block-5",
    "name": "Knife block, 5 pieces",
    "category": "kitchen",
-   "price": 24000,
+   "price": 120,
    "icon": "knife",
    "attrs": {
     "pieces": 5
@@ -315,14 +315,14 @@
    "id": "board-large",
    "name": "Chopping board, large",
    "category": "kitchen",
-   "price": 4100,
+   "price": 20,
    "icon": "board"
   },
   {
    "id": "plates-4",
    "name": "Dinner plates, set of 4",
    "category": "kitchen",
-   "price": 6800,
+   "price": 34,
    "icon": "plate",
    "attrs": {
     "pack_size": 4
@@ -332,7 +332,7 @@
    "id": "plates-8",
    "name": "Dinner plates, set of 8",
    "category": "kitchen",
-   "price": 12400,
+   "price": 62,
    "icon": "plate",
    "attrs": {
     "pack_size": 8
@@ -342,7 +342,7 @@
    "id": "cutlery-16",
    "name": "Cutlery set, 16 pieces",
    "category": "kitchen",
-   "price": 7900,
+   "price": 40,
    "icon": "cutlery",
    "attrs": {
     "serves": 4
@@ -352,7 +352,7 @@
    "id": "mugs-4",
    "name": "Mugs, set of 4",
    "category": "kitchen",
-   "price": 3900,
+   "price": 19.5,
    "icon": "mug",
    "attrs": {
     "pack_size": 4
@@ -362,7 +362,7 @@
    "id": "utensils-5",
    "name": "Cooking utensils, 5 pieces",
    "category": "kitchen",
-   "price": 4600,
+   "price": 23,
    "icon": "utensil",
    "attrs": {
     "pieces": 5
@@ -372,7 +372,7 @@
    "id": "hob-2burner",
    "name": "Tabletop gas hob, 2 burner",
    "category": "kitchen",
-   "price": 23500,
+   "price": 118,
    "icon": "hob",
    "attrs": {
     "burners": 2
@@ -386,14 +386,14 @@
    "id": "gas-cylinder",
    "name": "Gas cylinder with regulator, 6kg",
    "category": "kitchen",
-   "price": 18000,
+   "price": 90,
    "icon": "cylinder"
   },
   {
    "id": "microwave-20l",
    "name": "Microwave, 20 litre",
    "category": "kitchen",
-   "price": 42000,
+   "price": 210,
    "icon": "microwave",
    "attrs": {
     "capacity_l": 20
@@ -403,14 +403,14 @@
    "id": "blender-15l",
    "name": "Blender, 1.5 litre",
    "category": "kitchen",
-   "price": 16800,
+   "price": 84,
    "icon": "blender"
   },
   {
    "id": "detergent-1l",
    "name": "Laundry detergent, 1 litre",
    "category": "cleaning",
-   "price": 2600,
+   "price": 13.0,
    "icon": "bottle",
    "attrs": {
     "volume_l": 1,
@@ -421,7 +421,7 @@
    "id": "detergent-5l",
    "name": "Laundry detergent, 5 litre",
    "category": "cleaning",
-   "price": 9800,
+   "price": 49,
    "icon": "bottle",
    "attrs": {
     "volume_l": 5,
@@ -432,42 +432,42 @@
    "id": "dish-soap",
    "name": "Dish soap, 750ml",
    "category": "cleaning",
-   "price": 1400,
+   "price": 7.0,
    "icon": "bottle"
   },
   {
    "id": "surface-spray",
    "name": "Surface spray, 500ml",
    "category": "cleaning",
-   "price": 1800,
+   "price": 9.0,
    "icon": "spray"
   },
   {
    "id": "bleach-2l",
    "name": "Bleach, 2 litre",
    "category": "cleaning",
-   "price": 2200,
+   "price": 11.0,
    "icon": "bottle"
   },
   {
    "id": "mop-bucket",
    "name": "Mop and bucket",
    "category": "cleaning",
-   "price": 6400,
+   "price": 32,
    "icon": "mop"
   },
   {
    "id": "broom",
    "name": "Broom and dustpan",
    "category": "cleaning",
-   "price": 3100,
+   "price": 15.5,
    "icon": "broom"
   },
   {
    "id": "sponges-6",
    "name": "Sponges, pack of 6",
    "category": "cleaning",
-   "price": 1200,
+   "price": 6.0,
    "icon": "sponge",
    "attrs": {
     "pack_size": 6
@@ -477,7 +477,7 @@
    "id": "cloths-10",
    "name": "Microfibre cloths, pack of 10",
    "category": "cleaning",
-   "price": 2700,
+   "price": 13.5,
    "icon": "sponge",
    "attrs": {
     "pack_size": 10
@@ -487,7 +487,7 @@
    "id": "bin-30l",
    "name": "Kitchen bin, 30 litre",
    "category": "cleaning",
-   "price": 5900,
+   "price": 30,
    "icon": "bin",
    "attrs": {
     "capacity_l": 30
@@ -497,7 +497,7 @@
    "id": "bin-bags",
    "name": "Bin bags, 50 pack",
    "category": "cleaning",
-   "price": 1900,
+   "price": 9.5,
    "icon": "bin",
    "attrs": {
     "pack_size": 50
@@ -507,14 +507,14 @@
    "id": "drying-rack",
    "name": "Clothes drying rack",
    "category": "cleaning",
-   "price": 7200,
+   "price": 36,
    "icon": "rack"
   },
   {
    "id": "iron-steam",
    "name": "Steam iron",
    "category": "cleaning",
-   "price": 9600,
+   "price": 48,
    "icon": "iron",
    "attrs": {
     "board_included": false
@@ -528,14 +528,14 @@
    "id": "ironing-board",
    "name": "Ironing board",
    "category": "cleaning",
-   "price": 8400,
+   "price": 42,
    "icon": "board"
   },
   {
    "id": "shelf-3tier",
    "name": "Shelf unit, 3 tier",
    "category": "storage",
-   "price": 11500,
+   "price": 58,
    "icon": "shelf",
    "attrs": {
     "tiers": 3
@@ -545,7 +545,7 @@
    "id": "shelf-5tier",
    "name": "Shelf unit, 5 tier",
    "category": "storage",
-   "price": 17800,
+   "price": 89,
    "icon": "shelf",
    "attrs": {
     "tiers": 5
@@ -555,21 +555,21 @@
    "id": "wardrobe-fabric",
    "name": "Fabric wardrobe",
    "category": "storage",
-   "price": 14200,
+   "price": 71,
    "icon": "wardrobe"
   },
   {
    "id": "wardrobe-wood",
    "name": "Two-door wardrobe",
    "category": "storage",
-   "price": 68000,
+   "price": 340,
    "icon": "wardrobe"
   },
   {
    "id": "boxes-3",
    "name": "Storage boxes, set of 3",
    "category": "storage",
-   "price": 4800,
+   "price": 24,
    "icon": "box",
    "attrs": {
     "pack_size": 3
@@ -579,7 +579,7 @@
    "id": "hangers-20",
    "name": "Hangers, pack of 20",
    "category": "storage",
-   "price": 2400,
+   "price": 12.0,
    "icon": "hanger",
    "attrs": {
     "pack_size": 20
@@ -589,7 +589,7 @@
    "id": "drawer-unit",
    "name": "Three-drawer unit",
    "category": "storage",
-   "price": 9300,
+   "price": 46,
    "icon": "drawer",
    "attrs": {
     "drawers": 3
@@ -599,7 +599,7 @@
    "id": "shoe-rack",
    "name": "Shoe rack, 4 tier",
    "category": "storage",
-   "price": 5600,
+   "price": 28,
    "icon": "shoerack",
    "attrs": {
     "pairs": 12
@@ -609,21 +609,21 @@
    "id": "suitcase-large",
    "name": "Suitcase, large",
    "category": "storage",
-   "price": 27000,
+   "price": 135,
    "icon": "suitcase"
   },
   {
    "id": "laundry-basket",
    "name": "Laundry basket",
    "category": "storage",
-   "price": 3600,
+   "price": 18.0,
    "icon": "basket"
   },
   {
    "id": "bulb-led",
    "name": "LED bulb, 9W",
    "category": "power",
-   "price": 1300,
+   "price": 6.5,
    "icon": "bulb",
    "attrs": {
     "pack_size": 1
@@ -633,7 +633,7 @@
    "id": "bulb-led-4",
    "name": "LED bulbs, 9W, pack of 4",
    "category": "power",
-   "price": 4200,
+   "price": 21,
    "icon": "bulb",
    "attrs": {
     "pack_size": 4
@@ -643,7 +643,7 @@
    "id": "lamp-basic",
    "name": "Table lamp",
    "category": "power",
-   "price": 4200,
+   "price": 21,
    "icon": "lamp",
    "attrs": {
     "bulb_included": false
@@ -657,7 +657,7 @@
    "id": "lamp-designer",
    "name": "Designer arc table lamp",
    "category": "power",
-   "price": 19000,
+   "price": 95,
    "icon": "lamp",
    "attrs": {
     "bulb_included": false
@@ -671,7 +671,7 @@
    "id": "floor-lamp",
    "name": "Floor lamp",
    "category": "power",
-   "price": 12400,
+   "price": 62,
    "icon": "floorlamp",
    "attrs": {
     "bulb_included": true
@@ -681,7 +681,7 @@
    "id": "extension-4",
    "name": "Extension lead, 4 socket",
    "category": "power",
-   "price": 3800,
+   "price": 19.0,
    "icon": "plug",
    "attrs": {
     "sockets": 4,
@@ -692,7 +692,7 @@
    "id": "extension-6-surge",
    "name": "Extension lead, 6 socket, surge",
    "category": "power",
-   "price": 7500,
+   "price": 38,
    "icon": "plug",
    "attrs": {
     "sockets": 6,
@@ -703,14 +703,14 @@
    "id": "standing-fan",
    "name": "Standing fan, 16 inch",
    "category": "power",
-   "price": 24500,
+   "price": 122,
    "icon": "fan"
   },
   {
    "id": "rechargeable-fan",
    "name": "Rechargeable fan, 12 inch",
    "category": "power",
-   "price": 31000,
+   "price": 155,
    "icon": "fan",
    "attrs": {
     "battery_hours": 6
@@ -720,14 +720,14 @@
    "id": "torch-rechargeable",
    "name": "Rechargeable torch",
    "category": "power",
-   "price": 4900,
+   "price": 24,
    "icon": "torch"
   },
   {
    "id": "inverter-1kva",
    "name": "Inverter, 1kVA",
    "category": "power",
-   "price": 185000,
+   "price": 925,
    "icon": "battery",
    "attrs": {
     "battery_included": false
@@ -741,14 +741,14 @@
    "id": "battery-200ah",
    "name": "Deep cycle battery, 200Ah",
    "category": "power",
-   "price": 142000,
+   "price": 710,
    "icon": "battery"
   },
   {
    "id": "earbuds-basic",
    "name": "Wireless earbuds",
    "category": "tech",
-   "price": 12500,
+   "price": 62,
    "icon": "earbud",
    "attrs": {
     "battery_hours": 4
@@ -759,7 +759,7 @@
    "id": "earbuds-long",
    "name": "Wireless earbuds, long life",
    "category": "tech",
-   "price": 21000,
+   "price": 105,
    "icon": "earbud",
    "attrs": {
     "battery_hours": 9
@@ -769,7 +769,7 @@
    "id": "headphones-over",
    "name": "Over-ear headphones",
    "category": "tech",
-   "price": 34000,
+   "price": 170,
    "icon": "headphone",
    "attrs": {
     "battery_hours": 30
@@ -779,14 +779,14 @@
    "id": "speaker-bt",
    "name": "Bluetooth speaker",
    "category": "tech",
-   "price": 18500,
+   "price": 92,
    "icon": "speaker"
   },
   {
    "id": "powerbank-10k",
    "name": "Power bank, 10,000mAh",
    "category": "tech",
-   "price": 13000,
+   "price": 65,
    "icon": "powerbank",
    "attrs": {
     "mah": 10000
@@ -796,7 +796,7 @@
    "id": "powerbank-20k",
    "name": "Power bank, 20,000mAh",
    "category": "tech",
-   "price": 21500,
+   "price": 108,
    "icon": "powerbank",
    "attrs": {
     "mah": 20000
@@ -806,7 +806,7 @@
    "id": "printer-cheap",
    "name": "Inkjet printer",
    "category": "tech",
-   "price": 38000,
+   "price": 190,
    "icon": "printer",
    "attrs": {
     "pages_per_cart": 200
@@ -820,7 +820,7 @@
    "id": "cartridge-exp",
    "name": "Ink cartridge, standard",
    "category": "tech",
-   "price": 14000,
+   "price": 70,
    "icon": "cartridge",
    "attrs": {
     "pages": 200
@@ -830,7 +830,7 @@
    "id": "printer-tank",
    "name": "Ink tank printer",
    "category": "tech",
-   "price": 74000,
+   "price": 370,
    "icon": "printer",
    "attrs": {
     "pages_per_cart": 4000
@@ -843,7 +843,7 @@
    "id": "ink-bottle",
    "name": "Ink bottle, 70ml",
    "category": "tech",
-   "price": 4200,
+   "price": 21,
    "icon": "bottle",
    "attrs": {
     "pages": 4000
@@ -853,35 +853,35 @@
    "id": "mouse-wireless",
    "name": "Wireless mouse",
    "category": "tech",
-   "price": 6800,
+   "price": 34,
    "icon": "mouse"
   },
   {
    "id": "keyboard-wireless",
    "name": "Wireless keyboard",
    "category": "tech",
-   "price": 14500,
+   "price": 72,
    "icon": "keyboard"
   },
   {
    "id": "laptop-stand",
    "name": "Laptop stand, aluminium",
    "category": "tech",
-   "price": 15500,
+   "price": 78,
    "icon": "laptop"
   },
   {
    "id": "router-4g",
    "name": "4G wifi router",
    "category": "tech",
-   "price": 29000,
+   "price": 145,
    "icon": "router"
   },
   {
    "id": "razor-handle",
    "name": "Razor handle",
    "category": "care",
-   "price": 2900,
+   "price": 14.5,
    "icon": "razor",
    "attrs": {
     "blades_included": 1
@@ -895,7 +895,7 @@
    "id": "razor-blades",
    "name": "Razor blades, pack of 4",
    "category": "care",
-   "price": 6800,
+   "price": 34,
    "icon": "razor",
    "attrs": {
     "pack_size": 4
@@ -905,21 +905,21 @@
    "id": "razor-electric",
    "name": "Electric shaver",
    "category": "care",
-   "price": 28000,
+   "price": 140,
    "icon": "trimmer"
   },
   {
    "id": "clippers",
    "name": "Hair clippers",
    "category": "care",
-   "price": 19500,
+   "price": 98,
    "icon": "trimmer"
   },
   {
    "id": "toothbrush-4",
    "name": "Toothbrushes, pack of 4",
    "category": "care",
-   "price": 2200,
+   "price": 11.0,
    "icon": "toothbrush",
    "attrs": {
     "pack_size": 4
@@ -929,14 +929,14 @@
    "id": "toothpaste",
    "name": "Toothpaste, 150ml",
    "category": "care",
-   "price": 1600,
+   "price": 8.0,
    "icon": "toothpaste"
   },
   {
    "id": "shampoo-400",
    "name": "Shampoo, 400ml",
    "category": "care",
-   "price": 3900,
+   "price": 19.5,
    "icon": "bottle",
    "attrs": {
     "volume_ml": 400
@@ -946,7 +946,7 @@
    "id": "shampoo-1l",
    "name": "Shampoo, 1 litre",
    "category": "care",
-   "price": 7400,
+   "price": 37,
    "icon": "bottle",
    "attrs": {
     "volume_ml": 1000
@@ -956,7 +956,7 @@
    "id": "soap-6",
    "name": "Bath soap, pack of 6",
    "category": "care",
-   "price": 3400,
+   "price": 17.0,
    "icon": "soap",
    "attrs": {
     "pack_size": 6
@@ -966,14 +966,14 @@
    "id": "towel-bath",
    "name": "Bath towel",
    "category": "care",
-   "price": 5200,
+   "price": 26,
    "icon": "towel"
   },
   {
    "id": "towel-set-4",
    "name": "Towel set, 4 pieces",
    "category": "care",
-   "price": 14800,
+   "price": 74,
    "icon": "towel",
    "attrs": {
     "pack_size": 4
@@ -983,14 +983,14 @@
    "id": "mirror-wall",
    "name": "Wall mirror, 60cm",
    "category": "care",
-   "price": 9400,
+   "price": 47,
    "icon": "mirror"
   },
   {
    "id": "tshirt-plain",
    "name": "Plain t-shirt",
    "category": "wear",
-   "price": 4500,
+   "price": 22,
    "icon": "shirt",
    "attrs": {
     "pack_size": 1
@@ -1000,7 +1000,7 @@
    "id": "tshirt-3pack",
    "name": "Plain t-shirts, pack of 3",
    "category": "wear",
-   "price": 11000,
+   "price": 55,
    "icon": "shirt",
    "attrs": {
     "pack_size": 3
@@ -1010,28 +1010,28 @@
    "id": "shirt-formal",
    "name": "Formal shirt",
    "category": "wear",
-   "price": 12500,
+   "price": 62,
    "icon": "shirt"
   },
   {
    "id": "trousers-chino",
    "name": "Chino trousers",
    "category": "wear",
-   "price": 16000,
+   "price": 80,
    "icon": "trouser"
   },
   {
    "id": "jeans",
    "name": "Jeans",
    "category": "wear",
-   "price": 18500,
+   "price": 92,
    "icon": "trouser"
   },
   {
    "id": "socks-6",
    "name": "Socks, pack of 6",
    "category": "wear",
-   "price": 4800,
+   "price": 24,
    "icon": "sock",
    "attrs": {
     "pack_size": 6
@@ -1041,49 +1041,49 @@
    "id": "sneakers",
    "name": "Canvas sneakers",
    "category": "wear",
-   "price": 21000,
+   "price": 105,
    "icon": "shoe"
   },
   {
    "id": "shoes-formal",
    "name": "Leather formal shoes",
    "category": "wear",
-   "price": 42000,
+   "price": 210,
    "icon": "shoe"
   },
   {
    "id": "sandals",
    "name": "Slides",
    "category": "wear",
-   "price": 6500,
+   "price": 32,
    "icon": "sandal"
   },
   {
    "id": "jacket-light",
    "name": "Light jacket",
    "category": "wear",
-   "price": 24000,
+   "price": 120,
    "icon": "jacket"
   },
   {
    "id": "cap",
    "name": "Baseball cap",
    "category": "wear",
-   "price": 5500,
+   "price": 28,
    "icon": "cap"
   },
   {
    "id": "notebook-a5",
    "name": "A5 notebook, 200 pages",
    "category": "study",
-   "price": 1800,
+   "price": 9.0,
    "icon": "notebook"
   },
   {
    "id": "notebook-5pack",
    "name": "A5 notebooks, pack of 5",
    "category": "study",
-   "price": 7600,
+   "price": 38,
    "icon": "notebook",
    "attrs": {
     "pack_size": 5
@@ -1093,7 +1093,7 @@
    "id": "pens-10",
    "name": "Ballpoint pens, pack of 10",
    "category": "study",
-   "price": 1500,
+   "price": 7.5,
    "icon": "pen",
    "attrs": {
     "pack_size": 10
@@ -1103,7 +1103,7 @@
    "id": "paper-ream",
    "name": "A4 paper, 500 sheets",
    "category": "study",
-   "price": 6200,
+   "price": 31,
    "icon": "paper",
    "attrs": {
     "sheets": 500
@@ -1113,7 +1113,7 @@
    "id": "paper-box",
    "name": "A4 paper, box of 5 reams",
    "category": "study",
-   "price": 27500,
+   "price": 138,
    "icon": "paper",
    "attrs": {
     "sheets": 2500
@@ -1123,7 +1123,7 @@
    "id": "folders-10",
    "name": "Document folders, pack of 10",
    "category": "study",
-   "price": 3200,
+   "price": 16.0,
    "icon": "folder",
    "attrs": {
     "pack_size": 10
@@ -1133,42 +1133,42 @@
    "id": "calculator-sci",
    "name": "Scientific calculator",
    "category": "study",
-   "price": 8900,
+   "price": 44,
    "icon": "calculator"
   },
   {
    "id": "backpack",
    "name": "Backpack, 25 litre",
    "category": "study",
-   "price": 17500,
+   "price": 88,
    "icon": "backpack"
   },
   {
    "id": "desk-small",
    "name": "Study desk, 100cm",
    "category": "study",
-   "price": 38000,
+   "price": 190,
    "icon": "desk"
   },
   {
    "id": "chair-office",
    "name": "Office chair, swivel",
    "category": "study",
-   "price": 46000,
+   "price": 230,
    "icon": "chair"
   },
   {
    "id": "chair-plastic",
    "name": "Plastic chair",
    "category": "study",
-   "price": 7200,
+   "price": 36,
    "icon": "chair"
   },
   {
    "id": "desk-lamp-clip",
    "name": "Clip-on desk lamp",
    "category": "study",
-   "price": 6800,
+   "price": 34,
    "icon": "lamp",
    "attrs": {
     "bulb_included": true
@@ -1178,14 +1178,14 @@
    "id": "yoga-mat",
    "name": "Yoga mat, 6mm",
    "category": "active",
-   "price": 9800,
+   "price": 49,
    "icon": "mat"
   },
   {
    "id": "dumbbell-5kg",
    "name": "Dumbbell, 5kg",
    "category": "active",
-   "price": 11000,
+   "price": 55,
    "icon": "dumbbell",
    "attrs": {
     "kg": 5,
@@ -1196,7 +1196,7 @@
    "id": "dumbbell-pair-5",
    "name": "Dumbbells, 5kg pair",
    "category": "active",
-   "price": 19500,
+   "price": 98,
    "icon": "dumbbell",
    "attrs": {
     "kg": 5,
@@ -1207,7 +1207,7 @@
    "id": "dumbbell-adj",
    "name": "Adjustable dumbbell, 2–20kg",
    "category": "active",
-   "price": 68000,
+   "price": 340,
    "icon": "dumbbell",
    "attrs": {
     "kg_max": 20
@@ -1217,28 +1217,28 @@
    "id": "skipping-rope",
    "name": "Skipping rope",
    "category": "active",
-   "price": 3400,
+   "price": 17.0,
    "icon": "rope"
   },
   {
    "id": "football",
    "name": "Football, size 5",
    "category": "active",
-   "price": 12500,
+   "price": 62,
    "icon": "ball"
   },
   {
    "id": "water-bottle",
    "name": "Water bottle, 1 litre",
    "category": "active",
-   "price": 4600,
+   "price": 23,
    "icon": "waterbottle"
   },
   {
    "id": "bicycle",
    "name": "City bicycle",
    "category": "active",
-   "price": 165000,
+   "price": 825,
    "icon": "bike",
    "attrs": {
     "lock_included": false,
@@ -1254,21 +1254,21 @@
    "id": "bike-lock",
    "name": "Bicycle D-lock",
    "category": "active",
-   "price": 11500,
+   "price": 58,
    "icon": "lock"
   },
   {
    "id": "helmet",
    "name": "Cycling helmet",
    "category": "active",
-   "price": 16000,
+   "price": 80,
    "icon": "helmet"
   },
   {
    "id": "resistance-set",
    "name": "Resistance bands, 5 piece",
    "category": "active",
-   "price": 8200,
+   "price": 41,
    "icon": "rope",
    "attrs": {
     "pieces": 5
@@ -1278,7 +1278,7 @@
    "id": "cooler-box",
    "name": "Cooler box, 25 litre",
    "category": "active",
-   "price": 22000,
+   "price": 110,
    "icon": "box",
    "attrs": {
     "capacity_l": 25
@@ -1880,5 +1880,6 @@
     ]
    }
   ]
- }
+ },
+ "currency_base": "USD"
 }

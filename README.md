@@ -107,14 +107,20 @@ The planner has to find these. They are not labelled anywhere the agent can read
 ## Files
 
 ```
-index.html              one page: ask box, allocation bar, basket, confirm gate, key panel
-agent-manifest.json     networks, front agent, router metadata, peer policy    [pending]
-tally.network.json      resolved data-only network definition                   [pending]
-links.json              symbolic peer-network bindings                          [pending]
-runtime.js              browser runtime: validation, limits, consent, confirm   [pending]
-actions.js              the four site actions                                    [pending]
-catalog.json       ←    FORKABLE — the products
-config.json        ←    FORKABLE — name, currency, budget, examples
+index.html              the storefront shell: nav, sidebar, glass styling
+app.js                  router and every view (home, catalogue, product, cart,
+                        favourites, notifications, profile, orders, checkout)
+shop-state.js           currency, favourites, notifications, orders, lists
+store.js                the shop's rules: trueCost, compare, basket, planner
+icons.js                82 inline product drawings, MIT
+site-actions.js         the six site actions, with read/write/irreversible effects
+tally-site.js           boots the agent runtime into the page
+agent-manifest.json     networks, front agent, router metadata, peer policy
+tally.network.json      resolved data-only network definition (planner + buyer)
+links.json              symbolic peer-network bindings
+runtime/                reference browser runtime
+catalog.json       ←    FORKABLE — the products, in USD, with the needs map
+config.json        ←    FORKABLE — name, currencies, budget, examples
 vercel.json             CORS on agent artifacts, strict CSP
 LICENSE                 MIT
 ```
@@ -149,8 +155,9 @@ npx serve .
 
 ## Status
 
-Working on it. The UI shell, catalogue and deploy config are in place; the manifest,
-network definition and runtime are being built against the live specification.
+All 22 file checks and P1/P3/P4/P5/P6 of the official `conformance/check_site.mjs` pass.
+The storefront, the deterministic zero-key planner and the agent network are in place.
+Still to do: test against a live LLM provider, and publish a peer site on a second origin.
 
 ## Disclosure
 

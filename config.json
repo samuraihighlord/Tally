@@ -6,16 +6,16 @@
     "demo_notice": "Demo store. Invented catalogue and prices. The reasoning is real."
   },
   "currency": {
-    "code": "NGN",
-    "symbol": "₦",
+    "code": "USD",
+    "symbol": "$",
     "position": "prefix",
     "thousands_separator": ",",
-    "decimals": 0
+    "decimals": 2
   },
   "budget": {
-    "default": 200000,
-    "min": 10000,
-    "max": 2000000,
+    "default": 1000,
+    "min": 50,
+    "max": 20000,
     "allow_overspend": false,
     "overspend_tolerance_pct": 0
   },
@@ -27,10 +27,10 @@
     "lighting"
   ],
   "examples": [
-    "moving into a bare flat, ₦200,000, cooking and sleeping matter most",
-    "home office setup, ₦150,000, I type all day",
-    "kitting out a kitchen, ₦90,000",
-    "starting to train at home, ₦60,000"
+    "I'm moving into a bare flat with a $1,000 budget. Prioritise essentials and spread it across categories.",
+    "Home office setup, $700, I type all day",
+    "Kitting out a kitchen for $450",
+    "Starting to train at home, $300"
   ],
   "inference": {
     "zero_key_mode": true,
@@ -49,5 +49,47 @@
     "max_items_in_basket": 25,
     "max_search_calls": 30,
     "max_elapsed_seconds": 120
+  },
+  "currencies": {
+    "USD": {
+      "symbol": "$",
+      "rate": 1,
+      "decimals": 2
+    },
+    "EUR": {
+      "symbol": "€",
+      "rate": 0.92,
+      "decimals": 2
+    },
+    "GBP": {
+      "symbol": "£",
+      "rate": 0.79,
+      "decimals": 2
+    },
+    "NGN": {
+      "symbol": "₦",
+      "rate": 1500,
+      "decimals": 0
+    },
+    "INR": {
+      "symbol": "₹",
+      "rate": 83,
+      "decimals": 0
+    },
+    "JPY": {
+      "symbol": "¥",
+      "rate": 157,
+      "decimals": 0
+    },
+    "CAD": {
+      "symbol": "CA$",
+      "rate": 1.36,
+      "decimals": 2
+    },
+    "ZAR": {
+      "symbol": "R",
+      "rate": 18.5,
+      "decimals": 0
+    }
   }
 }
