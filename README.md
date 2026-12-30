@@ -104,6 +104,17 @@ The planner has to find these. They are not labelled anywhere the agent can read
 
 ---
 
+## Product photographs
+
+Images live in `assets/products/`, named after the item's id in `catalog.json`
+(`kettle-17l.webp`). Nothing needs registering: drop a file in and it replaces
+that item's drawing everywhere. An item with no photo keeps its line drawing,
+so the store never looks broken while photos are being added.
+
+30 of 133 items are photographed. The remaining 103, with the subject line and
+the exact style block for each, are listed in
+[docs/remaining-images.md](docs/remaining-images.md).
+
 ## Files
 
 ```
