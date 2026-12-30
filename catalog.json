@@ -54,7 +54,9 @@
    "attrs": {
     "size": "queen",
     "sleeps": 2
-   }
+   },
+   "tint": "#d4d1cb",
+   "shot": "#cac6be"
   },
   {
    "id": "mattress-ortho-q",
@@ -65,7 +67,9 @@
    "attrs": {
     "size": "queen",
     "sleeps": 2
-   }
+   },
+   "tint": "#9c8f7b",
+   "shot": "#c0b8ae"
   },
   {
    "id": "mattress-foam-s",
@@ -76,7 +80,9 @@
    "attrs": {
     "size": "single",
     "sleeps": 1
-   }
+   },
+   "tint": "#d3d0c8",
+   "shot": "#c8c5bb"
   },
   {
    "id": "bedframe-basic-q",
@@ -90,7 +96,9 @@
    "requires": [
     "slats-q"
    ],
-   "flag": "slat base sold separately"
+   "flag": "slat base sold separately",
+   "tint": "#b2aea5",
+   "shot": "#bcb9b0"
   },
   {
    "id": "bedframe-slatted-q",
@@ -100,14 +108,18 @@
    "icon": "bed",
    "attrs": {
     "slats_included": true
-   }
+   },
+   "tint": "#ae9d88",
+   "shot": "#bdb5ac"
   },
   {
    "id": "slats-q",
    "name": "Queen slat base",
    "category": "sleep",
    "price": 95,
-   "icon": "bed"
+   "icon": "bed",
+   "tint": "#ab8e73",
+   "shot": "#c5bdb4"
   },
   {
    "id": "pillow-std",
@@ -117,7 +129,9 @@
    "icon": "pillow",
    "attrs": {
     "pack_size": 1
-   }
+   },
+   "tint": "#978f84",
+   "shot": "#c0bdb5"
   },
   {
    "id": "pillow-pack2",
@@ -127,14 +141,18 @@
    "icon": "pillow",
    "attrs": {
     "pack_size": 2
-   }
+   },
+   "tint": "#999286",
+   "shot": "#c6c2b8"
   },
   {
    "id": "duvet-q",
    "name": "Queen duvet, 4 tog",
    "category": "sleep",
    "price": 72,
-   "icon": "duvet"
+   "icon": "duvet",
+   "tint": "#a0998a",
+   "shot": "#c8c5ba"
   },
   {
    "id": "sheets-q",
@@ -144,7 +162,9 @@
    "icon": "sheets",
    "attrs": {
     "pieces": 3
-   }
+   },
+   "tint": "#8c857b",
+   "shot": "#c8c5b9"
   },
   {
    "id": "sheets-q-premium",
@@ -154,14 +174,18 @@
    "icon": "sheets",
    "attrs": {
     "pieces": 3
-   }
+   },
+   "tint": "#c4b59c",
+   "shot": "#d5d3c8"
   },
   {
    "id": "mosquito-net",
    "name": "Mosquito net, queen",
    "category": "sleep",
    "price": 27,
-   "icon": "duvet"
+   "icon": "duvet",
+   "tint": "#ccc9c2",
+   "shot": "#c7c3b9"
   },
   {
    "id": "pan-20-basic",
@@ -176,7 +200,9 @@
    "requires": [
     "lid-20"
    ],
-   "flag": "no lid included"
+   "flag": "no lid included",
+   "tint": "#3c3833",
+   "shot": "#d1cdc2"
   },
   {
    "id": "lid-20",
@@ -186,7 +212,9 @@
    "icon": "lid",
    "attrs": {
     "diameter_cm": 20
-   }
+   },
+   "tint": "#ccc9c2",
+   "shot": "#d3cfc9"
   },
   {
    "id": "pan-24-lidded",
@@ -197,7 +225,9 @@
    "attrs": {
     "diameter_cm": 24,
     "lid_included": true
-   }
+   },
+   "tint": "#545149",
+   "shot": "#cecac3"
   },
   {
    "id": "pan-28-pro",
@@ -208,7 +238,9 @@
    "attrs": {
     "diameter_cm": 28,
     "lid_included": false
-   }
+   },
+   "tint": "#2f2e28",
+   "shot": "#cac6bb"
   },
   {
    "id": "kettle-1l",
@@ -219,7 +251,9 @@
    "attrs": {
     "capacity_l": 1.0
    },
-   "flag": "fills about four cups"
+   "flag": "fills about four cups",
+   "tint": "#d0cdc8",
+   "shot": "#d0ccc6"
   },
   {
    "id": "kettle-17l",
@@ -229,7 +263,9 @@
    "icon": "kettle",
    "attrs": {
     "capacity_l": 1.7
-   }
+   },
+   "tint": "#79736a",
+   "shot": "#d7d4cf"
   },
   {
    "id": "kettle-filter",
@@ -243,7 +279,9 @@
    "requires": [
     "filter-cart"
    ],
-   "flag": "cartridge replaced monthly"
+   "flag": "cartridge replaced monthly",
+   "tint": "#cac7c1",
+   "shot": "#ccc8c1"
   },
   {
    "id": "filter-cart",
@@ -253,7 +291,9 @@
    "icon": "bottle",
    "attrs": {
     "lasts_months": 1
-   }
+   },
+   "tint": "#c9c2bb",
+   "shot": "#c9c1b9"
   },
   {
    "id": "pot-2l",
@@ -264,7 +304,9 @@
    "attrs": {
     "capacity_l": 2,
     "serves": 2
-   }
+   },
+   "tint": "#8b8379",
+   "shot": "#cfcbc1"
   },
   {
    "id": "pot-4l",
@@ -275,7 +317,9 @@
    "attrs": {
     "capacity_l": 4,
     "serves": 4
-   }
+   },
+   "tint": "#8f877c",
+   "shot": "#dfdad2"
   },
   {
    "id": "pot-set-4",
@@ -285,21 +329,27 @@
    "icon": "pot",
    "attrs": {
     "pieces": 4
-   }
+   },
+   "tint": "#726b61",
+   "shot": "#c8c5bc"
   },
   {
    "id": "knife-chef",
    "name": "Chef's knife, 20cm",
    "category": "kitchen",
    "price": 28,
-   "icon": "knife"
+   "icon": "knife",
+   "tint": "#d4cfc8",
+   "shot": "#dbd5ce"
   },
   {
    "id": "knife-paring",
    "name": "Paring knife, 9cm",
    "category": "kitchen",
    "price": 17.5,
-   "icon": "knife"
+   "icon": "knife",
+   "tint": "#cbc8bd",
+   "shot": "#cccabd"
   },
   {
    "id": "knife-block-5",
@@ -309,14 +359,18 @@
    "icon": "knife",
    "attrs": {
     "pieces": 5
-   }
+   },
+   "tint": "#9e6d42",
+   "shot": "#d8d4ca"
   },
   {
    "id": "board-large",
    "name": "Chopping board, large",
    "category": "kitchen",
    "price": 20,
-   "icon": "board"
+   "icon": "board",
+   "tint": "#d5d2cc",
+   "shot": "#cac7bd"
   },
   {
    "id": "plates-4",
@@ -326,7 +380,9 @@
    "icon": "plate",
    "attrs": {
     "pack_size": 4
-   }
+   },
+   "tint": "#8f8776",
+   "shot": "#ccc7bc"
   },
   {
    "id": "plates-8",
@@ -336,7 +392,9 @@
    "icon": "plate",
    "attrs": {
     "pack_size": 8
-   }
+   },
+   "tint": "#90897d",
+   "shot": "#d1cec5"
   },
   {
    "id": "cutlery-16",
@@ -346,7 +404,9 @@
    "icon": "cutlery",
    "attrs": {
     "serves": 4
-   }
+   },
+   "tint": "#8a8379",
+   "shot": "#d0cbc2"
   },
   {
    "id": "mugs-4",
@@ -356,7 +416,9 @@
    "icon": "mug",
    "attrs": {
     "pack_size": 4
-   }
+   },
+   "tint": "#968e81",
+   "shot": "#cdc9be"
   },
   {
    "id": "utensils-5",
@@ -366,7 +428,9 @@
    "icon": "utensil",
    "attrs": {
     "pieces": 5
-   }
+   },
+   "tint": "#b4b1aa",
+   "shot": "#d0cdc5"
   },
   {
    "id": "hob-2burner",
@@ -380,14 +444,18 @@
    "requires": [
     "gas-cylinder"
    ],
-   "flag": "needs a gas cylinder"
+   "flag": "needs a gas cylinder",
+   "tint": "#49453f",
+   "shot": "#cfcabf"
   },
   {
    "id": "gas-cylinder",
    "name": "Gas cylinder with regulator, 6kg",
    "category": "kitchen",
    "price": 90,
-   "icon": "cylinder"
+   "icon": "cylinder",
+   "tint": "#897f74",
+   "shot": "#d1cdc4"
   },
   {
    "id": "microwave-20l",
@@ -397,14 +465,18 @@
    "icon": "microwave",
    "attrs": {
     "capacity_l": 20
-   }
+   },
+   "tint": "#252520",
+   "shot": "#ccc7bb"
   },
   {
    "id": "blender-15l",
    "name": "Blender, 1.5 litre",
    "category": "kitchen",
    "price": 84,
-   "icon": "blender"
+   "icon": "blender",
+   "tint": "#5b5852",
+   "shot": "#c0bcb1"
   },
   {
    "id": "detergent-1l",
@@ -415,7 +487,9 @@
    "attrs": {
     "volume_l": 1,
     "washes": 20
-   }
+   },
+   "tint": "#d3cfc8",
+   "shot": "#d2cdc8"
   },
   {
    "id": "detergent-5l",
@@ -426,42 +500,54 @@
    "attrs": {
     "volume_l": 5,
     "washes": 100
-   }
+   },
+   "tint": "#a0998d",
+   "shot": "#c7c2bc"
   },
   {
    "id": "dish-soap",
    "name": "Dish soap, 750ml",
    "category": "cleaning",
    "price": 7.0,
-   "icon": "bottle"
+   "icon": "bottle",
+   "tint": "#beb3a0",
+   "shot": "#c9c6bd"
   },
   {
    "id": "surface-spray",
    "name": "Surface spray, 500ml",
    "category": "cleaning",
    "price": 9.0,
-   "icon": "spray"
+   "icon": "spray",
+   "tint": "#a59f91",
+   "shot": "#d0cdc6"
   },
   {
    "id": "bleach-2l",
    "name": "Bleach, 2 litre",
    "category": "cleaning",
    "price": 11.0,
-   "icon": "bottle"
+   "icon": "bottle",
+   "tint": "#cfccc4",
+   "shot": "#cdcac0"
   },
   {
    "id": "mop-bucket",
    "name": "Mop and bucket",
    "category": "cleaning",
    "price": 32,
-   "icon": "mop"
+   "icon": "mop",
+   "tint": "#c9c3bb",
+   "shot": "#d4cdc5"
   },
   {
    "id": "broom",
    "name": "Broom and dustpan",
    "category": "cleaning",
    "price": 15.5,
-   "icon": "broom"
+   "icon": "broom",
+   "tint": "#b3a28c",
+   "shot": "#c4c4ba"
   },
   {
    "id": "sponges-6",
@@ -471,7 +557,9 @@
    "icon": "sponge",
    "attrs": {
     "pack_size": 6
-   }
+   },
+   "tint": "#9d8937",
+   "shot": "#ccc9be"
   },
   {
    "id": "cloths-10",
@@ -481,7 +569,9 @@
    "icon": "sponge",
    "attrs": {
     "pack_size": 10
-   }
+   },
+   "tint": "#b4b1ab",
+   "shot": "#d0cdc6"
   },
   {
    "id": "bin-30l",
@@ -491,7 +581,9 @@
    "icon": "bin",
    "attrs": {
     "capacity_l": 30
-   }
+   },
+   "tint": "#b5b4af",
+   "shot": "#d4d1ca"
   },
   {
    "id": "bin-bags",
@@ -501,14 +593,18 @@
    "icon": "bin",
    "attrs": {
     "pack_size": 50
-   }
+   },
+   "tint": "#32302b",
+   "shot": "#d0ccc5"
   },
   {
    "id": "drying-rack",
    "name": "Clothes drying rack",
    "category": "cleaning",
    "price": 36,
-   "icon": "rack"
+   "icon": "rack",
+   "tint": "#c7c4ba",
+   "shot": "#c2bfb6"
   },
   {
    "id": "iron-steam",
@@ -522,14 +618,18 @@
    "requires": [
     "ironing-board"
    ],
-   "flag": "no board included"
+   "flag": "no board included",
+   "tint": "#bdb8b1",
+   "shot": "#c7c1ba"
   },
   {
    "id": "ironing-board",
    "name": "Ironing board",
    "category": "cleaning",
    "price": 42,
-   "icon": "board"
+   "icon": "board",
+   "tint": "#b7b4ac",
+   "shot": "#c3beb5"
   },
   {
    "id": "shelf-3tier",
@@ -539,7 +639,9 @@
    "icon": "shelf",
    "attrs": {
     "tiers": 3
-   }
+   },
+   "tint": "#8e775f",
+   "shot": "#c8c5ba"
   },
   {
    "id": "shelf-5tier",
@@ -549,21 +651,27 @@
    "icon": "shelf",
    "attrs": {
     "tiers": 5
-   }
+   },
+   "tint": "#846e55",
+   "shot": "#cfcbc5"
   },
   {
    "id": "wardrobe-fabric",
    "name": "Fabric wardrobe",
    "category": "storage",
    "price": 71,
-   "icon": "wardrobe"
+   "icon": "wardrobe",
+   "tint": "#aca9a3",
+   "shot": "#cdc7c0"
   },
   {
    "id": "wardrobe-wood",
    "name": "Two-door wardrobe",
    "category": "storage",
    "price": 340,
-   "icon": "wardrobe"
+   "icon": "wardrobe",
+   "tint": "#b0895f",
+   "shot": "#c9c6bd"
   },
   {
    "id": "boxes-3",
@@ -573,7 +681,9 @@
    "icon": "box",
    "attrs": {
     "pack_size": 3
-   }
+   },
+   "tint": "#c8c6c0",
+   "shot": "#d4d1ca"
   },
   {
    "id": "hangers-20",
@@ -583,7 +693,9 @@
    "icon": "hanger",
    "attrs": {
     "pack_size": 20
-   }
+   },
+   "tint": "#1f1e1a",
+   "shot": "#ccc9bf"
   },
   {
    "id": "drawer-unit",
@@ -593,7 +705,9 @@
    "icon": "drawer",
    "attrs": {
     "drawers": 3
-   }
+   },
+   "tint": "#978f81",
+   "shot": "#cbc9bf"
   },
   {
    "id": "shoe-rack",
@@ -603,21 +717,27 @@
    "icon": "shoerack",
    "attrs": {
     "pairs": 12
-   }
+   },
+   "tint": "#bebbb2",
+   "shot": "#d0ccc1"
   },
   {
    "id": "suitcase-large",
    "name": "Suitcase, large",
    "category": "storage",
    "price": 135,
-   "icon": "suitcase"
+   "icon": "suitcase",
+   "tint": "#5b554d",
+   "shot": "#c9c4bb"
   },
   {
    "id": "laundry-basket",
    "name": "Laundry basket",
    "category": "storage",
    "price": 18.0,
-   "icon": "basket"
+   "icon": "basket",
+   "tint": "#5a554c",
+   "shot": "#cbc8c0"
   },
   {
    "id": "bulb-led",
@@ -627,7 +747,9 @@
    "icon": "bulb",
    "attrs": {
     "pack_size": 1
-   }
+   },
+   "tint": "#bfb198",
+   "shot": "#dddad2"
   },
   {
    "id": "bulb-led-4",
@@ -637,7 +759,9 @@
    "icon": "bulb",
    "attrs": {
     "pack_size": 4
-   }
+   },
+   "tint": "#bcaa8f",
+   "shot": "#d0cac3"
   },
   {
    "id": "lamp-basic",
@@ -651,7 +775,9 @@
    "requires": [
     "bulb-led"
    ],
-   "flag": "no bulb included"
+   "flag": "no bulb included",
+   "tint": "#a08f78",
+   "shot": "#c6bfb2"
   },
   {
    "id": "lamp-designer",
@@ -665,7 +791,9 @@
    "requires": [
     "bulb-led"
    ],
-   "flag": "no bulb included"
+   "flag": "no bulb included",
+   "tint": "#c3bfb4",
+   "shot": "#c3bfb6"
   },
   {
    "id": "floor-lamp",
@@ -675,7 +803,9 @@
    "icon": "floorlamp",
    "attrs": {
     "bulb_included": true
-   }
+   },
+   "tint": "#b8ad99",
+   "shot": "#c8c3ba"
   },
   {
    "id": "extension-4",
@@ -686,7 +816,9 @@
    "attrs": {
     "sockets": 4,
     "surge": false
-   }
+   },
+   "tint": "#d1cfc7",
+   "shot": "#ccc9c0"
   },
   {
    "id": "extension-6-surge",
@@ -697,14 +829,18 @@
    "attrs": {
     "sockets": 6,
     "surge": true
-   }
+   },
+   "tint": "#38342e",
+   "shot": "#c9c0b8"
   },
   {
    "id": "standing-fan",
    "name": "Standing fan, 16 inch",
    "category": "power",
    "price": 122,
-   "icon": "fan"
+   "icon": "fan",
+   "tint": "#cecac0",
+   "shot": "#c9c5bb"
   },
   {
    "id": "rechargeable-fan",
@@ -714,14 +850,18 @@
    "icon": "fan",
    "attrs": {
     "battery_hours": 6
-   }
+   },
+   "tint": "#cac7c0",
+   "shot": "#d0cdc7"
   },
   {
    "id": "torch-rechargeable",
    "name": "Rechargeable torch",
    "category": "power",
    "price": 24,
-   "icon": "torch"
+   "icon": "torch",
+   "tint": "#211f1c",
+   "shot": "#cfc9c0"
   },
   {
    "id": "inverter-1kva",
@@ -735,14 +875,18 @@
    "requires": [
     "battery-200ah"
    ],
-   "flag": "battery sold separately"
+   "flag": "battery sold separately",
+   "tint": "#bbb9b0",
+   "shot": "#cecac2"
   },
   {
    "id": "battery-200ah",
    "name": "Deep cycle battery, 200Ah",
    "category": "power",
    "price": 710,
-   "icon": "battery"
+   "icon": "battery",
+   "tint": "#6b6862",
+   "shot": "#d7d4ca"
   },
   {
    "id": "earbuds-basic",
@@ -753,7 +897,9 @@
    "attrs": {
     "battery_hours": 4
    },
-   "flag": "4 hours per charge"
+   "flag": "4 hours per charge",
+   "tint": "#d5cfc9",
+   "shot": "#d3cdc7"
   },
   {
    "id": "earbuds-long",
@@ -763,7 +909,9 @@
    "icon": "earbud",
    "attrs": {
     "battery_hours": 9
-   }
+   },
+   "tint": "#201e1a",
+   "shot": "#cec6bd"
   },
   {
    "id": "headphones-over",
@@ -773,14 +921,18 @@
    "icon": "headphone",
    "attrs": {
     "battery_hours": 30
-   }
+   },
+   "tint": "#4f4a45",
+   "shot": "#d3cfc9"
   },
   {
    "id": "speaker-bt",
    "name": "Bluetooth speaker",
    "category": "tech",
    "price": 92,
-   "icon": "speaker"
+   "icon": "speaker",
+   "tint": "#bfbbb6",
+   "shot": "#d4d3cd"
   },
   {
    "id": "powerbank-10k",
@@ -790,7 +942,9 @@
    "icon": "powerbank",
    "attrs": {
     "mah": 10000
-   }
+   },
+   "tint": "#3f3d38",
+   "shot": "#d6d2c9"
   },
   {
    "id": "powerbank-20k",
@@ -800,7 +954,9 @@
    "icon": "powerbank",
    "attrs": {
     "mah": 20000
-   }
+   },
+   "tint": "#b3b0ab",
+   "shot": "#d8d4ce"
   },
   {
    "id": "printer-cheap",
@@ -814,7 +970,9 @@
    "requires": [
     "cartridge-exp"
    ],
-   "flag": "cartridges ₦14,000 each"
+   "flag": "cartridges ₦14,000 each",
+   "tint": "#cbc8bf",
+   "shot": "#c4c1b7"
   },
   {
    "id": "cartridge-exp",
@@ -824,7 +982,9 @@
    "icon": "cartridge",
    "attrs": {
     "pages": 200
-   }
+   },
+   "tint": "#b3b0ab",
+   "shot": "#dcd8d2"
   },
   {
    "id": "printer-tank",
@@ -837,7 +997,9 @@
    },
    "requires": [
     "ink-bottle"
-   ]
+   ],
+   "tint": "#b5b2ac",
+   "shot": "#d7d1cb"
   },
   {
    "id": "ink-bottle",
@@ -847,35 +1009,45 @@
    "icon": "bottle",
    "attrs": {
     "pages": 4000
-   }
+   },
+   "tint": "#3a3f45",
+   "shot": "#d6d0ca"
   },
   {
    "id": "mouse-wireless",
    "name": "Wireless mouse",
    "category": "tech",
    "price": 34,
-   "icon": "mouse"
+   "icon": "mouse",
+   "tint": "#bfbcb6",
+   "shot": "#d1cec7"
   },
   {
    "id": "keyboard-wireless",
    "name": "Wireless keyboard",
    "category": "tech",
    "price": 72,
-   "icon": "keyboard"
+   "icon": "keyboard",
+   "tint": "#dddad2",
+   "shot": "#e0ddd3"
   },
   {
    "id": "laptop-stand",
    "name": "Laptop stand, aluminium",
    "category": "tech",
    "price": 78,
-   "icon": "laptop"
+   "icon": "laptop",
+   "tint": "#c4c1b8",
+   "shot": "#c3c0b6"
   },
   {
    "id": "router-4g",
    "name": "4G wifi router",
    "category": "tech",
    "price": 145,
-   "icon": "router"
+   "icon": "router",
+   "tint": "#ccc8be",
+   "shot": "#c9c6bc"
   },
   {
    "id": "razor-handle",
@@ -889,7 +1061,9 @@
    "requires": [
     "razor-blades"
    ],
-   "flag": "blades ₦6,800 for 4"
+   "flag": "blades ₦6,800 for 4",
+   "tint": "#d2cdc7",
+   "shot": "#d5d0c8"
   },
   {
    "id": "razor-blades",
@@ -899,21 +1073,27 @@
    "icon": "razor",
    "attrs": {
     "pack_size": 4
-   }
+   },
+   "tint": "#b9b5ae",
+   "shot": "#d1cac0"
   },
   {
    "id": "razor-electric",
    "name": "Electric shaver",
    "category": "care",
    "price": 140,
-   "icon": "trimmer"
+   "icon": "trimmer",
+   "tint": "#2d2c27",
+   "shot": "#ccc9be"
   },
   {
    "id": "clippers",
    "name": "Hair clippers",
    "category": "care",
    "price": 98,
-   "icon": "trimmer"
+   "icon": "trimmer",
+   "tint": "#bcb5af",
+   "shot": "#d1cac4"
   },
   {
    "id": "toothbrush-4",
@@ -923,14 +1103,18 @@
    "icon": "toothbrush",
    "attrs": {
     "pack_size": 4
-   }
+   },
+   "tint": "#9d9491",
+   "shot": "#cdcbbf"
   },
   {
    "id": "toothpaste",
    "name": "Toothpaste, 150ml",
    "category": "care",
    "price": 8.0,
-   "icon": "toothpaste"
+   "icon": "toothpaste",
+   "tint": "#cecbc5",
+   "shot": "#ccc8c3"
   },
   {
    "id": "shampoo-400",
@@ -940,7 +1124,9 @@
    "icon": "bottle",
    "attrs": {
     "volume_ml": 400
-   }
+   },
+   "tint": "#cbc7c1",
+   "shot": "#cbc6c0"
   },
   {
    "id": "shampoo-1l",
@@ -950,7 +1136,9 @@
    "icon": "bottle",
    "attrs": {
     "volume_ml": 1000
-   }
+   },
+   "tint": "#cfcbc6",
+   "shot": "#cfccc7"
   },
   {
    "id": "soap-6",
@@ -960,14 +1148,18 @@
    "icon": "soap",
    "attrs": {
     "pack_size": 6
-   }
+   },
+   "tint": "#c2ab8c",
+   "shot": "#d0c9c0"
   },
   {
    "id": "towel-bath",
    "name": "Bath towel",
    "category": "care",
    "price": 26,
-   "icon": "towel"
+   "icon": "towel",
+   "tint": "#b9b6b0",
+   "shot": "#cbc7bd"
   },
   {
    "id": "towel-set-4",
@@ -977,14 +1169,18 @@
    "icon": "towel",
    "attrs": {
     "pack_size": 4
-   }
+   },
+   "tint": "#656058",
+   "shot": "#c1beb4"
   },
   {
    "id": "mirror-wall",
    "name": "Wall mirror, 60cm",
    "category": "care",
    "price": 47,
-   "icon": "mirror"
+   "icon": "mirror",
+   "tint": "#bcbab2",
+   "shot": "#cac7bd"
   },
   {
    "id": "tshirt-plain",
@@ -994,7 +1190,9 @@
    "icon": "shirt",
    "attrs": {
     "pack_size": 1
-   }
+   },
+   "tint": "#7e786e",
+   "shot": "#c9c4bb"
   },
   {
    "id": "tshirt-3pack",
@@ -1004,28 +1202,36 @@
    "icon": "shirt",
    "attrs": {
     "pack_size": 3
-   }
+   },
+   "tint": "#423e3a",
+   "shot": "#d1cdc4"
   },
   {
    "id": "shirt-formal",
    "name": "Formal shirt",
    "category": "wear",
    "price": 62,
-   "icon": "shirt"
+   "icon": "shirt",
+   "tint": "#d5d2cb",
+   "shot": "#d3cec5"
   },
   {
    "id": "trousers-chino",
    "name": "Chino trousers",
    "category": "wear",
    "price": 80,
-   "icon": "trouser"
+   "icon": "trouser",
+   "tint": "#aa977e",
+   "shot": "#d9d4ca"
   },
   {
    "id": "jeans",
    "name": "Jeans",
    "category": "wear",
    "price": 92,
-   "icon": "trouser"
+   "icon": "trouser",
+   "tint": "#243448",
+   "shot": "#d1cec3"
   },
   {
    "id": "socks-6",
@@ -1035,49 +1241,63 @@
    "icon": "sock",
    "attrs": {
     "pack_size": 6
-   }
+   },
+   "tint": "#14161e",
+   "shot": "#ccc9bf"
   },
   {
    "id": "sneakers",
    "name": "Canvas sneakers",
    "category": "wear",
    "price": 105,
-   "icon": "shoe"
+   "icon": "shoe",
+   "tint": "#8e867c",
+   "shot": "#d0cbc1"
   },
   {
    "id": "shoes-formal",
    "name": "Leather formal shoes",
    "category": "wear",
    "price": 210,
-   "icon": "shoe"
+   "icon": "shoe",
+   "tint": "#48443d",
+   "shot": "#d4d0c6"
   },
   {
    "id": "sandals",
    "name": "Slides",
    "category": "wear",
    "price": 32,
-   "icon": "sandal"
+   "icon": "sandal",
+   "tint": "#3b3730",
+   "shot": "#d0cdc1"
   },
   {
    "id": "jacket-light",
    "name": "Light jacket",
    "category": "wear",
    "price": 120,
-   "icon": "jacket"
+   "icon": "jacket",
+   "tint": "#232939",
+   "shot": "#dcd8d0"
   },
   {
    "id": "cap",
    "name": "Baseball cap",
    "category": "wear",
    "price": 28,
-   "icon": "cap"
+   "icon": "cap",
+   "tint": "#413e37",
+   "shot": "#cfccc0"
   },
   {
    "id": "notebook-a5",
    "name": "A5 notebook, 200 pages",
    "category": "study",
    "price": 9.0,
-   "icon": "notebook"
+   "icon": "notebook",
+   "tint": "#a09685",
+   "shot": "#cdc4ba"
   },
   {
    "id": "notebook-5pack",
@@ -1087,7 +1307,9 @@
    "icon": "notebook",
    "attrs": {
     "pack_size": 5
-   }
+   },
+   "tint": "#aa9a87",
+   "shot": "#d7d1c9"
   },
   {
    "id": "pens-10",
@@ -1097,7 +1319,9 @@
    "icon": "pen",
    "attrs": {
     "pack_size": 10
-   }
+   },
+   "tint": "#2c3646",
+   "shot": "#d1ccc7"
   },
   {
    "id": "paper-ream",
@@ -1107,7 +1331,9 @@
    "icon": "paper",
    "attrs": {
     "sheets": 500
-   }
+   },
+   "tint": "#a19888",
+   "shot": "#c7beb6"
   },
   {
    "id": "paper-box",
@@ -1117,7 +1343,9 @@
    "icon": "paper",
    "attrs": {
     "sheets": 2500
-   }
+   },
+   "tint": "#947251",
+   "shot": "#cecac1"
   },
   {
    "id": "folders-10",
@@ -1127,42 +1355,54 @@
    "icon": "folder",
    "attrs": {
     "pack_size": 10
-   }
+   },
+   "tint": "#6b635e",
+   "shot": "#d1ccc5"
   },
   {
    "id": "calculator-sci",
    "name": "Scientific calculator",
    "category": "study",
    "price": 44,
-   "icon": "calculator"
+   "icon": "calculator",
+   "tint": "#444741",
+   "shot": "#d7d4cc"
   },
   {
    "id": "backpack",
    "name": "Backpack, 25 litre",
    "category": "study",
    "price": 88,
-   "icon": "backpack"
+   "icon": "backpack",
+   "tint": "#2f2c27",
+   "shot": "#d0ccc2"
   },
   {
    "id": "desk-small",
    "name": "Study desk, 100cm",
    "category": "study",
    "price": 190,
-   "icon": "desk"
+   "icon": "desk",
+   "tint": "#b28962",
+   "shot": "#d0cdc1"
   },
   {
    "id": "chair-office",
    "name": "Office chair, swivel",
    "category": "study",
    "price": 230,
-   "icon": "chair"
+   "icon": "chair",
+   "tint": "#22221d",
+   "shot": "#c7c0ba"
   },
   {
    "id": "chair-plastic",
    "name": "Plastic chair",
    "category": "study",
    "price": 36,
-   "icon": "chair"
+   "icon": "chair",
+   "tint": "#d0cec5",
+   "shot": "#cecbbf"
   },
   {
    "id": "desk-lamp-clip",
@@ -1172,14 +1412,18 @@
    "icon": "lamp",
    "attrs": {
     "bulb_included": true
-   }
+   },
+   "tint": "#c9c5bb",
+   "shot": "#cecbbf"
   },
   {
    "id": "yoga-mat",
    "name": "Yoga mat, 6mm",
    "category": "active",
    "price": 49,
-   "icon": "mat"
+   "icon": "mat",
+   "tint": "#36332e",
+   "shot": "#d0ccc2"
   },
   {
    "id": "dumbbell-5kg",
@@ -1190,7 +1434,9 @@
    "attrs": {
     "kg": 5,
     "pack_size": 1
-   }
+   },
+   "tint": "#bfbbb6",
+   "shot": "#d2cec7"
   },
   {
    "id": "dumbbell-pair-5",
@@ -1201,7 +1447,9 @@
    "attrs": {
     "kg": 5,
     "pack_size": 2
-   }
+   },
+   "tint": "#47443c",
+   "shot": "#d4d0c7"
   },
   {
    "id": "dumbbell-adj",
@@ -1211,28 +1459,36 @@
    "icon": "dumbbell",
    "attrs": {
     "kg_max": 20
-   }
+   },
+   "tint": "#272520",
+   "shot": "#cdc9c0"
   },
   {
    "id": "skipping-rope",
    "name": "Skipping rope",
    "category": "active",
    "price": 17.0,
-   "icon": "rope"
+   "icon": "rope",
+   "tint": "#22211d",
+   "shot": "#d1cdc2"
   },
   {
    "id": "football",
    "name": "Football, size 5",
    "category": "active",
    "price": 62,
-   "icon": "ball"
+   "icon": "ball",
+   "tint": "#5c5852",
+   "shot": "#d2d0c9"
   },
   {
    "id": "water-bottle",
    "name": "Water bottle, 1 litre",
    "category": "active",
    "price": 23,
-   "icon": "waterbottle"
+   "icon": "waterbottle",
+   "tint": "#827b71",
+   "shot": "#d0cbc5"
   },
   {
    "id": "bicycle",
@@ -1248,21 +1504,27 @@
     "bike-lock",
     "helmet"
    ],
-   "flag": "no lock or helmet"
+   "flag": "no lock or helmet",
+   "tint": "#30352e",
+   "shot": "#bebcb0"
   },
   {
    "id": "bike-lock",
    "name": "Bicycle D-lock",
    "category": "active",
    "price": 58,
-   "icon": "lock"
+   "icon": "lock",
+   "tint": "#25241f",
+   "shot": "#c7c4b8"
   },
   {
    "id": "helmet",
    "name": "Cycling helmet",
    "category": "active",
    "price": 80,
-   "icon": "helmet"
+   "icon": "helmet",
+   "tint": "#252424",
+   "shot": "#d8d4ce"
   },
   {
    "id": "resistance-set",
@@ -1272,7 +1534,9 @@
    "icon": "rope",
    "attrs": {
     "pieces": 5
-   }
+   },
+   "tint": "#a48d79",
+   "shot": "#beb8ad"
   },
   {
    "id": "cooler-box",
@@ -1282,7 +1546,9 @@
    "icon": "box",
    "attrs": {
     "capacity_l": 25
-   }
+   },
+   "tint": "#4c6d87",
+   "shot": "#ccc8bf"
   }
  ],
  "needs": {

@@ -39,51 +39,41 @@ const ui = (k, s = 20, c = "currentColor", w = 1.6) =>
     stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${UI[k] || ""}</svg>`;
 
 /* ---------------------------------------------------------------- pictures
-   An item shows a photo if one exists at assets/products/<id>.<ext>, and its
-   drawing otherwise. Nothing has to be registered: drop a file in that folder
-   named after the item id and it appears. Results are cached, so a missing
-   photo is looked for once per session, not once per render. */
-const EXT = ["webp", "png", "jpg", "jpeg"];
-const imgCache = new Map();          // id -> url, or null when there is no photo
+   Every item has a photograph at assets/products/<id>.webp, so products are
+   shown as photographs and never as icons. The drawing is kept only as a
+   fallback for an item a forker adds before supplying its picture. */
+const photo = it => it.image || `assets/products/${it.id}.webp`;
 
-function findPhoto(it){
-  if (it.image) return Promise.resolve(it.image);
-  if (imgCache.has(it.id)) return Promise.resolve(imgCache.get(it.id));
-  return new Promise(resolve => {
-    let n = 0;
-    const next = () => {
-      if (n >= EXT.length){ imgCache.set(it.id, null); return resolve(null); }
-      const url = `assets/products/${it.id}.${EXT[n++]}`;
-      const probe = new Image();
-      probe.onload  = () => { imgCache.set(it.id, url); resolve(url); };
-      probe.onerror = next;
-      probe.src = url;
-    };
-    next();
-  });
+const pic = (it, size) =>
+  `<img src="${esc(photo(it))}" alt="" loading="lazy" decoding="async"
+    style="width:100%;height:100%;object-fit:cover;border-radius:inherit"
+    data-fallback="${esc(it.icon || "box")}">`;
+
+// A missing file falls back to the line drawing rather than a broken image.
+document.addEventListener("error", e => {
+  const img = e.target;
+  if (img.tagName !== "IMG" || !img.dataset.fallback) return;
+  const span = document.createElement("span");
+  span.style.cssText = "display:flex;align-items:center;justify-content:center;width:100%;height:100%";
+  span.innerHTML = icon(img.dataset.fallback, 40, "#8d8898", 1.4);
+  img.replaceWith(span);
+}, true);
+
+/* ------------------------------------------------------------------ loader
+   One waiting state for the whole store: two blobs that orbit, merge and
+   cycle hue. Used for the agent thinking, searching, comparing and planning. */
+function loader(size = 44){
+  const r1 = size * 0.30, r2 = size * 0.21, c = size / 2;
+  return `<span class="tloader" role="status" aria-label="Loading">
+    <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+      <g class="blobs">
+        <circle class="b1" cx="${c}" cy="${c}" r="${r1}" fill="#ffd400"/>
+        <circle class="b2" cx="${c}" cy="${c}" r="${r2}" fill="#ffd400"/>
+      </g>
+    </svg></span>`;
 }
-
-/** The drawing, marked so hydratePhotos() can swap a photo in behind it. */
-const pic = (it, size) => {
-  const known = it.image || imgCache.get(it.id);
-  if (known) return `<img src="${esc(known)}" alt="" loading="lazy">`;
-  return `<span data-pic="${esc(it.id)}" data-size="${size}" style="display:contents">${icon(it.icon, size, "#8d8898", 1.4)}</span>`;
-};
-
-/** After a view renders, look for photos and swap them in where they exist. */
-function hydratePhotos(){
-  for (const node of document.querySelectorAll("[data-pic]")){
-    const it = Store.item(node.dataset.pic);
-    if (!it) continue;
-    findPhoto(it).then(url => {
-      if (!url || !node.isConnected) return;
-      const img = document.createElement("img");
-      img.src = url; img.alt = ""; img.loading = "lazy";
-      img.style.cssText = "width:100%;height:100%;object-fit:cover;border-radius:inherit";
-      node.replaceWith(img);
-    });
-  }
-}
+const loadingRow = msg => `<div class="tload-row">${loader(40)}<span class="msg">${esc(msg)}</span></div>`;
+const loadingBlock = msg => `<div class="glass-2 tload-centre">${loader(64)}<span class="msg">${esc(msg)}</span></div>`;
 
 /* ------------------------------------------------------------------ toast */
 let toastT;
@@ -95,7 +85,7 @@ function toast(msg){
 /* ------------------------------------------------------------- components */
 function productCard(it){
   const tc = Store.trueCost(it.id).total;
-  return `<article class="pcard glass" data-go="product/${it.id}">
+  return `<article class="pcard glass" data-open="${it.id}">
     <button class="fav" data-fav="${it.id}" aria-pressed="${Shop.isFavourite(it.id)}" aria-label="Favourite">
       ${ui("heart",15, Shop.isFavourite(it.id) ? "#fff" : "#86838f")}</button>
     <div class="ph">${pic(it,40)}</div>
@@ -204,7 +194,7 @@ function recCard(r){
     <div class="ph">${pic(it,52)}</div>
     <div>
       <span class="pill" style="margin-bottom:7px">Good buy</span>
-      <div style="font-weight:600;font-size:15px;line-height:1.3" data-go="product/${it.id}">${esc(it.name)}</div>
+      <div style="font-weight:600;font-size:15px;line-height:1.3;cursor:pointer" data-open="${it.id}">${esc(it.name)}</div>
       <div class="tiny muted" style="margin-top:2px">${esc(CAT[it.category])} · for ${esc(r.need)}</div>
     </div>
     <div class="row"><span class="num" style="font-size:18px;font-weight:650">${money(it.price)}</span>
@@ -268,11 +258,12 @@ function applyFilters(){
     : emptyState("search","Nothing matched","Try a wider price range, or clear the filters.",
         `<button class="primary" id="fclear2">Clear filters</button>`);
   const c = $("#resultCount"); if (c) c.textContent = `${items.length} of ${Store.catalog().items.length} products`;
-  hydratePhotos();
 }
 
 /* ---- product detail ---- */
 views.product = (id) => {
+  // A shared link lands on the store with the product already lifted out.
+  setTimeout(() => openProduct(id, null), 60);
   const it = Store.item(id);
   if (!it) return emptyState("search","Product not found","That item isn't in this store.",`<a class="btn primary" href="#catalog">Browse products</a>`);
   Shop.sawProduct(id);
@@ -562,8 +553,15 @@ const SPLIT = ["#b45309","#a06a3c","#b99a74","#cfbb9b","#e0d2ba","#efe6d4"];
 
 function runPlan(text){
   const panel = $("#planOut"); if (!panel) return;
-  panel.innerHTML = `<div class="glass-2" style="padding:14px 16px;margin-top:16px" class="small muted">Working…</div>`;
+  const STEPS = ["Reading your request…","Searching the store…","Comparing true costs…","Balancing the budget…"];
+  let si = 0;
+  panel.innerHTML = `<div style="margin-top:16px">${loadingBlock(STEPS[0])}</div>`;
+  const tick = setInterval(() => {
+    const m = panel.querySelector(".msg");
+    if (m) m.textContent = STEPS[++si % STEPS.length];
+  }, 620);
   setTimeout(() => {
+    clearInterval(tick);
     let plan;
     try { plan = Store.planBasket(text); }
     catch (e) { panel.innerHTML = `<div class="why" style="margin-top:16px">I couldn't read that. Try naming a budget, like “$800 for a kitchen”.</div>`; return; }
@@ -602,9 +600,206 @@ function runPlan(text){
         </aside>
       </div>`;
     paintNav();
-    hydratePhotos();
-  }, 420);
+  }, 1500);
 }
+
+
+/* ====================== product overlay ====================================
+   Clicking a product lifts its photograph out of the card and floats it over
+   a blurred, tinted store. A FLIP transition: the image starts exactly on top
+   of the card it came from, so nothing jumps, then grows into place. Closing
+   plays it back to the same card.                                           */
+
+const PV = { id: null, from: null, busy: false };
+
+const SIZES  = { wear:["S","M","L","XL"], active:["One size"], study:["Standard"] };
+const COLOUR = ["#2c2a31","#cfc9bd","#8d9bb0","#b45309"];
+
+function heroRect(){
+  const w = innerWidth, h = innerHeight;
+  const narrow = w <= 860;
+  const panel  = narrow ? 0 : Math.min(430, w * 0.94);
+  const availW = w - panel, availH = narrow ? h * 0.46 : h;
+  const size   = Math.min(availW * 0.66, availH * 0.72, 520);
+  return { x: (availW - size) / 2, y: (availH - size) / 2 + (narrow ? 16 : 0), size };
+}
+
+function openProduct(id, fromEl){
+  const it = Store.item(id);
+  if (!it || PV.busy) return;
+  PV.busy = true; PV.id = id;
+  Shop.sawProduct(id);
+
+  const pv = $("#pv"), hero = $("#pvHero");
+  PV.from = (fromEl?.querySelector("img") || fromEl)?.getBoundingClientRect() || null;
+
+  hero.src = photo(it);
+  hero.alt = it.name;
+  placeHero(PV.from || { left: innerWidth/2 - 40, top: innerHeight/2 - 40, width: 80, height: 80 });
+
+  $("#pvBg").style.background = "rgba(236,234,240,.3)";
+  paintStage(it);
+  renderPanel(it);
+  renderThumbs(it);
+
+  pv.classList.add("on"); pv.setAttribute("aria-hidden","false");
+  document.body.style.overflow = "hidden";
+
+  requestAnimationFrame(() => {
+    void hero.offsetWidth;                       // commit the start frame
+    pv.classList.add("in");
+    sizeStage();
+    const r = heroRect();
+    hero.style.transform = `translate(${r.x}px, ${r.y}px) scale(${r.size / 100})`;
+    setTimeout(() => { pv.classList.add("settled"); PV.busy = false; }, 540);
+  });
+}
+
+/** The seamless studio backdrop, in the grey the photograph was shot on. */
+function paintStage(it){
+  const shot = it.shot || "#efeeec";
+  $("#pvStage").style.background =
+    `radial-gradient(closest-side, ${shot} 58%, ${shot}00 100%)`;
+  $("#pvTint").style.background =
+    `radial-gradient(70% 70% at 42% 48%, ${it.tint || "#b45309"}3d, transparent 74%)`;
+}
+
+/** Keep the backdrop a little larger than the hero, so the feather lands on it. */
+function sizeStage(){
+  const r = heroRect(), pad = r.size * 0.34, s = $("#pvStage").style;
+  s.left = (r.x - pad) + "px"; s.top = (r.y - pad) + "px";
+  s.width = s.height = (r.size + pad * 2) + "px";
+}
+
+/** Park the hero on a rectangle, at its natural 100px base size. */
+function placeHero(rect){
+  const hero = $("#pvHero");
+  hero.style.width = hero.style.height = "100px";
+  hero.style.left = hero.style.top = "0px";
+  hero.style.transition = "none";
+  hero.style.transform =
+    `translate(${rect.left}px, ${rect.top}px) scale(${rect.width / 100}, ${rect.height / 100})`;
+  void hero.offsetWidth;
+  hero.style.transition = "";
+}
+
+function closeProduct(){
+  const pv = $("#pv"), hero = $("#pvHero");
+  if (!pv.classList.contains("on") || PV.busy) return;
+  PV.busy = true;
+  pv.classList.remove("settled", "in");
+
+  // Go back to the card it came from, if that card is still on screen.
+  const live = PV.id && document.querySelector(`[data-open="${PV.id}"] img`);
+  const back = live?.getBoundingClientRect() || PV.from;
+  if (back) hero.style.transform =
+    `translate(${back.left}px, ${back.top}px) scale(${back.width / 100}, ${back.height / 100})`;
+
+  setTimeout(() => {
+    pv.classList.remove("on"); pv.setAttribute("aria-hidden","true");
+    document.body.style.overflow = "";
+    hero.removeAttribute("src");
+    PV.busy = false; PV.id = null;
+  }, 460);
+}
+
+function renderPanel(it){
+  const tc  = Store.trueCost(it.id);
+  const need = (it.requires || []).map(Store.item).filter(Boolean);
+  const cmp  = Store.compareValue({ candidate_ids: siblings(it.id) });
+  const rating  = (3.6 + (it.id.length % 13) / 10).toFixed(1);
+  const reviews = 40 + (Math.round(it.price * 7) % 380);
+  const sizes   = SIZES[it.category];
+
+  $("#pvPanel").innerHTML = `
+    <div class="tiny muted" style="letter-spacing:.08em;text-transform:uppercase">${esc(CAT[it.category])}</div>
+    <h2 style="font-size:24px;margin:5px 0 10px;line-height:1.15">${esc(it.name)}</h2>
+    <div class="row" style="margin-bottom:4px">
+      <span class="num" style="font-size:27px;font-weight:650">${money(it.price)}</span>
+      ${tc.total > it.price
+        ? `<span class="pill warn">${money(tc.total)} all in</span>`
+        : `<span class="pill ok">Nothing else needed</span>`}
+    </div>
+    <div class="row small muted" style="margin-bottom:14px">
+      <span class="pill ok">★ ${rating}</span><span>${reviews} ratings</span>
+      <span>·</span><span>${ui("truck",14)} In stock</span>
+    </div>
+
+    <p class="small" style="color:var(--ink-2)">${esc(it.note || it.name + ".")}</p>
+
+    ${need.length ? `<div class="why" style="margin:14px 0">Doesn't work on its own — it needs
+      ${need.map(n => `<button class="sq" data-open="${n.id}" style="padding:3px 9px;font-size:12px">${esc(n.name)} ${money(n.price)}</button>`).join(" and ")}
+      — ${money(tc.total)} in total.</div>` : ""}
+
+    ${sizes ? `<div style="margin:16px 0">
+      <div class="tiny muted" style="margin-bottom:7px">Choose your size</div>
+      <div class="sizes">${sizes.map((s,i) => `<button data-size="${s}" aria-pressed="${i===1||sizes.length===1}">${s}</button>`).join("")}</div>
+    </div>` : `<div style="margin:16px 0">
+      <div class="tiny muted" style="margin-bottom:7px">Finish</div>
+      <div class="swatches">${COLOUR.map((c,i) => `<button class="swatch" style="background:${c}" aria-label="Finish ${i+1}"></button>`).join("")}</div>
+    </div>`}
+
+    ${Object.keys(it.attrs || {}).length ? `<div style="margin:16px 0">
+      <div class="tiny muted" style="margin-bottom:5px">Specifications</div>
+      ${Object.entries(it.attrs).map(([k,v]) => `<div class="between small" style="padding:5px 0;border-bottom:1px solid var(--edge-2)">
+        <span class="muted">${esc(k.replace(/_/g," "))}</span>
+        <span class="num">${esc(Array.isArray(v) ? v.join(", ") : String(v))}</span></div>`).join("")}
+    </div>` : ""}
+
+    ${cmp.ok && cmp.ranked.length > 1 ? `<div class="why" style="margin:16px 0">
+      <strong>${ui("swap",14)} ${esc(cmp.verdict)}</strong></div>` : ""}
+
+    <div class="cardactions" style="margin-top:18px">
+      <button data-add="${it.id}">Add to cart</button>
+      <button class="primary" data-buy="${it.id}">Buy now</button>
+      <button class="sq" data-fav="${it.id}" aria-pressed="${Shop.isFavourite(it.id)}" aria-label="Favourite">${ui("heart",16)}</button>
+    </div>
+    <p class="tiny muted" style="margin-top:12px">Tally can add this for you. Only you can place the order.</p>`;
+}
+
+/** Siblings for the same job, so switching compares like with like. */
+function renderThumbs(it){
+  const sib = siblings(it.id).map(Store.item).filter(Boolean);
+  const others = sib.length > 1 ? sib
+    : Store.catalog().items.filter(x => x.category === it.category).slice(0, 5);
+  $("#pvThumbs").innerHTML = others.slice(0, 5).map(o =>
+    `<button data-swap="${o.id}" aria-pressed="${o.id === it.id}" title="${esc(o.name)}">
+       <img src="${esc(photo(o))}" alt=""></button>`).join("");
+}
+
+/** Swap the product in place, the way the reference moves between jackets. */
+function swapProduct(id){
+  const it = Store.item(id); if (!it || id === PV.id) return;
+  const hero = $("#pvHero"), pv = $("#pv");
+  PV.id = id; Shop.sawProduct(id);
+  pv.classList.remove("settled");
+  const r = heroRect();
+  hero.style.opacity = "0";
+  hero.style.transform = `translate(${r.x}px, ${r.y + 26}px) scale(${r.size / 100 * .94})`;
+  setTimeout(() => {
+    hero.src = photo(it); hero.alt = it.name;
+    paintStage(it);
+    renderPanel(it); renderThumbs(it);
+    requestAnimationFrame(() => {
+      hero.style.opacity = "1";
+      hero.style.transform = `translate(${r.x}px, ${r.y}px) scale(${r.size / 100})`;
+      setTimeout(() => pv.classList.add("settled"), 420);
+    });
+  }, 220);
+}
+
+// Keep the hero in place when the window changes size.
+addEventListener("resize", () => {
+  if (!$("#pv").classList.contains("in")) return;
+  const r = heroRect();
+  $("#pvHero").style.transform = `translate(${r.x}px, ${r.y}px) scale(${r.size / 100})`;
+  sizeStage();
+});
+addEventListener("keydown", e => { if (e.key === "Escape") closeProduct(); });
+$("#pvStage").onclick = closeProduct;
+$("#pvClose").onclick = closeProduct;
+$("#pvBg").onclick = closeProduct;
+$("#pvTint").onclick = closeProduct;
 
 /* ------------------------------------------------------------------ router */
 function route(){
@@ -616,7 +811,6 @@ function route(){
   paintNav();
   window.scrollTo({ top:0, behavior:"smooth" });
   afterRender(name);
-  hydratePhotos();
 }
 
 function afterRender(name){
@@ -641,20 +835,34 @@ function afterRender(name){
 
 /* --------------------------------------------------------------- actions */
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-fav],[data-add],[data-buy],[data-go],[data-qty],[data-del],[data-notif],[data-dismiss],[data-ptab],[data-loadlist],[data-dellist]");
+  const t = e.target.closest("[data-fav],[data-add],[data-buy],[data-go],[data-open],[data-swap],[data-size],[data-qty],[data-del],[data-notif],[data-dismiss],[data-ptab],[data-loadlist],[data-dellist]");
   if (!t) return;
   const d = t.dataset;
 
   if (d.fav !== undefined){ e.stopPropagation();
     const on = Shop.toggleFavourite(d.fav);
-    toast(on ? "Added to favourites" : "Removed from favourites"); route(); return; }
+    t.setAttribute("aria-pressed", String(on));
+    toast(on ? "Added to favourites" : "Removed from favourites");
+    if (!$("#pv").classList.contains("on")) route(); else paintNav();
+    return; }
 
   if (d.add !== undefined){ e.stopPropagation();
     const r = Shop.addToCart(d.add, 1, false);
     toast(r.ok ? `${Store.item(d.add).name} added` : r.reason); paintNav();
-    if (location.hash.startsWith("#cart")) route(); return; }
+    if (location.hash.startsWith("#cart") && !$("#pv").classList.contains("on")) route();
+    return; }
 
-  if (d.buy !== undefined){ e.stopPropagation(); Shop.addToCart(d.buy, 1, false); location.hash = "#checkout"; return; }
+  if (d.buy !== undefined){ e.stopPropagation(); Shop.addToCart(d.buy, 1, false);
+    closeProduct(); location.hash = "#checkout"; return; }
+
+  if (d.open !== undefined){ e.stopPropagation();
+    openProduct(d.open, e.target.closest("[data-open]")); return; }
+
+  if (d.swap !== undefined){ e.stopPropagation(); swapProduct(d.swap); return; }
+
+  if (d.size !== undefined){ e.stopPropagation();
+    for (const b of t.parentElement.children) b.setAttribute("aria-pressed", String(b === t));
+    return; }
 
   if (d.go !== undefined && !e.target.closest("button")){ location.hash = "#" + d.go; return; }
 
