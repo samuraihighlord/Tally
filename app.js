@@ -3,9 +3,11 @@
 import { icon } from "./icons.js";
 import * as Store from "./store.js";
 import * as Shop from "./shop-state.js";
+import * as Evaluate from "./evaluate.js";
 
 await Store.load();
 Shop.restore();
+Evaluate.setMoney(n => money(n));     // reports read in the visitor's currency
 
 const $  = s => document.querySelector(s);
 const el = (h) => { const d = document.createElement("div"); d.innerHTML = h.trim(); return d.firstElementChild; };
@@ -271,6 +273,8 @@ views.product = (id) => {
   const needs = (it.requires || []).map(Store.item).filter(Boolean);
   const related = Store.catalog().items.filter(x => x.category === it.category && x.id !== it.id).slice(0,5);
   const cmp = Store.compareValue({ candidate_ids: siblings(it.id) });
+  // Sample data for the demonstration storefront, marked "sample" wherever it is
+  // shown. Nothing in evaluate.js reads it: Tally judges on price and need alone.
   const rating = (3.6 + (it.id.length % 13) / 10).toFixed(1);
   const reviews = 40 + (it.price * 7 % 380 | 0);
   return `<div class="bc"><a href="#home">Home</a> › <a href="#category/${it.category}">${esc(CAT[it.category])}</a> › ${esc(it.name)}</div>
@@ -289,7 +293,8 @@ views.product = (id) => {
           || '<div class="muted">No further specifications listed.</div>'}
       </div>
       <h3 style="margin-top:18px;font-size:15px">Reviews</h3>
-      <div class="row small"><span class="pill ok">★ ${rating}</span><span class="muted">${reviews} ratings</span></div>
+      <div class="row small"><span class="pill ok">★ ${rating}</span><span class="muted">${reviews} ratings</span>
+        <span class="ec-src" title="This is a demonstration catalogue: it carries no real reviews, so this figure is sample data and Tally never reasons from it.">sample</span></div>
     </div>
 
     <div class="stack">
@@ -345,10 +350,11 @@ views.cart = () => {
     <div class="glass panel">
       <div class="between" style="margin-bottom:6px"><h2 style="font-size:18px">Basket (${c.count})</h2>
         <button class="ghost small" id="saveList">Save as list</button></div>
+      <div class="tiny muted" style="margin:-2px 0 10px">Open any item for Tally's report on it.</div>
       ${c.lines.map(l => { const it = Store.item(l.id); return `<div class="listrow">
-        <div class="thumb">${pic(it,28)}</div>
+        <div class="thumb" data-card="${it.id}" style="cursor:zoom-in">${pic(it,28)}</div>
         <div style="flex:1 1 auto;min-width:0">
-          <a href="#product/${it.id}" style="font-weight:500">${esc(it.name)}</a>
+          <button class="linklike" data-card="${it.id}" style="font-weight:500">${esc(it.name)}</button>
           <div class="tiny muted">${esc(CAT[it.category])} · ${money(it.price)} each
             ${Shop.addedByAgent(it.id) ? ` · <span style="color:var(--accent-2)">added by Tally</span>` : ""}</div>
         </div>
@@ -722,6 +728,7 @@ function renderPanel(it){
     </div>
     <div class="row small muted" style="margin-bottom:14px">
       <span class="pill ok">★ ${rating}</span><span>${reviews} ratings</span>
+      <span class="ec-src" title="This is a demonstration catalogue: it carries no real reviews, so this figure is sample data and Tally never reasons from it.">sample</span>
       <span>·</span><span>${ui("truck",14)} In stock</span>
     </div>
 
@@ -795,7 +802,10 @@ addEventListener("resize", () => {
   $("#pvHero").style.transform = `translate(${r.x}px, ${r.y}px) scale(${r.size / 100})`;
   sizeStage();
 });
-addEventListener("keydown", e => { if (e.key === "Escape") closeProduct(); });
+addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if ($("#ec").classList.contains("on")) closeCard(); else closeProduct();
+});
 $("#pvStage").onclick = closeProduct;
 $("#pvClose").onclick = closeProduct;
 $("#pvBg").onclick = closeProduct;
@@ -834,10 +844,177 @@ function afterRender(name){
 }
 
 /* --------------------------------------------------------------- actions */
+
+/* ===========================================================================
+   The scouting report.
+   A basket item opened as an evaluation card: what it costs once everything it
+   needs is counted, where it stands against the things that do the same job,
+   and what the catalogue cannot tell us. Every line is traceable — see
+   evaluate.js. Nothing here is invented.
+   =========================================================================== */
+const EC = { id: null, busy: false, from: null };
+
+const tick  = '<svg viewBox="0 0 24 24"><path d="M4 12.6l5 5L20 6.5"/></svg>';
+const cross = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+/* Where a line came from: stated in the catalogue, or worked out by Tally. */
+const srcTag = s => s === "spec"
+  ? `<span class="ec-src spec" title="Stated in the catalogue">spec</span>`
+  : `<span class="ec-src" title="Worked out by Tally from the catalogue">computed</span>`;
+
+function openCard(id, fromEl){
+  const r = Evaluate.evaluate(id, new Set(Shop.cart().lines.map(l => l.id)));
+  if (!r || EC.busy) return;
+  EC.busy = true; EC.id = id; EC.from = fromEl || null;
+
+  const ec = $("#ec");
+  $("#ecTint").style.background =
+    `radial-gradient(58% 58% at 50% 42%, ${r.item.tint || "#b45309"}44, transparent 72%)`;
+  $("#ecCard").innerHTML = cardHTML(r);
+  ec.classList.add("on"); ec.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+
+  requestAnimationFrame(() => {
+    ec.classList.add("in");
+    // bars fill after the card has landed, so the motion reads as one gesture
+    setTimeout(() => {
+      for (const b of ec.querySelectorAll(".ec-bar i")) b.style.width = b.dataset.w + "%";
+      $("#ecCard").querySelector(".ec-close")?.focus({ preventScroll: true });
+      EC.busy = false;
+    }, 120);
+  });
+}
+
+function closeCard(){
+  const ec = $("#ec");
+  if (!ec.classList.contains("on") || EC.busy) return;
+  EC.busy = true;
+  ec.classList.remove("in");
+  setTimeout(() => {
+    ec.classList.remove("on"); ec.setAttribute("aria-hidden", "true");
+    $("#ecCard").innerHTML = "";
+    // the basket is never touched by opening a report, so the page behind is
+    // exactly as it was: restoring the scroll is simply releasing it
+    document.body.style.overflow = "";
+    EC.busy = false;
+    const back = EC.id && document.querySelector(`[data-card="${EC.id}"]`);
+    back?.focus?.({ preventScroll: true });
+    EC.id = null;
+  }, 360);
+}
+
+/** Redraw in place, after the basket changed under it. */
+function refreshCard(){
+  if (!EC.id) return;
+  if (!Shop.cart().lines.some(l => l.id === EC.id)) return closeCard();
+  const r = Evaluate.evaluate(EC.id, new Set(Shop.cart().lines.map(l => l.id)));
+  $("#ecCard").innerHTML = cardHTML(r);
+  requestAnimationFrame(() => {
+    for (const b of $("#ecCard").querySelectorAll(".ec-bar i")) b.style.width = b.dataset.w + "%";
+  });
+}
+
+function cardHTML(r){
+  const it = r.item;
+  const alt = r.alternatives.find(a => a.all < r.all);
+  return `
+  <button class="ec-close" aria-label="Close report" title="Close (Esc)">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+
+  <div class="ec-shot" style="background:${it.shot || "#efeeec"}">
+    <img src="${esc(photo(it))}" alt="" decoding="async" data-fallback="${esc(it.icon || "box")}">
+    <div class="ec-band">
+      <div class="ec-eyebrow">${esc(CAT[it.category])}${r.need ? ` · ${esc(r.need)}` : ""}</div>
+      <div class="ec-name">${esc(it.name)}</div>
+    </div>
+  </div>
+
+  <div class="ec-body">
+    <div class="ec-prices">
+      <span class="ec-price">${money(it.price)}</span>
+      ${r.hidden > 0
+        ? `<span class="ec-all">${money(r.all)} once everything it needs is counted</span>`
+        : `<span class="ec-all">Nothing else needed</span>`}
+    </div>
+
+    <div class="ec-verdict">
+      <b>Tally's verdict — ${esc(r.verdict.band)}</b>
+      <p>${esc(r.verdict.text)}</p>
+    </div>
+
+    <div>
+      <div class="ec-h">How it measures up</div>
+      <div style="display:grid;gap:11px">
+      ${r.stats.map(s => `<div class="ec-stat">
+        <div class="between"><span>${esc(s.label)}</span>
+          <span class="num" style="font-weight:600">${s.value}</span></div>
+        <div class="ec-bar"><i data-w="${Math.max(0, Math.min(100, s.value))}"></i></div>
+        <div class="ec-note">${esc(s.note)} ${srcTag(s.src)}</div>
+      </div>`).join("")}
+      </div>
+    </div>
+
+    <div class="ec-lists">
+      ${r.pros.length ? `<div><div class="ec-h">In its favour</div>
+        ${r.pros.map(p => `<div class="ec-li ec-pro" style="margin-bottom:7px">${tick}
+          <span style="flex:1 1 auto">${esc(p.text)}</span>${srcTag(p.src)}</div>`).join("")}</div>` : ""}
+      <div><div class="ec-h">Against it</div>
+        ${r.cons.length
+          ? r.cons.map(p => `<div class="ec-li ec-con" style="margin-bottom:7px">${cross}
+              <span style="flex:1 1 auto">${esc(p.text)}</span>${srcTag(p.src)}</div>`).join("")
+          : `<div class="ec-note">Nothing in the catalogue counts against it: it needs nothing
+              else, and nothing that does the same job costs less once everything is added up.</div>`}
+      </div>
+    </div>
+
+    <div class="ec-gap">Not weighed here: ${esc(listOf(r.missing))}. This shop does not
+      hold those figures, so Tally does not guess at them.</div>
+
+    <div class="ec-actions">
+      <button class="ghost" data-eckeep="1">Keep in basket</button>
+      <button class="ghost" data-ecdel="${it.id}">Remove from basket</button>
+      <button class="${alt ? "primary" : "ghost"} wide" data-ecbetter="${it.id}" ${alt ? "" : "disabled"}>
+        ${alt ? `Find a better alternative — ${money(r.all - alt.all)} cheaper` : "Nothing here beats it"}
+      </button>
+      <button class="ghost wide" data-ecfull="${it.id}">View full details</button>
+    </div>
+  </div>`;
+}
+
+const listOf = xs => xs.length < 2 ? (xs[0] || "")
+  : xs.slice(0, -1).join(", ") + " or " + xs[xs.length - 1];
+
+$("#ecBg").addEventListener("click", closeCard);
+$("#ec").addEventListener("click", e => { if (e.target.id === "ec") closeCard(); });
+
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-fav],[data-add],[data-buy],[data-go],[data-open],[data-swap],[data-size],[data-qty],[data-del],[data-notif],[data-dismiss],[data-ptab],[data-loadlist],[data-dellist]");
+  const t = e.target.closest("[data-fav],[data-add],[data-buy],[data-go],[data-open],[data-swap],[data-size],[data-qty],[data-del],[data-notif],[data-dismiss],[data-ptab],[data-loadlist],[data-dellist],[data-card],[data-eckeep],[data-ecdel],[data-ecbetter],[data-ecfull],.ec-close");
   if (!t) return;
   const d = t.dataset;
+
+  if (t.classList.contains("ec-close")){ e.stopPropagation(); closeCard(); return; }
+
+  if (d.card !== undefined){ e.stopPropagation();
+    openCard(d.card, t); return; }
+
+  if (d.eckeep !== undefined){ e.stopPropagation();
+    closeCard(); toast("Kept in your basket"); return; }
+
+  if (d.ecdel !== undefined){ e.stopPropagation();
+    Shop.removeFromCart(d.ecdel); toast("Removed"); closeCard(); route(); paintNav(); return; }
+
+  if (d.ecbetter !== undefined){ e.stopPropagation();
+    const win = Evaluate.better(d.ecbetter, new Set(Shop.cart().lines.map(l => l.id)));
+    if (!win) return toast("Nothing here covers this for less");
+    Shop.removeFromCart(d.ecbetter); Shop.addToCart(win.item.id, 1, true);
+    route(); paintNav();
+    EC.id = win.item.id; refreshCard();
+    toast(`Swapped to ${win.item.name} — ${money(win.saves)} less, all in`);
+    return; }
+
+  if (d.ecfull !== undefined){ e.stopPropagation();
+    const id = d.ecfull, from = document.querySelector(`[data-card="${id}"]`);
+    closeCard(); setTimeout(() => openProduct(id, from), 380); return; }
 
   if (d.fav !== undefined){ e.stopPropagation();
     const on = Shop.toggleFavourite(d.fav);
