@@ -1,0 +1,535 @@
+{
+ "_note": "US market prices, observed from Walmart/Target listings Dec 2026. source = the comparable product the figure came from.",
+ "mattress-foam-q": {
+  "price": 189,
+  "src": "Mainstays 10in queen memory foam, Walmart budget anchor $169-199"
+ },
+ "mattress-ortho-q": {
+  "price": 349,
+  "src": "12in hybrid queen, Walmart $343.99"
+ },
+ "mattress-foam-s": {
+  "price": 109,
+  "src": "twin foam, ~58% of queen"
+ },
+ "bedframe-basic-q": {
+  "price": 69,
+  "src": "FSCHOS/Novilla queen metal platform, Walmart $59.99-75.99"
+ },
+ "bedframe-slatted-q": {
+  "price": 109,
+  "src": "queen platform with wood slat support, Walmart ~$99-120"
+ },
+ "slats-q": {
+  "price": 49,
+  "src": "queen slat roll/bunkie board, ~$45-55"
+ },
+ "pillow-std": {
+  "price": 13,
+  "src": "single standard pillow, Walmart ~$12-14"
+ },
+ "pillow-pack2": {
+  "price": 21,
+  "src": "Sertapedic Extra Firm std/queen 2-pack, Walmart $20.88"
+ },
+ "duvet-q": {
+  "price": 32,
+  "src": "Mainstays full/queen down-alternative comforter, Walmart $33.17"
+ },
+ "sheets-q": {
+  "price": 32,
+  "src": "Color Sense 100% cotton percale queen set, Target $32.99"
+ },
+ "sheets-q-premium": {
+  "price": 69,
+  "src": "400TC cotton sateen queen, Target $49.99-90"
+ },
+ "mosquito-net": {
+  "price": 25,
+  "src": "queen mosquito net canopy, ~$22-28"
+ },
+ "pan-20-basic": {
+  "price": 12,
+  "src": "Farberware Easy Clean 8in nonstick, Walmart $10.47"
+ },
+ "lid-20": {
+  "price": 9,
+  "src": "8in universal glass pan lid, ~$8-10"
+ },
+ "pan-24-lidded": {
+  "price": 24,
+  "src": "10in nonstick with lid, SENSARTE 2-pc set $26.99"
+ },
+ "pan-28-pro": {
+  "price": 29,
+  "src": "12in cast iron skillet, Ozark Trail $24.47 / Lodge ~$30"
+ },
+ "kettle-1l": {
+  "price": 17,
+  "src": "Brentwood BPA-free 1L cordless, Walmart $16.09"
+ },
+ "kettle-17l": {
+  "price": 25,
+  "src": "1.7L stainless, Walmart $16.84-30.62"
+ },
+ "knife-chef": {
+  "price": 17,
+  "src": "Chicago Cutlery Essentials 8in chef, Walmart $18.62"
+ },
+ "knife-paring": {
+  "price": 7,
+  "src": "3.5in paring knife, ~$6-8"
+ },
+ "knife-block-5": {
+  "price": 45,
+  "src": "Cooks Standard 6-pc with block, Walmart $35.99; 5-pc blocks $40-50"
+ },
+ "pot-2l": {
+  "price": 14,
+  "src": "Mainstays 3-pc 1qt+2qt sauce pan set, Walmart $15.97"
+ },
+ "pot-4l": {
+  "price": 22,
+  "src": "Walchoice 4qt stainless stockpot with lid"
+ },
+ "pot-set-4": {
+  "price": 34,
+  "src": "Mainstays stainless 10-pc cookware $29.97; 4-pc pot sets $30-40"
+ },
+ "plates-4": {
+  "price": 16,
+  "src": "Mainstays Brynn 12-pc stoneware $29.96, service for 4"
+ },
+ "plates-8": {
+  "price": 28,
+  "src": "16-pc stoneware service for 4, Walmart $29.96-45.99"
+ },
+ "cutlery-16": {
+  "price": 17,
+  "src": "Jetcloudlive 20-pc stainless flatware for 4, Walmart"
+ },
+ "mugs-4": {
+  "price": 14,
+  "src": "4 mugs within 16-pc sets, Walmart"
+ },
+ "microwave-20l": {
+  "price": 64,
+  "src": "Mainstays 0.7 cu ft 700W, Walmart $58-65; Frigidaire $69.99"
+ },
+ "blender-15l": {
+  "price": 39,
+  "src": "VAVSEA 1000W 54oz, Walmart $55.99; budget blenders $25-45"
+ },
+ "hob-2burner": {
+  "price": 45,
+  "src": "portable 2-burner gas stove, US camp/tabletop ~$40-50"
+ },
+ "gas-cylinder": {
+  "price": 60,
+  "src": "20lb propane tank with regulator, US ~$55-65"
+ },
+ "kettle-filter": {
+  "price": 42,
+  "src": "filter kettle / Brita-style, US ~$38-45"
+ },
+ "filter-cart": {
+  "price": 9,
+  "src": "replacement filter cartridge, US ~$8-10"
+ },
+ "detergent-1l": {
+  "price": 5,
+  "src": "Arm & Hammer 33 fl oz, 33 loads, Walmart $3.84"
+ },
+ "detergent-5l": {
+  "price": 14,
+  "src": "Arm & Hammer Sensitive 170 fl oz, 170 loads, Walmart $13.98"
+ },
+ "dish-soap": {
+  "price": 4.5,
+  "src": "Palmolive Ultra 32.5 fl oz, Walmart $4.36"
+ },
+ "surface-spray": {
+  "price": 4,
+  "src": "Clorox bleach-free all purpose 32 fl oz, Walmart $3.98"
+ },
+ "bleach-2l": {
+  "price": 4,
+  "src": "Great Value Low Splash bleach 81 fl oz, Walmart $4.47"
+ },
+ "shelf-3tier": {
+  "price": 26,
+  "src": "3-tier wire/plastic shelving, Walmart ~$25-27"
+ },
+ "shelf-5tier": {
+  "price": 40,
+  "src": "5-Tier Heavy Duty wire shelving 21x12x54in, Walmart $39.88"
+ },
+ "wardrobe-fabric": {
+  "price": 35,
+  "src": "fabric portable closet, Walmart ~$30-40"
+ },
+ "wardrobe-wood": {
+  "price": 160,
+  "src": "two-door wood wardrobe, Walmart ~$150-180"
+ },
+ "boxes-3": {
+  "price": 18,
+  "src": "3 fabric/plastic storage bins, Walmart ~$16-20"
+ },
+ "hangers-20": {
+  "price": 10,
+  "src": "20-pack velvet/plastic hangers, Walmart ~$9-12"
+ },
+ "drawer-unit": {
+  "price": 32,
+  "src": "3-drawer unit; Mainstays Ardent 3-tier tower $49.88"
+ },
+ "shoe-rack": {
+  "price": 22,
+  "src": "4-tier shoe rack, Walmart ~$20-25"
+ },
+ "suitcase-large": {
+  "price": 70,
+  "src": "large hardside spinner, Walmart ~$60-80"
+ },
+ "laundry-basket": {
+  "price": 12,
+  "src": "plastic laundry basket, Walmart ~$10-14"
+ },
+ "bulb-led": {
+  "price": 2.5,
+  "src": "Great Value A19 LED 4-pack $6.97 = $1.74 each; single-bulb retail ~$2.50"
+ },
+ "bulb-led-4": {
+  "price": 7,
+  "src": "Great Value A19 LED 60W eqv, 4 pack, Walmart $6.97"
+ },
+ "lamp-basic": {
+  "price": 18,
+  "src": "basic table lamp, bulb not included, Walmart ~$16-20"
+ },
+ "lamp-designer": {
+  "price": 55,
+  "src": "designer arc table lamp, ~$50-65"
+ },
+ "floor-lamp": {
+  "price": 35,
+  "src": "Mainstays 72in combo floor lamp, bulb included"
+ },
+ "extension-4": {
+  "price": 9,
+  "src": "4-outlet extension lead, ~$8-10"
+ },
+ "extension-6-surge": {
+  "price": 17,
+  "src": "6-outlet surge protector, ~$15-20"
+ },
+ "standing-fan": {
+  "price": 30,
+  "src": "16in oscillating stand fan, Walmart ~$27-35"
+ },
+ "rechargeable-fan": {
+  "price": 38,
+  "src": "12in rechargeable/battery fan, ~$35-42"
+ },
+ "torch-rechargeable": {
+  "price": 15,
+  "src": "rechargeable LED flashlight, ~$13-18"
+ },
+ "inverter-1kva": {
+  "price": 160,
+  "src": "1000W pure sine inverter, no battery, US ~$140-180"
+ },
+ "battery-200ah": {
+  "price": 399,
+  "src": "200Ah deep cycle AGM/LiFePO4 entry, US ~$350-450"
+ },
+ "earbuds-basic": {
+  "price": 17,
+  "src": "onn / VEAT00L wireless earbuds, Walmart $16.06-19.97"
+ },
+ "earbuds-long": {
+  "price": 39,
+  "src": "Soundcore Life P2 Mini class, longer battery, ~$35-45"
+ },
+ "headphones-over": {
+  "price": 69,
+  "src": "JBL Tune 710BT over-ear, Walmart $69.83"
+ },
+ "speaker-bt": {
+  "price": 39,
+  "src": "mid bluetooth speaker; Bose SoundLink Micro II $129 is premium"
+ },
+ "powerbank-10k": {
+  "price": 19,
+  "src": "10,000mAh power bank, ~$17-22"
+ },
+ "powerbank-20k": {
+  "price": 32,
+  "src": "20,000mAh power bank, ~$29-36"
+ },
+ "mouse-wireless": {
+  "price": 12,
+  "src": "basic wireless mouse, ~$10-14"
+ },
+ "keyboard-wireless": {
+  "price": 22,
+  "src": "wireless keyboard, ~$20-25"
+ },
+ "laptop-stand": {
+  "price": 28,
+  "src": "aluminium laptop stand, ~$25-32"
+ },
+ "router-4g": {
+  "price": 65,
+  "src": "4G LTE wifi router, ~$55-75"
+ },
+ "printer-cheap": {
+  "price": 89,
+  "src": "Canon PIXMA TR4722 class budget inkjet, ~$79-100 (Consumer Reports)"
+ },
+ "cartridge-exp": {
+  "price": 45,
+  "src": "standard ink cartridge set; CR estimates $68/yr ink on this class"
+ },
+ "printer-tank": {
+  "price": 179,
+  "src": "Epson EcoTank ET-2800, Best Buy $179.99 / Target $169.99"
+ },
+ "ink-bottle": {
+  "price": 18,
+  "src": "EcoTank replacement ink bottle"
+ },
+ "razor-handle": {
+  "price": 9,
+  "src": "Gillette Fusion5 Power handle + 1 refill, Walmart $12.97; handle alone ~$9"
+ },
+ "razor-blades": {
+  "price": 19,
+  "src": "Gillette ProGlide 4 blade refills, Walmart $13.25-20.99; Fusion5 4ct $19.97"
+ },
+ "razor-electric": {
+  "price": 45,
+  "src": "entry electric shaver; Braun Series 7 $279.94 is premium"
+ },
+ "clippers": {
+  "price": 28,
+  "src": "Wahl-class home hair clipper kit, ~$25-35"
+ },
+ "toothbrush-4": {
+  "price": 5,
+  "src": "4-pack manual toothbrushes, Walmart ~$4-6"
+ },
+ "toothpaste": {
+  "price": 3,
+  "src": "Colgate Cavity Protection 6 oz, Walmart $1.97; 150ml ~$3"
+ },
+ "shampoo-400": {
+  "price": 7,
+  "src": "Herbal Essences 13.5 fl oz; dual pack $14.97"
+ },
+ "shampoo-1l": {
+  "price": 13,
+  "src": "1-litre/33oz salon-size shampoo, ~$12-15"
+ },
+ "soap-6": {
+  "price": 6,
+  "src": "6-bar bath soap pack, ~$5-7"
+ },
+ "towel-bath": {
+  "price": 9,
+  "src": "single cotton bath towel, ~$8-10"
+ },
+ "towel-set-4": {
+  "price": 26,
+  "src": "Mainstays Performance 4-piece bath towel set, Walmart ~$24-28"
+ },
+ "mirror-wall": {
+  "price": 25,
+  "src": "60cm round wall mirror, ~$22-28"
+ },
+ "yoga-mat": {
+  "price": 20,
+  "src": "6mm yoga mat; ProsourceFit puzzle mat $26.99, basic $15-22"
+ },
+ "dumbbell-5kg": {
+  "price": 12,
+  "src": "single 10-12lb neoprene dumbbell, ~$11-14"
+ },
+ "dumbbell-pair-5": {
+  "price": 19,
+  "src": "CAP Barbell 5lb neoprene dumbbell pair, Walmart ~$17-21"
+ },
+ "dumbbell-adj": {
+  "price": 109,
+  "src": "FitRx SmartBell 52.5lb adjustable, Walmart $109.00"
+ },
+ "skipping-rope": {
+  "price": 8,
+  "src": "speed skipping rope, ~$7-10"
+ },
+ "football": {
+  "price": 20,
+  "src": "size 5 football, ~$18-25"
+ },
+ "water-bottle": {
+  "price": 12,
+  "src": "1-litre insulated/tritan bottle, ~$10-15"
+ },
+ "bicycle": {
+  "price": 249,
+  "src": "Hyper 700c hybrid $228; Schwinn Trailway $349.99; city bike mid ~$249"
+ },
+ "bike-lock": {
+  "price": 22,
+  "src": "Bell Catalyst U-lock $34.98; Concord 9.5in U-lock $14.96"
+ },
+ "helmet": {
+  "price": 20,
+  "src": "Schwinn Excursion adult helmet $26.60; Concord adult $14.96"
+ },
+ "resistance-set": {
+  "price": 15,
+  "src": "5-piece resistance band set; Gaiam loop band kit $10.98"
+ },
+ "cooler-box": {
+  "price": 35,
+  "src": "25-litre hard cooler, ~$30-40"
+ },
+ "chair-office": {
+  "price": 49,
+  "src": "Mainstays office chair $25.55-35; mid swivel task chair ~$45-55"
+ },
+ "chair-plastic": {
+  "price": 16,
+  "src": "basic stacking plastic chair, ~$14-18"
+ },
+ "desk-small": {
+  "price": 55,
+  "src": "small study/computer desk, ~$45-65"
+ },
+ "desk-lamp-clip": {
+  "price": 18,
+  "src": "BCOOSS/clip LED desk lamp, Walmart ~$16-20"
+ },
+ "backpack": {
+  "price": 25,
+  "src": "25L backpack; SANMADROLA $19.98, mid ~$25-35"
+ },
+ "calculator-sci": {
+  "price": 15,
+  "src": "TI-30XIIS $14.24 / TI-30XS MultiView $19.95, Walmart"
+ },
+ "notebook-a5": {
+  "price": 2,
+  "src": "Pen+Gear 1-subject notebook, Walmart $0.97-3.36"
+ },
+ "notebook-5pack": {
+  "price": 8,
+  "src": "5 single-subject notebooks at Pen+Gear pricing"
+ },
+ "pens-10": {
+  "price": 2,
+  "src": "BIC Cristal Xtra Smooth 10 pack, Walmart $1.57"
+ },
+ "paper-ream": {
+  "price": 6,
+  "src": "Pen+Gear copy paper 1 ream $5.77; HP $6.97"
+ },
+ "paper-box": {
+  "price": 26,
+  "src": "Pen+Gear 3-ream $17.14, 10-ream $49.97; 5 reams ~$26"
+ },
+ "folders-10": {
+  "price": 5,
+  "src": "10-pack document folders, Walmart ~$4-6"
+ },
+ "tshirt-plain": {
+  "price": 7,
+  "src": "men's basic crew tee, Walmart from $4.08"
+ },
+ "tshirt-3pack": {
+  "price": 13,
+  "src": "George/Gildan men's 3-pack crew tee, Walmart ~$12-14"
+ },
+ "shirt-formal": {
+  "price": 22,
+  "src": "men's long-sleeve dress shirt, Walmart ~$20-25"
+ },
+ "trousers-chino": {
+  "price": 25,
+  "src": "men's chino trousers, Walmart ~$22-28"
+ },
+ "jeans": {
+  "price": 25,
+  "src": "Lee regular fit stretch jeans $27.98; George from $12.98"
+ },
+ "socks-6": {
+  "price": 9,
+  "src": "6-pack men's socks, Walmart ~$8-10"
+ },
+ "sneakers": {
+  "price": 29,
+  "src": "canvas sneakers, Walmart ~$25-35"
+ },
+ "shoes-formal": {
+  "price": 45,
+  "src": "men's leather dress shoes, Walmart ~$40-55"
+ },
+ "sandals": {
+  "price": 14,
+  "src": "slides/sandals, ~$12-16"
+ },
+ "jacket-light": {
+  "price": 35,
+  "src": "men's light jacket, ~$30-40"
+ },
+ "cap": {
+  "price": 12,
+  "src": "baseball cap, ~$10-14"
+ },
+ "iron-steam": {
+  "price": 22,
+  "src": "Hamilton Beach / PurSteam steam iron, Walmart ~$20-25"
+ },
+ "ironing-board": {
+  "price": 27,
+  "src": "Mainstays full-size T-leg ironing board, Walmart $27.22"
+ },
+ "mop-bucket": {
+  "price": 25,
+  "src": "mop and bucket set, ~$22-28"
+ },
+ "broom": {
+  "price": 14,
+  "src": "broom and dustpan set, ~$12-16"
+ },
+ "sponges-6": {
+  "price": 4,
+  "src": "6-pack scrub sponges, ~$3.50-4.50"
+ },
+ "cloths-10": {
+  "price": 8,
+  "src": "10-pack microfibre cloths, ~$7-9"
+ },
+ "bin-30l": {
+  "price": 22,
+  "src": "8-gallon/30L kitchen trash can, ~$20-25"
+ },
+ "bin-bags": {
+  "price": 9,
+  "src": "50-count tall kitchen bags, ~$8-10"
+ },
+ "drying-rack": {
+  "price": 25,
+  "src": "folding clothes drying rack, ~$22-30"
+ },
+ "board-large": {
+  "price": 12,
+  "src": "large plastic/bamboo chopping board, ~$10-14"
+ },
+ "utensils-5": {
+  "price": 12,
+  "src": "5-piece nylon cooking utensil set, ~$10-14"
+ }
+}

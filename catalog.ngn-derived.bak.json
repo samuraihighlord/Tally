@@ -1,0 +1,2151 @@
+{
+ "version": 2,
+ "store": "Tally Demo Store",
+ "disclaimer": "Demo catalogue. Invented products and invented prices. Not a real shop.",
+ "categories": [
+  {
+   "id": "sleep",
+   "label": "Sleep"
+  },
+  {
+   "id": "kitchen",
+   "label": "Kitchen"
+  },
+  {
+   "id": "cleaning",
+   "label": "Cleaning"
+  },
+  {
+   "id": "storage",
+   "label": "Storage"
+  },
+  {
+   "id": "power",
+   "label": "Lighting & power"
+  },
+  {
+   "id": "tech",
+   "label": "Tech"
+  },
+  {
+   "id": "care",
+   "label": "Personal care"
+  },
+  {
+   "id": "wear",
+   "label": "Clothing"
+  },
+  {
+   "id": "study",
+   "label": "Study & office"
+  },
+  {
+   "id": "active",
+   "label": "Sports & outdoors"
+  }
+ ],
+ "items": [
+  {
+   "id": "mattress-foam-q",
+   "name": "Queen foam mattress, 15cm",
+   "category": "sleep",
+   "price": 190,
+   "icon": "mattress",
+   "attrs": {
+    "size": "queen",
+    "sleeps": 2
+   },
+   "tint": "#d4d1cb",
+   "shot": "#cac6be"
+  },
+  {
+   "id": "mattress-ortho-q",
+   "name": "Queen orthopaedic mattress, 25cm",
+   "category": "sleep",
+   "price": 475,
+   "icon": "mattress",
+   "attrs": {
+    "size": "queen",
+    "sleeps": 2
+   },
+   "tint": "#9c8f7b",
+   "shot": "#c0b8ae"
+  },
+  {
+   "id": "mattress-foam-s",
+   "name": "Single foam mattress, 15cm",
+   "category": "sleep",
+   "price": 110,
+   "icon": "mattress",
+   "attrs": {
+    "size": "single",
+    "sleeps": 1
+   },
+   "tint": "#d3d0c8",
+   "shot": "#c8c5bb"
+  },
+  {
+   "id": "bedframe-basic-q",
+   "name": "Queen bed frame, metal",
+   "category": "sleep",
+   "price": 155,
+   "icon": "bed",
+   "attrs": {
+    "slats_included": false
+   },
+   "requires": [
+    "slats-q"
+   ],
+   "flag": "slat base sold separately",
+   "tint": "#b2aea5",
+   "shot": "#bcb9b0"
+  },
+  {
+   "id": "bedframe-slatted-q",
+   "name": "Queen bed frame with sprung slats",
+   "category": "sleep",
+   "price": 230,
+   "icon": "bed",
+   "attrs": {
+    "slats_included": true
+   },
+   "tint": "#ae9d88",
+   "shot": "#bdb5ac"
+  },
+  {
+   "id": "slats-q",
+   "name": "Queen slat base",
+   "category": "sleep",
+   "price": 95,
+   "icon": "bed",
+   "tint": "#ab8e73",
+   "shot": "#c5bdb4"
+  },
+  {
+   "id": "pillow-std",
+   "name": "Standard pillow",
+   "category": "sleep",
+   "price": 17.0,
+   "icon": "pillow",
+   "attrs": {
+    "pack_size": 1
+   },
+   "tint": "#978f84",
+   "shot": "#c0bdb5"
+  },
+  {
+   "id": "pillow-pack2",
+   "name": "Standard pillows, pack of 2",
+   "category": "sleep",
+   "price": 31,
+   "icon": "pillow",
+   "attrs": {
+    "pack_size": 2
+   },
+   "tint": "#999286",
+   "shot": "#c6c2b8"
+  },
+  {
+   "id": "duvet-q",
+   "name": "Queen duvet, 4 tog",
+   "category": "sleep",
+   "price": 72,
+   "icon": "duvet",
+   "tint": "#a0998a",
+   "shot": "#c8c5ba"
+  },
+  {
+   "id": "sheets-q",
+   "name": "Queen sheet set",
+   "category": "sleep",
+   "price": 49,
+   "icon": "sheets",
+   "attrs": {
+    "pieces": 3
+   },
+   "tint": "#8c857b",
+   "shot": "#c8c5b9"
+  },
+  {
+   "id": "sheets-q-premium",
+   "name": "Queen sheet set, 400 thread",
+   "category": "sleep",
+   "price": 130,
+   "icon": "sheets",
+   "attrs": {
+    "pieces": 3
+   },
+   "tint": "#c4b59c",
+   "shot": "#d5d3c8"
+  },
+  {
+   "id": "mosquito-net",
+   "name": "Mosquito net, queen",
+   "category": "sleep",
+   "price": 27,
+   "icon": "duvet",
+   "tint": "#ccc9c2",
+   "shot": "#c7c3b9"
+  },
+  {
+   "id": "pan-20-basic",
+   "name": "20cm non-stick frying pan",
+   "category": "kitchen",
+   "price": 32,
+   "icon": "pan",
+   "attrs": {
+    "diameter_cm": 20,
+    "lid_included": false
+   },
+   "requires": [
+    "lid-20"
+   ],
+   "flag": "no lid included",
+   "tint": "#3c3833",
+   "shot": "#d1cdc2"
+  },
+  {
+   "id": "lid-20",
+   "name": "20cm glass pan lid",
+   "category": "kitchen",
+   "price": 16.0,
+   "icon": "lid",
+   "attrs": {
+    "diameter_cm": 20
+   },
+   "tint": "#ccc9c2",
+   "shot": "#d3cfc9"
+  },
+  {
+   "id": "pan-24-lidded",
+   "name": "24cm non-stick frying pan with lid",
+   "category": "kitchen",
+   "price": 44,
+   "icon": "pan",
+   "attrs": {
+    "diameter_cm": 24,
+    "lid_included": true
+   },
+   "tint": "#545149",
+   "shot": "#cecac3"
+  },
+  {
+   "id": "pan-28-pro",
+   "name": "28cm cast iron skillet",
+   "category": "kitchen",
+   "price": 105,
+   "icon": "pan",
+   "attrs": {
+    "diameter_cm": 28,
+    "lid_included": false
+   },
+   "tint": "#2f2e28",
+   "shot": "#cac6bb"
+  },
+  {
+   "id": "kettle-1l",
+   "name": "Electric kettle, 1.0 litre",
+   "category": "kitchen",
+   "price": 35,
+   "icon": "kettle",
+   "attrs": {
+    "capacity_l": 1.0
+   },
+   "flag": "fills about four cups",
+   "tint": "#d0cdc8",
+   "shot": "#d0ccc6"
+  },
+  {
+   "id": "kettle-17l",
+   "name": "Electric kettle, 1.7 litre",
+   "category": "kitchen",
+   "price": 58,
+   "icon": "kettle",
+   "attrs": {
+    "capacity_l": 1.7
+   },
+   "tint": "#79736a",
+   "shot": "#d7d4cf"
+  },
+  {
+   "id": "kettle-filter",
+   "name": "Filter kettle, 1.5 litre",
+   "category": "kitchen",
+   "price": 68,
+   "icon": "kettle",
+   "attrs": {
+    "capacity_l": 1.5
+   },
+   "requires": [
+    "filter-cart"
+   ],
+   "flag": "cartridge replaced monthly",
+   "tint": "#cac7c1",
+   "shot": "#ccc8c1"
+  },
+  {
+   "id": "filter-cart",
+   "name": "Kettle filter cartridge",
+   "category": "kitchen",
+   "price": 14.0,
+   "icon": "bottle",
+   "attrs": {
+    "lasts_months": 1
+   },
+   "tint": "#c9c2bb",
+   "shot": "#c9c1b9"
+  },
+  {
+   "id": "pot-2l",
+   "name": "Saucepan, 2 litre",
+   "category": "kitchen",
+   "price": 26,
+   "icon": "pot",
+   "attrs": {
+    "capacity_l": 2,
+    "serves": 2
+   },
+   "tint": "#8b8379",
+   "shot": "#cfcbc1"
+  },
+  {
+   "id": "pot-4l",
+   "name": "Stockpot, 4 litre",
+   "category": "kitchen",
+   "price": 42,
+   "icon": "pot",
+   "attrs": {
+    "capacity_l": 4,
+    "serves": 4
+   },
+   "tint": "#8f877c",
+   "shot": "#dfdad2"
+  },
+  {
+   "id": "pot-set-4",
+   "name": "Pot set, 4 pieces",
+   "category": "kitchen",
+   "price": 140,
+   "icon": "pot",
+   "attrs": {
+    "pieces": 4
+   },
+   "tint": "#726b61",
+   "shot": "#c8c5bc"
+  },
+  {
+   "id": "knife-chef",
+   "name": "Chef's knife, 20cm",
+   "category": "kitchen",
+   "price": 28,
+   "icon": "knife",
+   "tint": "#d4cfc8",
+   "shot": "#dbd5ce"
+  },
+  {
+   "id": "knife-paring",
+   "name": "Paring knife, 9cm",
+   "category": "kitchen",
+   "price": 17.5,
+   "icon": "knife",
+   "tint": "#cbc8bd",
+   "shot": "#cccabd"
+  },
+  {
+   "id": "knife-block-5",
+   "name": "Knife block, 5 pieces",
+   "category": "kitchen",
+   "price": 120,
+   "icon": "knife",
+   "attrs": {
+    "pieces": 5
+   },
+   "tint": "#9e6d42",
+   "shot": "#d8d4ca"
+  },
+  {
+   "id": "board-large",
+   "name": "Chopping board, large",
+   "category": "kitchen",
+   "price": 20,
+   "icon": "board",
+   "tint": "#d5d2cc",
+   "shot": "#cac7bd"
+  },
+  {
+   "id": "plates-4",
+   "name": "Dinner plates, set of 4",
+   "category": "kitchen",
+   "price": 34,
+   "icon": "plate",
+   "attrs": {
+    "pack_size": 4
+   },
+   "tint": "#8f8776",
+   "shot": "#ccc7bc"
+  },
+  {
+   "id": "plates-8",
+   "name": "Dinner plates, set of 8",
+   "category": "kitchen",
+   "price": 62,
+   "icon": "plate",
+   "attrs": {
+    "pack_size": 8
+   },
+   "tint": "#90897d",
+   "shot": "#d1cec5"
+  },
+  {
+   "id": "cutlery-16",
+   "name": "Cutlery set, 16 pieces",
+   "category": "kitchen",
+   "price": 40,
+   "icon": "cutlery",
+   "attrs": {
+    "serves": 4
+   },
+   "tint": "#8a8379",
+   "shot": "#d0cbc2"
+  },
+  {
+   "id": "mugs-4",
+   "name": "Mugs, set of 4",
+   "category": "kitchen",
+   "price": 19.5,
+   "icon": "mug",
+   "attrs": {
+    "pack_size": 4
+   },
+   "tint": "#968e81",
+   "shot": "#cdc9be"
+  },
+  {
+   "id": "utensils-5",
+   "name": "Cooking utensils, 5 pieces",
+   "category": "kitchen",
+   "price": 23,
+   "icon": "utensil",
+   "attrs": {
+    "pieces": 5
+   },
+   "tint": "#b4b1aa",
+   "shot": "#d0cdc5"
+  },
+  {
+   "id": "hob-2burner",
+   "name": "Tabletop gas hob, 2 burner",
+   "category": "kitchen",
+   "price": 118,
+   "icon": "hob",
+   "attrs": {
+    "burners": 2
+   },
+   "requires": [
+    "gas-cylinder"
+   ],
+   "flag": "needs a gas cylinder",
+   "tint": "#49453f",
+   "shot": "#cfcabf"
+  },
+  {
+   "id": "gas-cylinder",
+   "name": "Gas cylinder with regulator, 6kg",
+   "category": "kitchen",
+   "price": 90,
+   "icon": "cylinder",
+   "tint": "#897f74",
+   "shot": "#d1cdc4"
+  },
+  {
+   "id": "microwave-20l",
+   "name": "Microwave, 20 litre",
+   "category": "kitchen",
+   "price": 210,
+   "icon": "microwave",
+   "attrs": {
+    "capacity_l": 20
+   },
+   "tint": "#252520",
+   "shot": "#ccc7bb"
+  },
+  {
+   "id": "blender-15l",
+   "name": "Blender, 1.5 litre",
+   "category": "kitchen",
+   "price": 84,
+   "icon": "blender",
+   "tint": "#5b5852",
+   "shot": "#c0bcb1"
+  },
+  {
+   "id": "detergent-1l",
+   "name": "Laundry detergent, 1 litre",
+   "category": "cleaning",
+   "price": 13.0,
+   "icon": "bottle",
+   "attrs": {
+    "volume_l": 1,
+    "washes": 20
+   },
+   "tint": "#d3cfc8",
+   "shot": "#d2cdc8"
+  },
+  {
+   "id": "detergent-5l",
+   "name": "Laundry detergent, 5 litre",
+   "category": "cleaning",
+   "price": 49,
+   "icon": "bottle",
+   "attrs": {
+    "volume_l": 5,
+    "washes": 100
+   },
+   "tint": "#a0998d",
+   "shot": "#c7c2bc"
+  },
+  {
+   "id": "dish-soap",
+   "name": "Dish soap, 750ml",
+   "category": "cleaning",
+   "price": 7.0,
+   "icon": "bottle",
+   "tint": "#beb3a0",
+   "shot": "#c9c6bd"
+  },
+  {
+   "id": "surface-spray",
+   "name": "Surface spray, 500ml",
+   "category": "cleaning",
+   "price": 9.0,
+   "icon": "spray",
+   "tint": "#a59f91",
+   "shot": "#d0cdc6"
+  },
+  {
+   "id": "bleach-2l",
+   "name": "Bleach, 2 litre",
+   "category": "cleaning",
+   "price": 11.0,
+   "icon": "bottle",
+   "tint": "#cfccc4",
+   "shot": "#cdcac0"
+  },
+  {
+   "id": "mop-bucket",
+   "name": "Mop and bucket",
+   "category": "cleaning",
+   "price": 32,
+   "icon": "mop",
+   "tint": "#c9c3bb",
+   "shot": "#d4cdc5"
+  },
+  {
+   "id": "broom",
+   "name": "Broom and dustpan",
+   "category": "cleaning",
+   "price": 15.5,
+   "icon": "broom",
+   "tint": "#b3a28c",
+   "shot": "#c4c4ba"
+  },
+  {
+   "id": "sponges-6",
+   "name": "Sponges, pack of 6",
+   "category": "cleaning",
+   "price": 6.0,
+   "icon": "sponge",
+   "attrs": {
+    "pack_size": 6
+   },
+   "tint": "#9d8937",
+   "shot": "#ccc9be"
+  },
+  {
+   "id": "cloths-10",
+   "name": "Microfibre cloths, pack of 10",
+   "category": "cleaning",
+   "price": 13.5,
+   "icon": "sponge",
+   "attrs": {
+    "pack_size": 10
+   },
+   "tint": "#b4b1ab",
+   "shot": "#d0cdc6"
+  },
+  {
+   "id": "bin-30l",
+   "name": "Kitchen bin, 30 litre",
+   "category": "cleaning",
+   "price": 30,
+   "icon": "bin",
+   "attrs": {
+    "capacity_l": 30
+   },
+   "tint": "#b5b4af",
+   "shot": "#d4d1ca"
+  },
+  {
+   "id": "bin-bags",
+   "name": "Bin bags, 50 pack",
+   "category": "cleaning",
+   "price": 9.5,
+   "icon": "bin",
+   "attrs": {
+    "pack_size": 50
+   },
+   "tint": "#32302b",
+   "shot": "#d0ccc5"
+  },
+  {
+   "id": "drying-rack",
+   "name": "Clothes drying rack",
+   "category": "cleaning",
+   "price": 36,
+   "icon": "rack",
+   "tint": "#c7c4ba",
+   "shot": "#c2bfb6"
+  },
+  {
+   "id": "iron-steam",
+   "name": "Steam iron",
+   "category": "cleaning",
+   "price": 48,
+   "icon": "iron",
+   "attrs": {
+    "board_included": false
+   },
+   "requires": [
+    "ironing-board"
+   ],
+   "flag": "no board included",
+   "tint": "#bdb8b1",
+   "shot": "#c7c1ba"
+  },
+  {
+   "id": "ironing-board",
+   "name": "Ironing board",
+   "category": "cleaning",
+   "price": 42,
+   "icon": "board",
+   "tint": "#b7b4ac",
+   "shot": "#c3beb5"
+  },
+  {
+   "id": "shelf-3tier",
+   "name": "Shelf unit, 3 tier",
+   "category": "storage",
+   "price": 58,
+   "icon": "shelf",
+   "attrs": {
+    "tiers": 3
+   },
+   "tint": "#8e775f",
+   "shot": "#c8c5ba"
+  },
+  {
+   "id": "shelf-5tier",
+   "name": "Shelf unit, 5 tier",
+   "category": "storage",
+   "price": 89,
+   "icon": "shelf",
+   "attrs": {
+    "tiers": 5
+   },
+   "tint": "#846e55",
+   "shot": "#cfcbc5"
+  },
+  {
+   "id": "wardrobe-fabric",
+   "name": "Fabric wardrobe",
+   "category": "storage",
+   "price": 71,
+   "icon": "wardrobe",
+   "tint": "#aca9a3",
+   "shot": "#cdc7c0"
+  },
+  {
+   "id": "wardrobe-wood",
+   "name": "Two-door wardrobe",
+   "category": "storage",
+   "price": 340,
+   "icon": "wardrobe",
+   "tint": "#b0895f",
+   "shot": "#c9c6bd"
+  },
+  {
+   "id": "boxes-3",
+   "name": "Storage boxes, set of 3",
+   "category": "storage",
+   "price": 24,
+   "icon": "box",
+   "attrs": {
+    "pack_size": 3
+   },
+   "tint": "#c8c6c0",
+   "shot": "#d4d1ca"
+  },
+  {
+   "id": "hangers-20",
+   "name": "Hangers, pack of 20",
+   "category": "storage",
+   "price": 12.0,
+   "icon": "hanger",
+   "attrs": {
+    "pack_size": 20
+   },
+   "tint": "#1f1e1a",
+   "shot": "#ccc9bf"
+  },
+  {
+   "id": "drawer-unit",
+   "name": "Three-drawer unit",
+   "category": "storage",
+   "price": 46,
+   "icon": "drawer",
+   "attrs": {
+    "drawers": 3
+   },
+   "tint": "#978f81",
+   "shot": "#cbc9bf"
+  },
+  {
+   "id": "shoe-rack",
+   "name": "Shoe rack, 4 tier",
+   "category": "storage",
+   "price": 28,
+   "icon": "shoerack",
+   "attrs": {
+    "pairs": 12
+   },
+   "tint": "#bebbb2",
+   "shot": "#d0ccc1"
+  },
+  {
+   "id": "suitcase-large",
+   "name": "Suitcase, large",
+   "category": "storage",
+   "price": 135,
+   "icon": "suitcase",
+   "tint": "#5b554d",
+   "shot": "#c9c4bb"
+  },
+  {
+   "id": "laundry-basket",
+   "name": "Laundry basket",
+   "category": "storage",
+   "price": 18.0,
+   "icon": "basket",
+   "tint": "#5a554c",
+   "shot": "#cbc8c0"
+  },
+  {
+   "id": "bulb-led",
+   "name": "LED bulb, 9W",
+   "category": "power",
+   "price": 6.5,
+   "icon": "bulb",
+   "attrs": {
+    "pack_size": 1
+   },
+   "tint": "#bfb198",
+   "shot": "#dddad2"
+  },
+  {
+   "id": "bulb-led-4",
+   "name": "LED bulbs, 9W, pack of 4",
+   "category": "power",
+   "price": 21,
+   "icon": "bulb",
+   "attrs": {
+    "pack_size": 4
+   },
+   "tint": "#bcaa8f",
+   "shot": "#d0cac3"
+  },
+  {
+   "id": "lamp-basic",
+   "name": "Table lamp",
+   "category": "power",
+   "price": 21,
+   "icon": "lamp",
+   "attrs": {
+    "bulb_included": false
+   },
+   "requires": [
+    "bulb-led"
+   ],
+   "flag": "no bulb included",
+   "tint": "#a08f78",
+   "shot": "#c6bfb2"
+  },
+  {
+   "id": "lamp-designer",
+   "name": "Designer arc table lamp",
+   "category": "power",
+   "price": 95,
+   "icon": "lamp",
+   "attrs": {
+    "bulb_included": false
+   },
+   "requires": [
+    "bulb-led"
+   ],
+   "flag": "no bulb included",
+   "tint": "#c3bfb4",
+   "shot": "#c3bfb6"
+  },
+  {
+   "id": "floor-lamp",
+   "name": "Floor lamp",
+   "category": "power",
+   "price": 62,
+   "icon": "floorlamp",
+   "attrs": {
+    "bulb_included": true
+   },
+   "tint": "#b8ad99",
+   "shot": "#c8c3ba"
+  },
+  {
+   "id": "extension-4",
+   "name": "Extension lead, 4 socket",
+   "category": "power",
+   "price": 19.0,
+   "icon": "plug",
+   "attrs": {
+    "sockets": 4,
+    "surge": false
+   },
+   "tint": "#d1cfc7",
+   "shot": "#ccc9c0"
+  },
+  {
+   "id": "extension-6-surge",
+   "name": "Extension lead, 6 socket, surge",
+   "category": "power",
+   "price": 38,
+   "icon": "plug",
+   "attrs": {
+    "sockets": 6,
+    "surge": true
+   },
+   "tint": "#38342e",
+   "shot": "#c9c0b8"
+  },
+  {
+   "id": "standing-fan",
+   "name": "Standing fan, 16 inch",
+   "category": "power",
+   "price": 122,
+   "icon": "fan",
+   "tint": "#cecac0",
+   "shot": "#c9c5bb"
+  },
+  {
+   "id": "rechargeable-fan",
+   "name": "Rechargeable fan, 12 inch",
+   "category": "power",
+   "price": 155,
+   "icon": "fan",
+   "attrs": {
+    "battery_hours": 6
+   },
+   "tint": "#cac7c0",
+   "shot": "#d0cdc7"
+  },
+  {
+   "id": "torch-rechargeable",
+   "name": "Rechargeable torch",
+   "category": "power",
+   "price": 24,
+   "icon": "torch",
+   "tint": "#211f1c",
+   "shot": "#cfc9c0"
+  },
+  {
+   "id": "inverter-1kva",
+   "name": "Inverter, 1kVA",
+   "category": "power",
+   "price": 925,
+   "icon": "battery",
+   "attrs": {
+    "battery_included": false
+   },
+   "requires": [
+    "battery-200ah"
+   ],
+   "flag": "battery sold separately",
+   "tint": "#bbb9b0",
+   "shot": "#cecac2"
+  },
+  {
+   "id": "battery-200ah",
+   "name": "Deep cycle battery, 200Ah",
+   "category": "power",
+   "price": 710,
+   "icon": "battery",
+   "tint": "#6b6862",
+   "shot": "#d7d4ca"
+  },
+  {
+   "id": "earbuds-basic",
+   "name": "Wireless earbuds",
+   "category": "tech",
+   "price": 62,
+   "icon": "earbud",
+   "attrs": {
+    "battery_hours": 4
+   },
+   "flag": "4 hours per charge",
+   "tint": "#d5cfc9",
+   "shot": "#d3cdc7"
+  },
+  {
+   "id": "earbuds-long",
+   "name": "Wireless earbuds, long life",
+   "category": "tech",
+   "price": 105,
+   "icon": "earbud",
+   "attrs": {
+    "battery_hours": 9
+   },
+   "tint": "#201e1a",
+   "shot": "#cec6bd"
+  },
+  {
+   "id": "headphones-over",
+   "name": "Over-ear headphones",
+   "category": "tech",
+   "price": 170,
+   "icon": "headphone",
+   "attrs": {
+    "battery_hours": 30
+   },
+   "tint": "#4f4a45",
+   "shot": "#d3cfc9"
+  },
+  {
+   "id": "speaker-bt",
+   "name": "Bluetooth speaker",
+   "category": "tech",
+   "price": 92,
+   "icon": "speaker",
+   "tint": "#bfbbb6",
+   "shot": "#d4d3cd"
+  },
+  {
+   "id": "powerbank-10k",
+   "name": "Power bank, 10,000mAh",
+   "category": "tech",
+   "price": 65,
+   "icon": "powerbank",
+   "attrs": {
+    "mah": 10000
+   },
+   "tint": "#3f3d38",
+   "shot": "#d6d2c9"
+  },
+  {
+   "id": "powerbank-20k",
+   "name": "Power bank, 20,000mAh",
+   "category": "tech",
+   "price": 108,
+   "icon": "powerbank",
+   "attrs": {
+    "mah": 20000
+   },
+   "tint": "#b3b0ab",
+   "shot": "#d8d4ce"
+  },
+  {
+   "id": "printer-cheap",
+   "name": "Inkjet printer",
+   "category": "tech",
+   "price": 190,
+   "icon": "printer",
+   "attrs": {
+    "pages_per_cart": 200
+   },
+   "requires": [
+    "cartridge-exp"
+   ],
+   "flag": "cartridges ₦14,000 each",
+   "tint": "#cbc8bf",
+   "shot": "#c4c1b7"
+  },
+  {
+   "id": "cartridge-exp",
+   "name": "Ink cartridge, standard",
+   "category": "tech",
+   "price": 70,
+   "icon": "cartridge",
+   "attrs": {
+    "pages": 200
+   },
+   "tint": "#b3b0ab",
+   "shot": "#dcd8d2"
+  },
+  {
+   "id": "printer-tank",
+   "name": "Ink tank printer",
+   "category": "tech",
+   "price": 370,
+   "icon": "printer",
+   "attrs": {
+    "pages_per_cart": 4000
+   },
+   "requires": [
+    "ink-bottle"
+   ],
+   "tint": "#b5b2ac",
+   "shot": "#d7d1cb"
+  },
+  {
+   "id": "ink-bottle",
+   "name": "Ink bottle, 70ml",
+   "category": "tech",
+   "price": 21,
+   "icon": "bottle",
+   "attrs": {
+    "pages": 4000
+   },
+   "tint": "#3a3f45",
+   "shot": "#d6d0ca"
+  },
+  {
+   "id": "mouse-wireless",
+   "name": "Wireless mouse",
+   "category": "tech",
+   "price": 34,
+   "icon": "mouse",
+   "tint": "#bfbcb6",
+   "shot": "#d1cec7"
+  },
+  {
+   "id": "keyboard-wireless",
+   "name": "Wireless keyboard",
+   "category": "tech",
+   "price": 72,
+   "icon": "keyboard",
+   "tint": "#dddad2",
+   "shot": "#e0ddd3"
+  },
+  {
+   "id": "laptop-stand",
+   "name": "Laptop stand, aluminium",
+   "category": "tech",
+   "price": 78,
+   "icon": "laptop",
+   "tint": "#c4c1b8",
+   "shot": "#c3c0b6"
+  },
+  {
+   "id": "router-4g",
+   "name": "4G wifi router",
+   "category": "tech",
+   "price": 145,
+   "icon": "router",
+   "tint": "#ccc8be",
+   "shot": "#c9c6bc"
+  },
+  {
+   "id": "razor-handle",
+   "name": "Razor handle",
+   "category": "care",
+   "price": 14.5,
+   "icon": "razor",
+   "attrs": {
+    "blades_included": 1
+   },
+   "requires": [
+    "razor-blades"
+   ],
+   "flag": "blades ₦6,800 for 4",
+   "tint": "#d2cdc7",
+   "shot": "#d5d0c8"
+  },
+  {
+   "id": "razor-blades",
+   "name": "Razor blades, pack of 4",
+   "category": "care",
+   "price": 34,
+   "icon": "razor",
+   "attrs": {
+    "pack_size": 4
+   },
+   "tint": "#b9b5ae",
+   "shot": "#d1cac0"
+  },
+  {
+   "id": "razor-electric",
+   "name": "Electric shaver",
+   "category": "care",
+   "price": 140,
+   "icon": "trimmer",
+   "tint": "#2d2c27",
+   "shot": "#ccc9be"
+  },
+  {
+   "id": "clippers",
+   "name": "Hair clippers",
+   "category": "care",
+   "price": 98,
+   "icon": "trimmer",
+   "tint": "#bcb5af",
+   "shot": "#d1cac4"
+  },
+  {
+   "id": "toothbrush-4",
+   "name": "Toothbrushes, pack of 4",
+   "category": "care",
+   "price": 11.0,
+   "icon": "toothbrush",
+   "attrs": {
+    "pack_size": 4
+   },
+   "tint": "#9d9491",
+   "shot": "#cdcbbf"
+  },
+  {
+   "id": "toothpaste",
+   "name": "Toothpaste, 150ml",
+   "category": "care",
+   "price": 8.0,
+   "icon": "toothpaste",
+   "tint": "#cecbc5",
+   "shot": "#ccc8c3"
+  },
+  {
+   "id": "shampoo-400",
+   "name": "Shampoo, 400ml",
+   "category": "care",
+   "price": 19.5,
+   "icon": "bottle",
+   "attrs": {
+    "volume_ml": 400
+   },
+   "tint": "#cbc7c1",
+   "shot": "#cbc6c0"
+  },
+  {
+   "id": "shampoo-1l",
+   "name": "Shampoo, 1 litre",
+   "category": "care",
+   "price": 37,
+   "icon": "bottle",
+   "attrs": {
+    "volume_ml": 1000
+   },
+   "tint": "#cfcbc6",
+   "shot": "#cfccc7"
+  },
+  {
+   "id": "soap-6",
+   "name": "Bath soap, pack of 6",
+   "category": "care",
+   "price": 17.0,
+   "icon": "soap",
+   "attrs": {
+    "pack_size": 6
+   },
+   "tint": "#c2ab8c",
+   "shot": "#d0c9c0"
+  },
+  {
+   "id": "towel-bath",
+   "name": "Bath towel",
+   "category": "care",
+   "price": 26,
+   "icon": "towel",
+   "tint": "#b9b6b0",
+   "shot": "#cbc7bd"
+  },
+  {
+   "id": "towel-set-4",
+   "name": "Towel set, 4 pieces",
+   "category": "care",
+   "price": 74,
+   "icon": "towel",
+   "attrs": {
+    "pack_size": 4
+   },
+   "tint": "#656058",
+   "shot": "#c1beb4"
+  },
+  {
+   "id": "mirror-wall",
+   "name": "Wall mirror, 60cm",
+   "category": "care",
+   "price": 47,
+   "icon": "mirror",
+   "tint": "#bcbab2",
+   "shot": "#cac7bd"
+  },
+  {
+   "id": "tshirt-plain",
+   "name": "Plain t-shirt",
+   "category": "wear",
+   "price": 22,
+   "icon": "shirt",
+   "attrs": {
+    "pack_size": 1
+   },
+   "tint": "#7e786e",
+   "shot": "#c9c4bb"
+  },
+  {
+   "id": "tshirt-3pack",
+   "name": "Plain t-shirts, pack of 3",
+   "category": "wear",
+   "price": 55,
+   "icon": "shirt",
+   "attrs": {
+    "pack_size": 3
+   },
+   "tint": "#423e3a",
+   "shot": "#d1cdc4"
+  },
+  {
+   "id": "shirt-formal",
+   "name": "Formal shirt",
+   "category": "wear",
+   "price": 62,
+   "icon": "shirt",
+   "tint": "#d5d2cb",
+   "shot": "#d3cec5"
+  },
+  {
+   "id": "trousers-chino",
+   "name": "Chino trousers",
+   "category": "wear",
+   "price": 80,
+   "icon": "trouser",
+   "tint": "#aa977e",
+   "shot": "#d9d4ca"
+  },
+  {
+   "id": "jeans",
+   "name": "Jeans",
+   "category": "wear",
+   "price": 92,
+   "icon": "trouser",
+   "tint": "#243448",
+   "shot": "#d1cec3"
+  },
+  {
+   "id": "socks-6",
+   "name": "Socks, pack of 6",
+   "category": "wear",
+   "price": 24,
+   "icon": "sock",
+   "attrs": {
+    "pack_size": 6
+   },
+   "tint": "#14161e",
+   "shot": "#ccc9bf"
+  },
+  {
+   "id": "sneakers",
+   "name": "Canvas sneakers",
+   "category": "wear",
+   "price": 105,
+   "icon": "shoe",
+   "tint": "#8e867c",
+   "shot": "#d0cbc1"
+  },
+  {
+   "id": "shoes-formal",
+   "name": "Leather formal shoes",
+   "category": "wear",
+   "price": 210,
+   "icon": "shoe",
+   "tint": "#48443d",
+   "shot": "#d4d0c6"
+  },
+  {
+   "id": "sandals",
+   "name": "Slides",
+   "category": "wear",
+   "price": 32,
+   "icon": "sandal",
+   "tint": "#3b3730",
+   "shot": "#d0cdc1"
+  },
+  {
+   "id": "jacket-light",
+   "name": "Light jacket",
+   "category": "wear",
+   "price": 120,
+   "icon": "jacket",
+   "tint": "#232939",
+   "shot": "#dcd8d0"
+  },
+  {
+   "id": "cap",
+   "name": "Baseball cap",
+   "category": "wear",
+   "price": 28,
+   "icon": "cap",
+   "tint": "#413e37",
+   "shot": "#cfccc0"
+  },
+  {
+   "id": "notebook-a5",
+   "name": "A5 notebook, 200 pages",
+   "category": "study",
+   "price": 9.0,
+   "icon": "notebook",
+   "tint": "#a09685",
+   "shot": "#cdc4ba"
+  },
+  {
+   "id": "notebook-5pack",
+   "name": "A5 notebooks, pack of 5",
+   "category": "study",
+   "price": 38,
+   "icon": "notebook",
+   "attrs": {
+    "pack_size": 5
+   },
+   "tint": "#aa9a87",
+   "shot": "#d7d1c9"
+  },
+  {
+   "id": "pens-10",
+   "name": "Ballpoint pens, pack of 10",
+   "category": "study",
+   "price": 7.5,
+   "icon": "pen",
+   "attrs": {
+    "pack_size": 10
+   },
+   "tint": "#2c3646",
+   "shot": "#d1ccc7"
+  },
+  {
+   "id": "paper-ream",
+   "name": "A4 paper, 500 sheets",
+   "category": "study",
+   "price": 31,
+   "icon": "paper",
+   "attrs": {
+    "sheets": 500
+   },
+   "tint": "#a19888",
+   "shot": "#c7beb6"
+  },
+  {
+   "id": "paper-box",
+   "name": "A4 paper, box of 5 reams",
+   "category": "study",
+   "price": 138,
+   "icon": "paper",
+   "attrs": {
+    "sheets": 2500
+   },
+   "tint": "#947251",
+   "shot": "#cecac1"
+  },
+  {
+   "id": "folders-10",
+   "name": "Document folders, pack of 10",
+   "category": "study",
+   "price": 16.0,
+   "icon": "folder",
+   "attrs": {
+    "pack_size": 10
+   },
+   "tint": "#6b635e",
+   "shot": "#d1ccc5"
+  },
+  {
+   "id": "calculator-sci",
+   "name": "Scientific calculator",
+   "category": "study",
+   "price": 44,
+   "icon": "calculator",
+   "tint": "#444741",
+   "shot": "#d7d4cc"
+  },
+  {
+   "id": "backpack",
+   "name": "Backpack, 25 litre",
+   "category": "study",
+   "price": 88,
+   "icon": "backpack",
+   "tint": "#2f2c27",
+   "shot": "#d0ccc2"
+  },
+  {
+   "id": "desk-small",
+   "name": "Study desk, 100cm",
+   "category": "study",
+   "price": 190,
+   "icon": "desk",
+   "tint": "#b28962",
+   "shot": "#d0cdc1"
+  },
+  {
+   "id": "chair-office",
+   "name": "Office chair, swivel",
+   "category": "study",
+   "price": 230,
+   "icon": "chair",
+   "tint": "#22221d",
+   "shot": "#c7c0ba"
+  },
+  {
+   "id": "chair-plastic",
+   "name": "Plastic chair",
+   "category": "study",
+   "price": 36,
+   "icon": "chair",
+   "tint": "#d0cec5",
+   "shot": "#cecbbf"
+  },
+  {
+   "id": "desk-lamp-clip",
+   "name": "Clip-on desk lamp",
+   "category": "study",
+   "price": 34,
+   "icon": "lamp",
+   "attrs": {
+    "bulb_included": true
+   },
+   "tint": "#c9c5bb",
+   "shot": "#cecbbf"
+  },
+  {
+   "id": "yoga-mat",
+   "name": "Yoga mat, 6mm",
+   "category": "active",
+   "price": 49,
+   "icon": "mat",
+   "tint": "#36332e",
+   "shot": "#d0ccc2"
+  },
+  {
+   "id": "dumbbell-5kg",
+   "name": "Dumbbell, 5kg",
+   "category": "active",
+   "price": 55,
+   "icon": "dumbbell",
+   "attrs": {
+    "kg": 5,
+    "pack_size": 1
+   },
+   "tint": "#bfbbb6",
+   "shot": "#d2cec7"
+  },
+  {
+   "id": "dumbbell-pair-5",
+   "name": "Dumbbells, 5kg pair",
+   "category": "active",
+   "price": 98,
+   "icon": "dumbbell",
+   "attrs": {
+    "kg": 5,
+    "pack_size": 2
+   },
+   "tint": "#47443c",
+   "shot": "#d4d0c7"
+  },
+  {
+   "id": "dumbbell-adj",
+   "name": "Adjustable dumbbell, 2–20kg",
+   "category": "active",
+   "price": 340,
+   "icon": "dumbbell",
+   "attrs": {
+    "kg_max": 20
+   },
+   "tint": "#272520",
+   "shot": "#cdc9c0"
+  },
+  {
+   "id": "skipping-rope",
+   "name": "Skipping rope",
+   "category": "active",
+   "price": 17.0,
+   "icon": "rope",
+   "tint": "#22211d",
+   "shot": "#d1cdc2"
+  },
+  {
+   "id": "football",
+   "name": "Football, size 5",
+   "category": "active",
+   "price": 62,
+   "icon": "ball",
+   "tint": "#5c5852",
+   "shot": "#d2d0c9"
+  },
+  {
+   "id": "water-bottle",
+   "name": "Water bottle, 1 litre",
+   "category": "active",
+   "price": 23,
+   "icon": "waterbottle",
+   "tint": "#827b71",
+   "shot": "#d0cbc5"
+  },
+  {
+   "id": "bicycle",
+   "name": "City bicycle",
+   "category": "active",
+   "price": 825,
+   "icon": "bike",
+   "attrs": {
+    "lock_included": false,
+    "helmet_included": false
+   },
+   "requires": [
+    "bike-lock",
+    "helmet"
+   ],
+   "flag": "no lock or helmet",
+   "tint": "#30352e",
+   "shot": "#bebcb0"
+  },
+  {
+   "id": "bike-lock",
+   "name": "Bicycle D-lock",
+   "category": "active",
+   "price": 58,
+   "icon": "lock",
+   "tint": "#25241f",
+   "shot": "#c7c4b8"
+  },
+  {
+   "id": "helmet",
+   "name": "Cycling helmet",
+   "category": "active",
+   "price": 80,
+   "icon": "helmet",
+   "tint": "#252424",
+   "shot": "#d8d4ce"
+  },
+  {
+   "id": "resistance-set",
+   "name": "Resistance bands, 5 piece",
+   "category": "active",
+   "price": 41,
+   "icon": "rope",
+   "attrs": {
+    "pieces": 5
+   },
+   "tint": "#a48d79",
+   "shot": "#beb8ad"
+  },
+  {
+   "id": "cooler-box",
+   "name": "Cooler box, 25 litre",
+   "category": "active",
+   "price": 110,
+   "icon": "box",
+   "attrs": {
+    "capacity_l": 25
+   },
+   "tint": "#4c6d87",
+   "shot": "#ccc8bf"
+  }
+ ],
+ "needs": {
+  "sleep": [
+   {
+    "need": "something to sleep on",
+    "priority": 1,
+    "candidates": [
+     "mattress-foam-s",
+     "mattress-foam-q",
+     "mattress-ortho-q"
+    ]
+   },
+   {
+    "need": "something to put it on",
+    "priority": 2,
+    "candidates": [
+     "bedframe-basic-q",
+     "bedframe-slatted-q"
+    ]
+   },
+   {
+    "need": "bedding",
+    "priority": 2,
+    "candidates": [
+     "sheets-q",
+     "sheets-q-premium"
+    ]
+   },
+   {
+    "need": "pillows",
+    "priority": 2,
+    "candidates": [
+     "pillow-std",
+     "pillow-pack2"
+    ]
+   },
+   {
+    "need": "warmth",
+    "priority": 3,
+    "candidates": [
+     "duvet-q"
+    ]
+   },
+   {
+    "need": "insect protection",
+    "priority": 3,
+    "candidates": [
+     "mosquito-net"
+    ]
+   }
+  ],
+  "kitchen": [
+   {
+    "need": "something to fry in",
+    "priority": 1,
+    "candidates": [
+     "pan-20-basic",
+     "pan-24-lidded",
+     "pan-28-pro"
+    ]
+   },
+   {
+    "need": "something to boil in",
+    "priority": 1,
+    "candidates": [
+     "pot-2l",
+     "pot-4l",
+     "pot-set-4"
+    ]
+   },
+   {
+    "need": "a way to cook",
+    "priority": 1,
+    "candidates": [
+     "hob-2burner",
+     "microwave-20l"
+    ]
+   },
+   {
+    "need": "boiling water",
+    "priority": 2,
+    "candidates": [
+     "kettle-1l",
+     "kettle-17l",
+     "kettle-filter"
+    ]
+   },
+   {
+    "need": "something to cut with",
+    "priority": 1,
+    "candidates": [
+     "knife-chef",
+     "knife-block-5"
+    ]
+   },
+   {
+    "need": "detail cutting",
+    "priority": 3,
+    "candidates": [
+     "knife-paring"
+    ]
+   },
+   {
+    "need": "something to cut on",
+    "priority": 2,
+    "candidates": [
+     "board-large"
+    ]
+   },
+   {
+    "need": "something to eat off",
+    "priority": 1,
+    "candidates": [
+     "plates-4",
+     "plates-8"
+    ]
+   },
+   {
+    "need": "something to eat with",
+    "priority": 1,
+    "candidates": [
+     "cutlery-16"
+    ]
+   },
+   {
+    "need": "something to drink from",
+    "priority": 2,
+    "candidates": [
+     "mugs-4"
+    ]
+   },
+   {
+    "need": "something to stir with",
+    "priority": 2,
+    "candidates": [
+     "utensils-5"
+    ]
+   },
+   {
+    "need": "blending",
+    "priority": 3,
+    "candidates": [
+     "blender-15l"
+    ]
+   }
+  ],
+  "cleaning": [
+   {
+    "need": "washing clothes",
+    "priority": 1,
+    "candidates": [
+     "detergent-1l",
+     "detergent-5l"
+    ]
+   },
+   {
+    "need": "washing dishes",
+    "priority": 1,
+    "candidates": [
+     "dish-soap"
+    ]
+   },
+   {
+    "need": "scrubbing",
+    "priority": 2,
+    "candidates": [
+     "sponges-6",
+     "cloths-10"
+    ]
+   },
+   {
+    "need": "floors",
+    "priority": 2,
+    "candidates": [
+     "broom",
+     "mop-bucket"
+    ]
+   },
+   {
+    "need": "rubbish",
+    "priority": 1,
+    "candidates": [
+     "bin-30l"
+    ]
+   },
+   {
+    "need": "rubbish bags",
+    "priority": 2,
+    "candidates": [
+     "bin-bags"
+    ]
+   },
+   {
+    "need": "surfaces",
+    "priority": 3,
+    "candidates": [
+     "surface-spray"
+    ]
+   },
+   {
+    "need": "drying clothes",
+    "priority": 3,
+    "candidates": [
+     "drying-rack"
+    ]
+   },
+   {
+    "need": "pressing clothes",
+    "priority": 3,
+    "candidates": [
+     "iron-steam"
+    ]
+   }
+  ],
+  "storage": [
+   {
+    "need": "somewhere for clothes",
+    "priority": 1,
+    "candidates": [
+     "wardrobe-fabric",
+     "wardrobe-wood"
+    ]
+   },
+   {
+    "need": "hanging clothes",
+    "priority": 2,
+    "candidates": [
+     "hangers-20"
+    ]
+   },
+   {
+    "need": "open storage",
+    "priority": 2,
+    "candidates": [
+     "shelf-3tier",
+     "shelf-5tier"
+    ]
+   },
+   {
+    "need": "boxed storage",
+    "priority": 3,
+    "candidates": [
+     "boxes-3"
+    ]
+   },
+   {
+    "need": "laundry",
+    "priority": 3,
+    "candidates": [
+     "laundry-basket"
+    ]
+   },
+   {
+    "need": "shoes",
+    "priority": 3,
+    "candidates": [
+     "shoe-rack"
+    ]
+   }
+  ],
+  "power": [
+   {
+    "need": "light to work by",
+    "priority": 1,
+    "candidates": [
+     "lamp-basic",
+     "desk-lamp-clip",
+     "floor-lamp",
+     "lamp-designer"
+    ]
+   },
+   {
+    "need": "bulbs",
+    "priority": 1,
+    "candidates": [
+     "bulb-led",
+     "bulb-led-4"
+    ]
+   },
+   {
+    "need": "somewhere to plug in",
+    "priority": 2,
+    "candidates": [
+     "extension-4",
+     "extension-6-surge"
+    ]
+   },
+   {
+    "need": "air",
+    "priority": 2,
+    "candidates": [
+     "standing-fan",
+     "rechargeable-fan"
+    ]
+   },
+   {
+    "need": "light when the power goes",
+    "priority": 3,
+    "candidates": [
+     "torch-rechargeable"
+    ]
+   }
+  ],
+  "tech": [
+   {
+    "need": "listening",
+    "priority": 2,
+    "candidates": [
+     "earbuds-basic",
+     "earbuds-long",
+     "headphones-over"
+    ]
+   },
+   {
+    "need": "charge on the move",
+    "priority": 2,
+    "candidates": [
+     "powerbank-10k",
+     "powerbank-20k"
+    ]
+   },
+   {
+    "need": "typing comfortably",
+    "priority": 2,
+    "candidates": [
+     "keyboard-wireless"
+    ]
+   },
+   {
+    "need": "pointing",
+    "priority": 2,
+    "candidates": [
+     "mouse-wireless"
+    ]
+   },
+   {
+    "need": "screen at eye level",
+    "priority": 2,
+    "candidates": [
+     "laptop-stand"
+    ]
+   },
+   {
+    "need": "internet",
+    "priority": 1,
+    "candidates": [
+     "router-4g"
+    ]
+   },
+   {
+    "need": "printing",
+    "priority": 3,
+    "candidates": [
+     "printer-cheap",
+     "printer-tank"
+    ]
+   },
+   {
+    "need": "sound",
+    "priority": 3,
+    "candidates": [
+     "speaker-bt"
+    ]
+   }
+  ],
+  "care": [
+   {
+    "need": "teeth",
+    "priority": 1,
+    "candidates": [
+     "toothbrush-4"
+    ]
+   },
+   {
+    "need": "toothpaste",
+    "priority": 1,
+    "candidates": [
+     "toothpaste"
+    ]
+   },
+   {
+    "need": "washing",
+    "priority": 1,
+    "candidates": [
+     "soap-6"
+    ]
+   },
+   {
+    "need": "hair",
+    "priority": 2,
+    "candidates": [
+     "shampoo-400",
+     "shampoo-1l"
+    ]
+   },
+   {
+    "need": "drying off",
+    "priority": 1,
+    "candidates": [
+     "towel-bath",
+     "towel-set-4"
+    ]
+   },
+   {
+    "need": "shaving",
+    "priority": 2,
+    "candidates": [
+     "razor-handle",
+     "razor-electric",
+     "clippers"
+    ]
+   },
+   {
+    "need": "seeing yourself",
+    "priority": 3,
+    "candidates": [
+     "mirror-wall"
+    ]
+   }
+  ],
+  "wear": [
+   {
+    "need": "everyday tops",
+    "priority": 1,
+    "candidates": [
+     "tshirt-plain",
+     "tshirt-3pack"
+    ]
+   },
+   {
+    "need": "everyday bottoms",
+    "priority": 1,
+    "candidates": [
+     "trousers-chino",
+     "jeans"
+    ]
+   },
+   {
+    "need": "everyday shoes",
+    "priority": 1,
+    "candidates": [
+     "sneakers",
+     "shoes-formal"
+    ]
+   },
+   {
+    "need": "socks",
+    "priority": 2,
+    "candidates": [
+     "socks-6"
+    ]
+   },
+   {
+    "need": "something smart",
+    "priority": 3,
+    "candidates": [
+     "shirt-formal"
+    ]
+   },
+   {
+    "need": "indoor shoes",
+    "priority": 3,
+    "candidates": [
+     "sandals"
+    ]
+   },
+   {
+    "need": "warmth",
+    "priority": 3,
+    "candidates": [
+     "jacket-light"
+    ]
+   },
+   {
+    "need": "sun",
+    "priority": 3,
+    "candidates": [
+     "cap"
+    ]
+   }
+  ],
+  "study": [
+   {
+    "need": "somewhere to work",
+    "priority": 1,
+    "candidates": [
+     "desk-small"
+    ]
+   },
+   {
+    "need": "somewhere to sit",
+    "priority": 1,
+    "candidates": [
+     "chair-plastic",
+     "chair-office"
+    ]
+   },
+   {
+    "need": "writing",
+    "priority": 1,
+    "candidates": [
+     "notebook-a5",
+     "notebook-5pack"
+    ]
+   },
+   {
+    "need": "pens",
+    "priority": 1,
+    "candidates": [
+     "pens-10"
+    ]
+   },
+   {
+    "need": "light to work by",
+    "priority": 2,
+    "candidates": [
+     "desk-lamp-clip"
+    ]
+   },
+   {
+    "need": "carrying it",
+    "priority": 2,
+    "candidates": [
+     "backpack"
+    ]
+   },
+   {
+    "need": "paper",
+    "priority": 3,
+    "candidates": [
+     "paper-ream",
+     "paper-box"
+    ]
+   },
+   {
+    "need": "organising",
+    "priority": 3,
+    "candidates": [
+     "folders-10"
+    ]
+   },
+   {
+    "need": "maths",
+    "priority": 3,
+    "candidates": [
+     "calculator-sci"
+    ]
+   }
+  ],
+  "active": [
+   {
+    "need": "floor work",
+    "priority": 1,
+    "candidates": [
+     "yoga-mat"
+    ]
+   },
+   {
+    "need": "weights",
+    "priority": 2,
+    "candidates": [
+     "dumbbell-5kg",
+     "dumbbell-pair-5",
+     "dumbbell-adj"
+    ]
+   },
+   {
+    "need": "cardio",
+    "priority": 2,
+    "candidates": [
+     "skipping-rope",
+     "resistance-set"
+    ]
+   },
+   {
+    "need": "hydration",
+    "priority": 2,
+    "candidates": [
+     "water-bottle"
+    ]
+   },
+   {
+    "need": "a ball",
+    "priority": 3,
+    "candidates": [
+     "football"
+    ]
+   },
+   {
+    "need": "getting around",
+    "priority": 3,
+    "candidates": [
+     "bicycle"
+    ]
+   }
+  ]
+ },
+ "currency_base": "USD"
+}
