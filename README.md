@@ -55,13 +55,15 @@ developer building for a shop owner, not the shop owner alone.
 
 ---
 
-## The four site actions
+## The six site actions
 
 | Action | Effect | Behaviour |
 |---|---|---|
+| `get_store_state` | read | runs immediately |
 | `search_products` | read | runs immediately |
 | `compare_value` | read | runs immediately |
 | `add_to_cart` | write | runs immediately, reversible |
+| `remove_from_cart` | write | runs immediately, reversible |
 | `checkout` | **irreversible** | **halts; runtime shows destination and arguments; human confirms** |
 
 The runtime, not the model, owns the confirmation gate. The model cannot change an
@@ -74,8 +76,8 @@ unknown outcome and is never silently retried.
 
 | Agent | Role |
 |---|---|
-| `planner` *(front agent)* | reads the request, infers categories, splits the budget, decides trade-offs, delegates |
-| `buyer` | searches the catalogue, compares value, fills the basket, proposes checkout |
+| `tally_assistant` *(front agent)* | reads the request, infers categories, splits the budget, decides trade-offs, delegates |
+| `tally_buyer` | searches the catalogue, compares value, fills the basket, proposes checkout |
 
 ---
 
@@ -123,6 +125,10 @@ app.js                  router and every view (home, catalogue, product, cart,
                         favourites, notifications, profile, orders, checkout)
 shop-state.js           currency, favourites, notifications, orders, lists
 store.js                the shop's rules: trueCost, compare, basket, planner
+evaluate.js             the evidence engine behind the basket's evaluation card:
+                        every finding tagged spec (stated in the catalogue) or
+                        computed (Tally's arithmetic). Nothing is invented.
+prices-us.json          a source for each of the 133 prices, so they can be checked
 icons.js                82 inline product drawings, MIT
 site-actions.js         the six site actions, with read/write/irreversible effects
 tally-site.js           boots the agent runtime into the page
@@ -166,9 +172,27 @@ npx serve .
 
 ## Status
 
-All 22 file checks and P1/P3/P4/P5/P6 of the official `conformance/check_site.mjs` pass.
-The storefront, the deterministic zero-key planner and the agent network are in place.
-Still to do: test against a live LLM provider, and publish a peer site on a second origin.
+All 22 file checks and P1/P3/P4/P5/P6 of the official `conformance/check_site.mjs`
+pass against a local server. The storefront, the deterministic zero-key planner,
+the agent network and the catalogue's 133 photographed items are in place, priced
+to the US market with a recorded source per item (see `docs/pricing.md`).
+
+Still to do, honestly:
+
+- Run the checker against the deployed HTTPS site, and against a live LLM
+  provider. Until that happens the conversational layer is unproven.
+- Publish a peer site on a second origin. `allowed_peers` is empty, so the
+  partner check currently passes without talking to anything.
+- The conformance self-test panel in the page lists checks it does not run.
+- One price comparison is inverted; `docs/pricing.md` records which and why.
+
+## Visitor keys
+
+Tally never holds an API key. The visitor supplies their own, it is kept in their
+browser under `tally.llm.profile`, scoped to this origin, and it is never sent to
+the site or to a peer. There is no server and no environment variable to put a key
+in: a static site cannot keep a secret. Zero-key mode gives a real computed plan
+with no key at all, because the budget arithmetic is ordinary code, not the model.
 
 ## Disclosure
 
