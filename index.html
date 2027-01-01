@@ -287,7 +287,9 @@ details.log ol{margin:0;padding:0 14px 12px 32px;font-family:var(--mono);font-si
   .pv.in .pv-panel{transform:none}
   /* The thumbnails were anchored to the foot of the viewport, which the sheet
      now covers: they rendered behind it and could not be reached at all. */
-  .pv-thumbs{bottom:calc(52vh + 14px);left:14px;right:14px;overflow-x:auto;padding-bottom:2px}}
+  /* .pv .pv-thumbs, not .pv-thumbs: the base rule is declared after this block,
+     so at equal specificity it would win and the bottom offset would be ignored. */
+  .pv .pv-thumbs{bottom:calc(52vh + 14px);left:14px;right:14px;overflow-x:auto;padding-bottom:2px}}
 .pv-thumbs{position:absolute;z-index:4;left:24px;bottom:24px;display:flex;gap:9px;opacity:0;
   transition:opacity .4s ease .14s}
 .pv.in .pv-thumbs{opacity:1}
