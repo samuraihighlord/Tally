@@ -24,11 +24,13 @@
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
-  "allowed_peers": [],
+  "allowed_peers": [
+    "https://zheniaterehanew-ui.github.io"
+  ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Tally calls no partner shops yet. Add an origin here before listing its network in an agent's tools."
+    "note": "Closed by default. Tally calls only the sites listed in allowed_peers, and only after the visitor agrees on a card that shows the request. It sends a category, a country and a number of days, never names, emails, order numbers or the basket."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",

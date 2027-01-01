@@ -147,6 +147,42 @@ navigating away would end the session. Catalogue and checkout are sections, not 
 
 ---
 
+## Linked site
+
+Tally calls one other agentic site: **ReturnRights Desk**, at
+`https://zheniaterehanew-ui.github.io/returnrights-desk/returnrights_desk`.
+
+It is there because of something Tally admits about itself. The evaluation card on
+every basket item ends by naming what it could not weigh, and one of those things is
+the warranty. Tally knows what an item costs, including what it costs to keep using.
+It knows nothing about the rights that come with it. ReturnRights Desk works out
+consumer rights — returns, refunds, cooling-off periods, faulty goods — across the EU,
+UK, US, Ukraine and Canada. So the link fills a gap this shop declares rather than
+inventing a reason to connect.
+
+**The consent card.** Nothing is sent until the visitor agrees on a card naming the
+site and showing the first 140 characters of the request. **Always allow** skips the
+card for every partner on that host until the page is reloaded.
+
+**What a request contains.** The kind of item, the country, and how many days ago it
+was bought. The assistant is told never to include names, emails, order numbers or
+payment details, and never the basket. The runtime does not filter the text, so the
+card is the visitor's chance to read it before it goes.
+
+**Where it runs.** The partner's network runs in the visitor's own browser, on the
+visitor's key, with only the actions ReturnRights Desk chooses to share. A call costs
+more than the card's token estimate suggests, because the partner's own agents run too.
+
+**What it cannot do.** ReturnRights Desk shares reads. It cannot change anything here
+or there, and Tally shares no writes with anyone: the basket and the checkout stay on
+this page, where the visitor confirms them.
+
+`peer_policy.mode` stays `closed` and `linking.imports` stays empty. Neither is an
+oversight: the allowlist in `allowed_peers` is what permits a call, and `imports` is
+for link slots, not partners. The partner's origin is also in `connect-src` and
+`frame-src` in `vercel.json` — without that the browser blocks the call on the
+deployed site while everything still works locally.
+
 ## Keys and privacy
 
 - Zero-key demo mode works with no key at all.
