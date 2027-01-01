@@ -6,8 +6,16 @@ rejects any property it does not know, including a `comment` key inside a
 
 ## CORS on the agent artifacts
 
-`agent-manifest.json`, `links.json`, `*.network.json`, `catalog.json` and
-`config.json` are served with `Access-Control-Allow-Origin: *`.
+`agent-manifest.json`, `links.json`, `tally.network.json`, `catalog.json` and
+`config.json` are served with `Access-Control-Allow-Origin: *`, each named as a
+literal path.
+
+They are named one by one on purpose. Vercel matches `source` with
+path-to-regexp, not a raw regular expression, so an alternation with a nested
+group — `/(agent-manifest.json|...|(.*).network.json|...)` — is rejected at
+build time as an invalid source pattern. Every artifact here has a known file
+name, so no pattern is needed. If you rename the network file, change it here
+too.
 
 A peer agent on another origin has to be able to fetch these to discover what
 Tally is and what it can do. Without the header the browser blocks the read and
@@ -17,11 +25,6 @@ how we know the header is doing real work.
 
 `Cache-Control: public, max-age=60` keeps a peer from refetching on every call
 while still picking up a change within a minute.
-
-## CORS on the bridge
-
-`/bridge/*` is loaded by other agentic sites inside a frame, so it needs the
-same cross-origin read access.
 
 ## The content security policy
 
@@ -34,7 +37,9 @@ visitor is allowed to reach, plus the peer origin.
     https://api.openai.com
     https://api.anthropic.com
     https://generativelanguage.googleapis.com
-    https://tally-peer.vercel.app
+
+There is deliberately no peer origin in the list yet, because no peer site has
+been published. Add one here when it exists, or the browser will block the call.
 
 **Edit this list when you add a router or a peer.** A router that is in
 `config.json` but missing here will fail on the deployed site while working
