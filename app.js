@@ -161,6 +161,11 @@ views.home = () => {
       <button class="primary" id="askBtn" style="padding:0 24px">${ui("spark",17,"#fff")} Plan my basket</button>
     </div>
     <div class="chips" id="chips"></div>
+    <p class="tiny muted" style="margin:10px 0 0">
+      The planner above needs no API key — it is ordinary arithmetic, not a model.
+      <button class="linklike" id="openAgent" style="font-weight:600;color:var(--accent-2)">Or talk to the assistant</button>,
+      which uses a key you supply and keep.
+    </p>
     <div id="planOut"></div>
   </section>
 
@@ -1081,6 +1086,7 @@ document.addEventListener("click", e => {
   }
   if (id === "clearDismissed"){ Shop.clearDismissed(); route(); }
   if (id === "resetAll"){ localStorage.removeItem("tally.shop.v1"); location.reload(); }
+  if (id === "openAgent") $("#agentDrawer").classList.add("open");
   if (id === "agentClose") $("#agentDrawer").classList.remove("open");
 });
 
