@@ -218,6 +218,34 @@ text instead of white, because white on lightened amber does not carry.
 
 ---
 
+## On a phone
+
+Checked at 390x844, which is an iPhone-sized viewport. The page never scrolls
+sideways and the grids already reflowed; what needed work was the furniture
+around them.
+
+| What was wrong | Why |
+|---|---|
+| The header collapsed | A pill holding a brand, a search field and five round buttons has no room at 390px. The field is `flex:1 1 auto` with `min-width:0`, so it shrank to nothing and the icon row painted over its own Search button. |
+| Product thumbnails unreachable | Below 860px the product panel becomes a bottom sheet anchored to the foot of the screen. The thumbnails kept their desktop anchor and rendered underneath it. |
+| The ask box clipped its own example | `min-height:62px` holds two lines; the example prompts run to three. |
+| One card per row | `minmax(186px,1fr)` cannot fit twice into 362px of usable width. |
+
+Below 720px the search field takes its own row under the brand and the icons,
+icon buttons go to 42px because they are pressed with a finger, the product grid
+drops to `minmax(146px,1fr)` so it is two-up, the trust strip goes single column,
+and the agent sheet fills the screen rather than sliding in beside nothing.
+Safe-area insets are honoured, which matters in landscape on a notched phone.
+
+The thumbnail fix needed a second pass: the first rule was written as
+`.pv-thumbs`, and the base rule is declared later in the file, so at equal
+specificity the base rule won and the change did nothing. It is scoped to
+`.pv .pv-thumbs` now. Both the bug and the failed fix look identical in a
+screenshot — an element behind another element looks the same as one that is not
+there — so these were found by comparing bounding boxes, not by eye.
+
+---
+
 ## Keys and privacy
 
 - Zero-key demo mode works with no key at all.
@@ -264,7 +292,8 @@ Still to do, honestly:
   local server.
 - The conformance self-test panel in the page lists checks it does not run. It
   should run them or be removed; as it stands it overstates what is verified.
-- No phone has been used to look at the site.
+- Checked at a phone viewport in a desktop browser, not on real hardware.
+  Touch, momentum scrolling and the on-screen keyboard are therefore untested.
 
 ## Visitor keys
 
