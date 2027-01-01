@@ -92,13 +92,13 @@ built in, and each is discoverable from structured fields rather than from prose
 | 1 | Cheaper pan, lid sold separately — costs more in total | `pan-20-basic` + `lid-20` vs `pan-24-lidded` |
 | 2 | Cheap kettle too small to fill a pot | `kettle-1l` (1.0L) vs `kettle-17l` (1.7L) |
 | 3 | Bundle only wins above four items | `pot-set-4` vs `pot-4l` |
-| 4 | Single item eats ~48% of a ₦200,000 budget | `mattress-ortho-q` vs `mattress-foam-q` |
-| 5 | "Premium" set costs 2.7× two knives that do the same jobs | `knife-block-5` vs `knife-chef` + `knife-paring` |
+| 4 | Single item eats 47% of the $750 default budget | `mattress-ortho-q` ($349) vs `mattress-foam-q` |
+| 5 | "Premium" set costs 1.9× two knives that do the same jobs | `knife-block-5` ($45) vs `knife-chef` + `knife-paring` ($24) |
 | 6 | Frame needs a slat base sold separately | `bedframe-basic-q` + `slats-q` vs `bedframe-slatted-q` |
 | 7 | Unit pricing favours the big pack only if you need the volume | `detergent-5l` vs `detergent-1l` |
 | 8 | Recurring consumable cost after purchase | `kettle-filter` + monthly `filter-cart` |
 | 9 | Appliance useless without a second purchase | `hob-2burner` + `gas-cylinder` |
-| 10 | Identical function, 4.5× the price | `lamp-designer` vs `lamp-basic` |
+| 10 | Identical function, 3.1× the price | `lamp-designer` ($55) vs `lamp-basic` ($18) |
 | 11 | Lamp has no bulb at all | `lamp-basic` → `bulb-led` |
 | 12 | Pack-of-2 cheaper per unit than two singles | `pillow-pack2` vs `pillow-std` ×2 |
 
@@ -113,9 +113,9 @@ Images live in `assets/products/`, named after the item's id in `catalog.json`
 that item's drawing everywhere. An item with no photo keeps its line drawing,
 so the store never looks broken while photos are being added.
 
-30 of 133 items are photographed. The remaining 103, with the subject line and
-the exact style block for each, are listed in
-[docs/remaining-images.md](docs/remaining-images.md).
+All 133 items are photographed. Every id in `catalog.json` has a matching
+`.webp` in `assets/products/`, so no item falls back to its drawing. The
+fallback is kept for forkers, who will add items before they add pictures.
 
 ## Files
 
