@@ -15,21 +15,30 @@
 <style>
 :root{
   --ink:#16151a; --ink-2:#4b4954; --ink-3:#86838f;
-  --glass:rgba(255,255,255,.58); --glass-2:rgba(255,255,255,.38); --glass-3:rgba(255,255,255,.76);
-  --edge:rgba(255,255,255,.72); --edge-2:rgba(22,21,26,.08);
+  --glass:rgba(var(--glass-rgb),.58); --glass-2:rgba(var(--glass-rgb),.38); --glass-3:rgba(var(--glass-rgb),.76);
+  --edge:rgba(var(--glass-rgb),.72); --edge-2:rgba(var(--wash-rgb),.08);
   --accent:#d4860b; --accent-2:#b45309; --accent-wash:rgba(212,134,11,.12);
   --ok:#2f6b4f; --warn:#b4451f;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --r:18px; --r-sm:12px;
-  --shadow:0 1px 2px rgba(22,21,26,.04), 0 8px 28px -12px rgba(22,21,26,.18);
-  --shadow-lg:0 2px 4px rgba(22,21,26,.04), 0 24px 56px -20px rgba(22,21,26,.26);
+  --shadow:0 1px 2px rgba(var(--shadow-rgb),.04), 0 8px 28px -12px rgba(var(--shadow-rgb),.18);
+  --shadow-lg:0 2px 4px rgba(var(--shadow-rgb),.04), 0 24px 56px -20px rgba(var(--shadow-rgb),.26);
+  --page:#eceaf0;
+  /* Colour families, held as raw "r,g,b" so every alpha in the sheet keeps working
+     and a theme only has to restate the triple. --wash is ink laid over the page
+     (track fills, hovers); --shadow is cast shadow; --hi is the inset top highlight. */
+  --glass-rgb:255,255,255; --wash-rgb:22,21,26; --shadow-rgb:22,21,26; --hi-rgb:255,255,255;
+  --panel-rgb:252,251,253; --veil-rgb:232,230,238;
+  --scrim:rgba(22,21,26,.28); --toast-bg:rgba(22,21,26,.92);
+  --on-ink:#fff; --badge-ring:#f0eef4; --ok-2:#1f7a4d; --warn-2:#b0453a;
+  color-scheme:light;
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;min-height:100%}
 body{font-family:var(--sans);color:var(--ink);font-size:15px;line-height:1.55;
-  -webkit-font-smoothing:antialiased;background:#eceaf0;overflow-x:hidden}
+  -webkit-font-smoothing:antialiased;background:var(--page);overflow-x:hidden}
 /* Soft colour blooms behind the glass. Fixed, so panels drift over them. */
 body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
   background:
@@ -80,7 +89,7 @@ header{position:sticky;top:0;z-index:40;padding:14px 0 10px}
 .iconbtn:hover{background:var(--glass-3)}
 .badge{position:absolute;top:0;right:0;min-width:17px;height:17px;padding:0 4px;border-radius:999px;
   background:var(--accent-2);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;
-  justify-content:center;border:2px solid #f0eef4}
+  justify-content:center;border:2px solid var(--badge-ring)}
 .avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(145deg,#d4860b,#b45309);color:#fff;
   display:flex;align-items:center;justify-content:center;font-weight:650;font-size:12.5px}
 
@@ -109,7 +118,7 @@ header{position:sticky;top:0;z-index:40;padding:14px 0 10px}
 .chips button{font-size:12px;padding:6px 12px;color:var(--ink-3)}
 .chips button:hover{color:var(--accent-2);border-color:rgba(212,134,11,.4)}
 
-.allocbar{display:flex;height:11px;border-radius:999px;overflow:hidden;background:rgba(22,21,26,.07);margin-top:4px}
+.allocbar{display:flex;height:11px;border-radius:999px;overflow:hidden;background:rgba(var(--wash-rgb),.07);margin-top:4px}
 .allocbar span{display:block;transition:width .6s cubic-bezier(.4,0,.2,1)}
 .alloclegend{display:flex;flex-wrap:wrap;gap:14px;margin-top:11px;font-size:12px;color:var(--ink-2)}
 .alloclegend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
@@ -128,7 +137,7 @@ details.log ol{margin:0;padding:0 14px 12px 32px;font-family:var(--mono);font-si
 .reccard{padding:16px;display:flex;flex-direction:column;gap:11px;position:relative;transition:.18s}
 .reccard:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
 .reccard .ph{aspect-ratio:16/10;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(145deg,rgba(255,255,255,.7),rgba(255,255,255,.3));border:1px solid var(--edge)}
+  background:linear-gradient(145deg,rgba(var(--glass-rgb),.7),rgba(var(--glass-rgb),.3));border:1px solid var(--edge)}
 .why{font-size:12.5px;color:var(--ink-2);line-height:1.5;background:var(--accent-wash);border-radius:10px;
   padding:10px 12px;border:1px solid rgba(212,134,11,.18)}
 .cardactions{display:flex;gap:7px;margin-top:auto;flex-wrap:wrap}
@@ -138,14 +147,14 @@ details.log ol{margin:0;padding:0 14px 12px 32px;font-family:var(--mono);font-si
 .pcard{padding:12px;display:flex;flex-direction:column;gap:8px;position:relative;transition:.18s;cursor:pointer}
 .pcard:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
 .pcard .ph{aspect-ratio:1;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(255,255,255,.26));border:1px solid var(--edge)}
+  background:linear-gradient(145deg,rgba(var(--glass-rgb),.66),rgba(var(--glass-rgb),.26));border:1px solid var(--edge)}
 .pcard .ph img{width:100%;height:100%;object-fit:cover;border-radius:var(--r-sm)}
 .pcard .ct{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 .pcard .nm{font-size:13.5px;line-height:1.35;flex:1 1 auto;font-weight:500}
 .pcard .pr{font-family:var(--mono);font-size:15px;font-weight:600}
 .pcard .flag{font-size:10.5px;color:var(--warn);line-height:1.3}
 .fav{position:absolute;top:16px;right:16px;width:30px;height:30px;padding:0;justify-content:center;
-  border-radius:50%;background:rgba(255,255,255,.82);z-index:2}
+  border-radius:50%;background:rgba(var(--glass-rgb),.82);z-index:2}
 .fav[aria-pressed="true"]{background:var(--accent-2);border-color:transparent}
 
 .row{display:flex;align-items:center;gap:12px}
@@ -155,10 +164,10 @@ details.log ol{margin:0;padding:0 14px 12px 32px;font-family:var(--mono);font-si
 .listrow{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--edge-2)}
 .listrow:last-child{border-bottom:0}
 .thumb{flex:0 0 62px;height:62px;border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(255,255,255,.26));border:1px solid var(--edge)}
+  background:linear-gradient(145deg,rgba(var(--glass-rgb),.66),rgba(var(--glass-rgb),.26));border:1px solid var(--edge)}
 .qty{display:flex;align-items:center;border:1px solid var(--edge);border-radius:999px;background:var(--glass-3);overflow:hidden}
 .qty button{border:0;background:transparent;padding:5px 11px;border-radius:0;box-shadow:none;backdrop-filter:none}
-.qty button:hover{background:rgba(22,21,26,.06);transform:none}
+.qty button:hover{background:rgba(var(--wash-rgb),.06);transform:none}
 .qty span{min-width:28px;text-align:center;font-family:var(--mono);font-size:13px}
 .empty{text-align:center;padding:50px 24px}
 .empty .mark{width:66px;height:66px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;
@@ -173,15 +182,15 @@ details.log ol{margin:0;padding:0 14px 12px 32px;font-family:var(--mono);font-si
   border:1px solid var(--edge);border-radius:10px;color:inherit;outline:none}
 .field input:focus,.field select:focus{box-shadow:0 0 0 3px var(--accent-wash)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-.tabs button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:transparent}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:transparent}
 .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(14px);z-index:90;
-  padding:11px 20px;border-radius:999px;background:rgba(22,21,26,.92);color:#fff;font-size:13.5px;
+  padding:11px 20px;border-radius:999px;background:var(--toast-bg);color:var(--on-ink);font-size:13.5px;
   opacity:0;pointer-events:none;transition:.26s;backdrop-filter:blur(10px)}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-.drawer{position:fixed;inset:0;z-index:80;display:none;background:rgba(22,21,26,.28);backdrop-filter:blur(3px)}
+.drawer{position:fixed;inset:0;z-index:80;display:none;background:var(--scrim);backdrop-filter:blur(3px)}
 .drawer.open{display:block}
 .drawer .sheet{position:absolute;right:0;top:0;bottom:0;width:min(470px,95vw);padding:20px;overflow:auto;
-  border-radius:var(--r) 0 0 var(--r);background:rgba(252,251,253,.92)}
+  border-radius:var(--r) 0 0 var(--r);background:rgba(var(--panel-rgb),.92)}
 .bc{font-size:12.5px;color:var(--ink-3);margin-bottom:12px}
 .bc a:hover{color:var(--accent-2)}
 .notif{display:flex;gap:13px;padding:15px 0;border-bottom:1px solid var(--edge-2);align-items:flex-start}
@@ -237,15 +246,15 @@ details.log ol{margin:0;padding:0 14px 12px 32px;font-family:var(--mono);font-si
 /* Above the panel, which also sits at z-index 4 and would otherwise paint over it. */
 .pv-close{position:absolute;top:16px;right:18px;z-index:9;width:44px;height:44px;padding:0;
   display:flex;align-items:center;justify-content:center;border-radius:50%;
-  border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.58);
+  border:1px solid rgba(var(--glass-rgb),.6);background:rgba(var(--glass-rgb),.58);
   backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
-  box-shadow:0 6px 20px rgba(22,21,26,.14);color:#4a4751;cursor:pointer;opacity:0;
+  box-shadow:0 6px 20px rgba(var(--shadow-rgb),.14);color:var(--ink-2);cursor:pointer;opacity:0;
   transition:opacity .3s ease .12s, transform .22s cubic-bezier(.22,1,.3,1),
              background .22s ease, box-shadow .22s ease}
 .pv.in .pv-close{opacity:1}
-.pv-close:hover{background:rgba(255,255,255,.86);transform:scale(1.07);
-  box-shadow:0 10px 26px rgba(22,21,26,.2)}
-.pv-close:active{transform:scale(.93);box-shadow:0 3px 10px rgba(22,21,26,.18)}
+.pv-close:hover{background:rgba(var(--glass-rgb),.86);transform:scale(1.07);
+  box-shadow:0 10px 26px rgba(var(--shadow-rgb),.2)}
+.pv-close:active{transform:scale(.93);box-shadow:0 3px 10px rgba(var(--shadow-rgb),.18)}
 .pv-close:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .pv-close svg{width:19px;height:19px;stroke:currentColor;stroke-width:2.1;stroke-linecap:round}
 /* The studio backdrop: the same grey the photographs were shot on, so the
@@ -258,7 +267,7 @@ details.log ol{margin:0;padding:0 14px 12px 32px;font-family:var(--mono);font-si
   transition:transform .52s cubic-bezier(.22,1,.3,1), border-radius .45s ease,
              -webkit-mask-size .45s ease, opacity .22s ease;
   transform-origin:top left;will-change:transform;
-  filter:drop-shadow(0 30px 44px rgba(22,21,26,.26))}
+  filter:drop-shadow(0 30px 44px rgba(var(--shadow-rgb),.26))}
 .pv.in .pv-hero{
   border-radius:0;filter:none;
   -webkit-mask-image:radial-gradient(closest-side, #000 62%, transparent 97%);
@@ -266,7 +275,7 @@ details.log ol{margin:0;padding:0 14px 12px 32px;font-family:var(--mono);font-si
 .pv.in.settled .pv-hero{animation:pvfloat 5.5s ease-in-out infinite}
 @keyframes pvfloat{0%,100%{margin-top:0}50%{margin-top:-14px}}
 .pv-panel{position:absolute;z-index:4;right:0;top:0;bottom:0;width:min(430px,94vw);padding:26px 24px;
-  overflow:auto;background:rgba(252,251,253,.62);backdrop-filter:blur(30px) saturate(1.5);
+  overflow:auto;background:rgba(var(--panel-rgb),.62);backdrop-filter:blur(30px) saturate(1.5);
   -webkit-backdrop-filter:blur(30px) saturate(1.5);border-left:1px solid var(--edge);
   transform:translateX(26px);opacity:0;transition:transform .46s cubic-bezier(.22,1,.3,1),opacity .36s ease}
 .pv.in .pv-panel{transform:none;opacity:1}
@@ -278,14 +287,14 @@ details.log ol{margin:0;padding:0 14px 12px 32px;font-family:var(--mono);font-si
   transition:opacity .4s ease .14s}
 .pv.in .pv-thumbs{opacity:1}
 .pv-thumbs button{width:52px;height:52px;padding:0;border-radius:13px;overflow:hidden;
-  background:rgba(255,255,255,.62);justify-content:center}
+  background:rgba(var(--glass-rgb),.62);justify-content:center}
 .pv-thumbs img{width:100%;height:100%;object-fit:cover}
 .pv-thumbs button[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:2px}
 .swatches{display:flex;gap:8px;flex-wrap:wrap}
 .swatch{width:30px;height:30px;border-radius:50%;border:1px solid var(--edge-2);cursor:pointer;padding:0}
 .sizes{display:flex;gap:7px;flex-wrap:wrap}
 .sizes button{min-width:44px;justify-content:center;padding:8px 12px}
-.sizes button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:transparent}
+.sizes button[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:transparent}
 @media (prefers-reduced-motion:reduce){
   .pv-hero,.pv-panel,.pv-bg,.pv-tint,.pv-thumbs{transition:none!important;animation:none!important}}
 
@@ -296,7 +305,7 @@ details.log ol{margin:0;padding:0 14px 12px 32px;font-family:var(--mono);font-si
    --------------------------------------------------------------------------- */
 .ec{position:fixed;inset:0;z-index:80;display:none}
 .ec.on{display:grid;place-items:center;padding:20px}
-.ec-bg{position:absolute;inset:0;opacity:0;background:rgba(232,230,238,.42);
+.ec-bg{position:absolute;inset:0;opacity:0;background:rgba(var(--veil-rgb),.42);
   transition:opacity .42s ease;backdrop-filter:blur(26px) saturate(1.25);
   -webkit-backdrop-filter:blur(26px) saturate(1.25)}
 .ec.in .ec-bg{opacity:1}
@@ -304,27 +313,27 @@ details.log ol{margin:0;padding:0 14px 12px 32px;font-family:var(--mono);font-si
 .ec.in .ec-tint{opacity:1}
 
 .ec-card::-webkit-scrollbar{width:7px}
-.ec-card::-webkit-scrollbar-thumb{background:rgba(22,21,26,.16);border-radius:999px}
+.ec-card::-webkit-scrollbar-thumb{background:rgba(var(--wash-rgb),.16);border-radius:999px}
 .ec-card::-webkit-scrollbar-track{background:transparent}
-.ec-card{scrollbar-width:thin;scrollbar-color:rgba(22,21,26,.2) transparent;
+.ec-card{scrollbar-width:thin;scrollbar-color:rgba(var(--wash-rgb),.2) transparent;
   position:relative;z-index:2;width:min(430px,94vw);max-height:min(88vh,860px);
   overflow:auto;overscroll-behavior:contain;border-radius:26px;
-  border:1px solid rgba(255,255,255,.62);background:rgba(255,255,255,.52);
+  border:1px solid rgba(var(--glass-rgb),.62);background:rgba(var(--glass-rgb),.52);
   backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);
-  box-shadow:0 36px 80px rgba(22,21,26,.3), inset 0 1px 0 rgba(255,255,255,.8);
+  box-shadow:0 36px 80px rgba(var(--shadow-rgb),.3), inset 0 1px 0 rgba(var(--hi-rgb),.8);
   opacity:0;transform:scale(.86) translateY(18px);transform-origin:center;
   transition:opacity .36s ease, transform .5s cubic-bezier(.22,1,.3,1)}
 .ec.in .ec-card{opacity:1;transform:none}
 /* the shallow sheen that makes a card read as a card */
 .ec-card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(148deg, rgba(255,255,255,.3) 0%, rgba(255,255,255,.06) 26%,
-             rgba(255,255,255,0) 52%, rgba(255,255,255,.14) 100%)}
+  background:linear-gradient(148deg, rgba(var(--glass-rgb),.3) 0%, rgba(var(--glass-rgb),.06) 26%,
+             rgba(var(--glass-rgb),0) 52%, rgba(var(--glass-rgb),.14) 100%)}
 
 .ec-close{position:absolute;top:13px;right:13px;z-index:4;width:36px;height:36px;padding:0;
   display:flex;align-items:center;justify-content:center;border-radius:50%;
-  border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.6);color:#4a4751;
+  border:1px solid rgba(var(--glass-rgb),.6);background:rgba(var(--glass-rgb),.6);color:var(--ink-2);
   cursor:pointer;transition:transform .22s cubic-bezier(.22,1,.3,1), background .22s ease}
-.ec-close:hover{background:rgba(255,255,255,.9);transform:scale(1.08)}
+.ec-close:hover{background:rgba(var(--glass-rgb),.9);transform:scale(1.08)}
 .ec-close:active{transform:scale(.92)}
 .ec-close:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .ec-close svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.1;stroke-linecap:round}
@@ -337,8 +346,8 @@ details.log ol{margin:0;padding:0 14px 12px 32px;font-family:var(--mono);font-si
 .ec-shot img{height:100%;width:auto;max-width:100%;object-fit:contain;
   object-position:center 38%}
 .ec-band{position:absolute;left:0;right:0;bottom:0;padding:46px 20px 13px;
-  background:linear-gradient(transparent, rgba(255,255,255,.55) 42%, rgba(255,255,255,.9))}
-.ec-eyebrow{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#7b7885}
+  background:linear-gradient(transparent, rgba(var(--glass-rgb),.55) 42%, rgba(var(--glass-rgb),.9))}
+.ec-eyebrow{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3)}
 .ec-name{font-size:19px;font-weight:600;line-height:1.26;margin-top:2px}
 
 .ec-body{position:relative;z-index:2;padding:16px 20px 20px;display:grid;gap:15px}
@@ -348,36 +357,36 @@ details.log ol{margin:0;padding:0 14px 12px 32px;font-family:var(--mono);font-si
   background:rgba(180,83,9,.12);color:var(--accent-2)}
 
 /* verdict */
-.ec-verdict{border-radius:16px;padding:13px 15px;border:1px solid rgba(255,255,255,.55);
-  background:rgba(255,255,255,.42)}
+.ec-verdict{border-radius:16px;padding:13px 15px;border:1px solid rgba(var(--glass-rgb),.55);
+  background:rgba(var(--glass-rgb),.42)}
 .ec-verdict b{display:block;font-size:15px;margin-bottom:4px}
-.ec-verdict p{font-size:13px;line-height:1.5;color:#55525e;margin:0}
+.ec-verdict p{font-size:13px;line-height:1.5;color:var(--ink-2);margin:0}
 
 /* statistics */
 .ec-stat{display:grid;gap:5px}
 .ec-stat .between{font-size:12.5px}
-.ec-bar{height:6px;border-radius:999px;background:rgba(22,21,26,.09);overflow:hidden}
+.ec-bar{height:6px;border-radius:999px;background:rgba(var(--wash-rgb),.09);overflow:hidden}
 .ec-bar i{display:block;height:100%;border-radius:999px;width:0;
   background:linear-gradient(90deg, var(--accent), var(--accent-2));
   transition:width .8s cubic-bezier(.22,1,.3,1) .18s}
-.ec-note{font-size:11.5px;color:#7b7885;line-height:1.45}
+.ec-note{font-size:11.5px;color:var(--ink-3);line-height:1.45}
 
 /* strengths and drawbacks */
 .ec-lists{display:grid;gap:12px}
 .ec-li{display:flex;gap:9px;font-size:12.8px;line-height:1.5;align-items:flex-start}
 .ec-li svg{flex:0 0 auto;width:15px;height:15px;margin-top:2px;stroke-width:2.2;
   stroke-linecap:round;stroke-linejoin:round;fill:none}
-.ec-pro svg{stroke:#1f7a4d} .ec-con svg{stroke:#b0453a}
+.ec-pro svg{stroke:var(--ok-2)} .ec-con svg{stroke:var(--warn-2)}
 /* where each line came from: stated in the catalogue, or Tally's arithmetic */
 .ec-src{flex:0 0 auto;font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;
-  padding:1px 6px;border-radius:999px;border:1px solid rgba(22,21,26,.12);color:#7b7885;
+  padding:1px 6px;border-radius:999px;border:1px solid rgba(var(--wash-rgb),.12);color:var(--ink-3);
   align-self:center;white-space:nowrap}
-.ec-src.spec{background:rgba(31,122,77,.1);border-color:rgba(31,122,77,.22);color:#1f7a4d}
+.ec-src.spec{background:rgba(31,122,77,.1);border-color:rgba(31,122,77,.22);color:var(--ok-2)}
 
-.ec-h{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#7b7885;
+.ec-h{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);
   padding-bottom:7px;border-bottom:1px solid var(--edge-2);margin-bottom:9px}
-.ec-gap{font-size:11.5px;line-height:1.5;color:#7b7885;padding:10px 12px;border-radius:13px;
-  background:rgba(22,21,26,.045)}
+.ec-gap{font-size:11.5px;line-height:1.5;color:var(--ink-3);padding:10px 12px;border-radius:13px;
+  background:rgba(var(--wash-rgb),.045)}
 
 .ec-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-top:3px}
 .ec-actions button{justify-content:center;font-size:13px;padding:10px 12px}
@@ -392,7 +401,58 @@ details.log ol{margin:0;padding:0 14px 12px 32px;font-family:var(--mono);font-si
   .ec-bg,.ec-tint,.ec-card,.ec-close,.ec-bar i{transition:none}
   .ec-card{transform:none}
 }
+
+/* ---------------------------------------------------------------- dark theme
+   Set by the toggle in the header and stored per browser; with nothing stored
+   the inline script in <head> follows the operating system. Restating the
+   colour families below re-themes every rule that uses them, so the rules
+   themselves stay in one place and light and dark cannot drift apart. */
+[data-theme="dark"]{
+  color-scheme:dark;
+  --page:#14131a;
+  --ink:#ece9f2; --ink-2:#aaa6b8; --ink-3:#7d7a8a;
+  /* Panels are a light grey-violet at low alpha, so they read as lifted off the
+     page exactly the way the white glass does in light. */
+  --glass-rgb:122,118,142; --wash-rgb:255,255,255; --shadow-rgb:0,0,0; --hi-rgb:168,164,186;
+  --panel-rgb:26,25,33; --veil-rgb:8,7,12;
+  --scrim:rgba(0,0,0,.6); --toast-bg:rgba(236,233,242,.94);
+  --on-ink:#14131a; --badge-ring:#252231;
+  /* Saturated colours are lightened only where they carry text. */
+  --accent-2:#f0a93a; --ok:#5cc08e; --ok-2:#5cc08e; --warn:#f08a62; --warn-2:#f08a62;
+  --edge:rgba(255,255,255,.1);
+}
+[data-theme="dark"] body::before{
+  background:
+    radial-gradient(42% 38% at 12% 8%,  rgba(120,86,38,.5), transparent 70%),
+    radial-gradient(38% 34% at 88% 4%,  rgba(58,66,120,.5), transparent 70%),
+    radial-gradient(46% 40% at 76% 72%, rgba(106,48,62,.42), transparent 72%),
+    radial-gradient(40% 36% at 20% 88%, rgba(34,84,82,.44), transparent 72%),
+    linear-gradient(160deg,#1b1922,#14131a 55%,#100f16);
+}
+/* Amber is too light for white text once it is brightened for dark. */
+[data-theme="dark"] button.primary,
+[data-theme="dark"] .badge{color:#14131a}
+[data-theme="dark"] button:hover,
+[data-theme="dark"] .btn:hover{background:rgba(var(--glass-rgb),.34)}
+
+/* The toggle itself: one button, two icons, only the current one shown. */
+.iconbtn .moon{display:none}
+[data-theme="dark"] .iconbtn .moon{display:block}
+[data-theme="dark"] .iconbtn .sun{display:none}
 </style>
+<script>
+/* Theme is resolved before anything paints: a stored choice wins, otherwise the
+   operating system decides. Kept inline and synchronous on purpose — an external
+   file would load after the first paint and show a flash of the wrong theme. */
+(function(){
+  try{
+    var saved = localStorage.getItem("tally.theme");
+    var dark  = saved ? saved === "dark"
+                      : matchMedia("(prefers-color-scheme: dark)").matches;
+    if (dark) document.documentElement.setAttribute("data-theme","dark");
+  }catch(e){}
+})();
+</script>
 </head>
 <body>
 
@@ -401,10 +461,10 @@ details.log ol{margin:0;padding:0 14px 12px 32px;font-family:var(--mono);font-si
     <nav class="navbar glass" aria-label="Main">
       <a class="brand" href="#home" aria-label="Tally home">
         <svg width="30" height="25" viewBox="0 0 120 100" aria-hidden="true">
-          <rect x="14" y="56" width="13" height="36" rx="6.5" fill="#16151a"/>
-          <rect x="40" y="26" width="13" height="66" rx="6.5" fill="#16151a"/>
-          <rect x="66" y="38" width="13" height="54" rx="6.5" fill="#16151a"/>
-          <rect x="92" y="12" width="13" height="80" rx="6.5" fill="#16151a"/>
+          <rect x="14" y="56" width="13" height="36" rx="6.5" fill="var(--ink)"/>
+          <rect x="40" y="26" width="13" height="66" rx="6.5" fill="var(--ink)"/>
+          <rect x="66" y="38" width="13" height="54" rx="6.5" fill="var(--ink)"/>
+          <rect x="92" y="12" width="13" height="80" rx="6.5" fill="var(--ink)"/>
           <rect x="4" y="62" width="112" height="12" rx="6" fill="#d4860b" transform="rotate(-14 60 68)"/>
         </svg>
         <span class="wm">tally</span>
@@ -418,6 +478,16 @@ details.log ol{margin:0;padding:0 14px 12px 32px;font-family:var(--mono);font-si
       </div>
 
       <div class="navicons">
+        <button class="iconbtn" id="navTheme" aria-label="Switch theme" aria-pressed="false" title="Switch theme">
+          <svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+               stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+          </svg>
+          <svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"
+               stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 14.5A8.5 8.5 0 119.5 4a6.6 6.6 0 1010.5 10.5z"/>
+          </svg>
+        </button>
         <button class="iconbtn" id="navNotif"   aria-label="Notifications"></button>
         <button class="iconbtn" id="navFav"     aria-label="Favourites"></button>
         <button class="iconbtn" id="navCart"    aria-label="Basket"></button>

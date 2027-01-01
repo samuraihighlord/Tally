@@ -120,7 +120,8 @@ the exact style block for each, are listed in
 ## Files
 
 ```
-index.html              the storefront shell: nav, sidebar, glass styling
+index.html              the storefront shell: nav, sidebar, glass styling, and the
+                        theme variables both light and dark are built from
 app.js                  router and every view (home, catalogue, product, cart,
                         favourites, notifications, profile, orders, checkout)
 shop-state.js           currency, favourites, notifications, orders, lists
@@ -183,6 +184,40 @@ for link slots, not partners. The partner's origin is also in `connect-src` and
 `frame-src` in `vercel.json` — without that the browser blocks the call on the
 deployed site while everything still works locally.
 
+## Dark mode
+
+A toggle sits in the header, next to notifications. It stores the choice in
+`localStorage` under `tally.theme`; with nothing stored the site follows the
+operating system, and it keeps following it until the visitor picks for themselves.
+
+It is applied by a small synchronous script in `<head>` before anything paints, so a
+visitor on a dark system never sees a white flash. That script is inline on purpose —
+an external file would load after the first paint, which is the flash it exists to
+prevent.
+
+The two themes are not two stylesheets. Every colour in the sheet is written as an
+alpha over one of six families held as raw `r,g,b` triples:
+
+| Variable | What it is |
+|---|---|
+| `--glass-rgb` | the translucent panel surfaces |
+| `--wash-rgb`  | ink laid over the page: track fills, hovers, scrollbars |
+| `--shadow-rgb`| cast shadow |
+| `--hi-rgb`    | the inset highlight along a panel's top edge |
+| `--panel-rgb` | solid-ish overlay panels (drawer, product view) |
+| `--veil-rgb`  | the dimming veil behind an opened card |
+
+`[data-theme="dark"]` restates those six triples and a handful of text colours.
+Nothing else is duplicated, so a rule cannot be right in one theme and wrong in the
+other — which is the failure this structure exists to prevent. `color-scheme` is set
+per theme as well, so native scrollbars and form controls follow.
+
+Where dark needs a real decision rather than a restated variable, it is written out:
+amber is lightened only where it carries text, and buttons built on it take dark
+text instead of white, because white on lightened amber does not carry.
+
+---
+
 ## Keys and privacy
 
 - Zero-key demo mode works with no key at all.
@@ -208,19 +243,28 @@ npx serve .
 
 ## Status
 
+Live at **https://tally-shop-one.vercel.app/**.
+
 All 22 file checks and P1/P3/P4/P5/P6 of the official `conformance/check_site.mjs`
 pass against a local server. The storefront, the deterministic zero-key planner,
 the agent network and the catalogue's 133 photographed items are in place, priced
-to the US market with a recorded source per item (see `docs/pricing.md`).
+to the US market with a recorded source per item (see `docs/pricing.md`). All 12
+pricing traps verify, including the frying pan, which was genuinely inverted until
+its price was corrected to $19.
+
+Verified on the deployed site from a third-party origin: the agent files answer,
+the action bridge frames, and the call to the linked partner completes.
 
 Still to do, honestly:
 
-- Run the checker against the deployed HTTPS site, and against a live LLM
-  provider. Until that happens the conversational layer is unproven.
-- Publish a peer site on a second origin. `allowed_peers` is empty, so the
-  partner check currently passes without talking to anything.
-- The conformance self-test panel in the page lists checks it does not run.
-- One price comparison is inverted; `docs/pricing.md` records which and why.
+- Run the conversation against a live LLM provider. Everything the planner does is
+  arithmetic and needs no key, so that path is proven; the **conversational** layer
+  is not, and that is the one genuinely unproven thing here.
+- Run `conformance/check_site.mjs` against the deployed HTTPS origin rather than a
+  local server.
+- The conformance self-test panel in the page lists checks it does not run. It
+  should run them or be removed; as it stands it overstates what is verified.
+- No phone has been used to look at the site.
 
 ## Visitor keys
 

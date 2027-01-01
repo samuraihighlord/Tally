@@ -57,7 +57,7 @@ document.addEventListener("error", e => {
   if (img.tagName !== "IMG" || !img.dataset.fallback) return;
   const span = document.createElement("span");
   span.style.cssText = "display:flex;align-items:center;justify-content:center;width:100%;height:100%";
-  span.innerHTML = icon(img.dataset.fallback, 40, "#8d8898", 1.4);
+  span.innerHTML = icon(img.dataset.fallback, 40, "var(--ink-3)", 1.4);
   img.replaceWith(span);
 }, true);
 
@@ -89,7 +89,7 @@ function productCard(it){
   const tc = Store.trueCost(it.id).total;
   return `<article class="pcard glass" data-open="${it.id}">
     <button class="fav" data-fav="${it.id}" aria-pressed="${Shop.isFavourite(it.id)}" aria-label="Favourite">
-      ${ui("heart",15, Shop.isFavourite(it.id) ? "#fff" : "#86838f")}</button>
+      ${ui("heart",15, Shop.isFavourite(it.id) ? "#fff" : "var(--ink-3)")}</button>
     <div class="ph">${pic(it,40)}</div>
     <div class="ct">${esc(CAT[it.category])}</div>
     <div class="nm">${esc(it.name)}</div>
@@ -104,7 +104,7 @@ function productCard(it){
 
 function emptyState(mark, title, body, cta){
   return `<div class="empty glass panel">
-    <div class="mark">${ui(mark,28,"#86838f")}</div>
+    <div class="mark">${ui(mark,28,"var(--ink-3)")}</div>
     <h3 style="margin-bottom:6px">${esc(title)}</h3>
     <p class="muted small" style="max-width:40ch;margin:0 auto 16px">${esc(body)}</p>
     ${cta || ""}</div>`;
@@ -112,7 +112,7 @@ function emptyState(mark, title, body, cta){
 
 /* ------------------------------------------------------------------- nav */
 function paintNav(){
-  $("#searchIcon").innerHTML = ui("search", 18, "#86838f");
+  $("#searchIcon").innerHTML = ui("search", 18, "var(--ink-3)");
 
   const n = Shop.notifications().length, f = Shop.state.favourites.length, c = Shop.cart().count;
   $("#navNotif").innerHTML   = ui("bell") + (n ? `<span class="badge">${n}</span>` : "");
@@ -153,7 +153,7 @@ views.home = () => {
   const disc = Shop.discovery(12);
   return `
   <section class="agentpanel glass" id="agentPanel">
-    <span class="pill">${ui("spark",13,"#b45309")} Tally agent</span>
+    <span class="pill">${ui("spark",13,"var(--accent-2)")} Tally agent</span>
     <h1 style="margin-top:10px">Tell me what you need and what you can spend.</h1>
     <p class="lede">I'll split the budget across what matters, fill the basket from this store, and show you every trade-off I made. You press the last button.</p>
     <div class="askrow">
@@ -188,7 +188,7 @@ views.home = () => {
   <section class="featstrip glass">
     ${[["truck","Free delivery","On orders over $75"],["shield","Secure payment","You confirm every order"],
        ["head","24/7 support","Ask the agent anything"],["tag","True-cost pricing","Extras counted up front"]]
-      .map(([i,t,s]) => `<div class="feat"><div class="ic">${ui(i,20,"#b45309")}</div>
+      .map(([i,t,s]) => `<div class="feat"><div class="ic">${ui(i,20,"var(--accent-2)")}</div>
         <div><div style="font-weight:600;font-size:13.5px">${t}</div><div class="tiny muted">${s}</div></div></div>`).join("")}
   </section>`;
 };
@@ -197,7 +197,7 @@ function recCard(r){
   const it = r.item;
   return `<article class="reccard glass">
     <button class="fav" data-fav="${it.id}" aria-pressed="${Shop.isFavourite(it.id)}" aria-label="Favourite">
-      ${ui("heart",15, Shop.isFavourite(it.id) ? "#fff" : "#86838f")}</button>
+      ${ui("heart",15, Shop.isFavourite(it.id) ? "#fff" : "var(--ink-3)")}</button>
     <div class="ph">${pic(it,52)}</div>
     <div>
       <span class="pill" style="margin-bottom:7px">${r.kind === "running-cost" ? "Cheaper to run" : "Cheaper to own"}</span>
@@ -381,7 +381,7 @@ views.cart = () => {
       <div class="between" style="padding:12px 0 4px;border-top:1px solid var(--edge-2);margin-top:8px">
         <strong>Total</strong><span class="num" style="font-size:21px;font-weight:650;color:var(--accent-2)">${money(c.total + d.fee)}</span></div>
       <button class="primary" id="goCheckout" style="width:100%;justify-content:center;margin-top:12px">Review and checkout</button>
-      <div class="tiny muted" style="margin-top:10px;display:flex;gap:7px">${ui("shield",15,"#86838f")}
+      <div class="tiny muted" style="margin-top:10px;display:flex;gap:7px">${ui("shield",15,"var(--ink-3)")}
         <span>Tally can fill this basket but never completes a purchase. The last click is yours.</span></div>
     </aside>
   </div>`;
@@ -434,13 +434,13 @@ views.notifications = () => {
   <div class="glass panel">
     ${ns.map(n => { const [cls, ic] = tone[n.kind] || ["","bell"]; return `<div class="notif">
       <div class="dot ${cls === "ok" ? "" : ""}" style="background:${cls==="warn"?"rgba(180,69,31,.12)":cls==="ok"?"rgba(47,107,79,.12)":"var(--accent-wash)"}">
-        ${ui(ic,17, cls==="warn"?"#b4451f":cls==="ok"?"#2f6b4f":"#b45309")}</div>
+        ${ui(ic,17, cls==="warn"?"var(--warn)":cls==="ok"?"var(--ok)":"var(--accent-2)")}</div>
       <div style="flex:1 1 auto;min-width:0">
         <div style="font-weight:600;font-size:14px">${esc(n.title)}</div>
         <div class="small muted">${esc(n.body)}</div>
         ${n.from && n.to ? `<div class="swapviz">
           <span class="box">${pic(n.from,18)} ${esc(n.from.name)} <span class="num">${money(Store.trueCost(n.from.id).total)}</span></span>
-          ${ui("swap",16,"#86838f")}
+          ${ui("swap",16,"var(--ink-3)")}
           <span class="box" style="border-color:rgba(47,107,79,.35)">${pic(n.to,18)} ${esc(n.to.name)} <span class="num">${money(Store.trueCost(n.to.id).total)}</span></span>
         </div>` : ""}
         <div class="row" style="margin-top:9px">
@@ -488,7 +488,7 @@ views.orders = () => {
       <div class="tiny muted">${new Date(o.placed).toLocaleString()} · ${o.lines.length} items</div></div>
       <div class="row"><span class="pill ok">${esc(o.status)}</span><span class="num">${money(o.total)}</span></div></div>
     <div class="small muted" style="margin-top:10px">${o.lines.map(l => esc(Store.item(l.id)?.name || l.id)).join(" · ")}</div>
-    <div style="margin-top:12px;height:6px;border-radius:999px;background:rgba(22,21,26,.08);overflow:hidden">
+    <div style="margin-top:12px;height:6px;border-radius:999px;background:rgba(var(--wash-rgb),.08);overflow:hidden">
       <div style="width:35%;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2))"></div></div>
     <div class="between tiny muted" style="margin-top:6px"><span>Packed</span><span>Shipped</span><span>Out for delivery</span><span>Delivered</span></div>
   </div>`).join("")}</div>`;
@@ -526,17 +526,17 @@ function profileBody(){
       <div class="field"><label>Agent may add to basket</label><select><option>Yes, with explanations</option><option>Only suggest</option></select></div>
       <p class="tiny muted">The agent never completes a purchase whatever this is set to.</p>`;
     case "addresses": return `<h3 style="font-size:15px;margin-bottom:10px">Saved addresses</h3>
-      <div class="listrow"><div class="thumb" style="flex:0 0 40px;height:40px">${ui("truck",18,"#86838f")}</div>
+      <div class="listrow"><div class="thumb" style="flex:0 0 40px;height:40px">${ui("truck",18,"var(--ink-3)")}</div>
         <div style="flex:1 1 auto"><strong class="small">Home</strong><div class="tiny muted">12 Marina Road, Lagos</div></div>
         <span class="pill">Default</span></div>
-      <div class="listrow"><div class="thumb" style="flex:0 0 40px;height:40px">${ui("box",18,"#86838f")}</div>
+      <div class="listrow"><div class="thumb" style="flex:0 0 40px;height:40px">${ui("box",18,"var(--ink-3)")}</div>
         <div style="flex:1 1 auto"><strong class="small">Work</strong><div class="tiny muted">4 Admiralty Way, Lekki</div></div></div>
       <button class="sq" style="margin-top:12px">${ui("plus",15)} Add address</button>`;
     case "orders": return `<h3 style="font-size:15px;margin-bottom:10px">Orders</h3>
       <p class="small muted">${Shop.state.orders.length} order${Shop.state.orders.length===1?"":"s"} placed.</p>
       <a class="btn primary" href="#orders" style="margin-top:8px">View order history</a>`;
     case "payment": return `<h3 style="font-size:15px;margin-bottom:10px">Payment methods</h3>
-      <div class="listrow"><div class="thumb" style="flex:0 0 40px;height:40px">${ui("shield",18,"#86838f")}</div>
+      <div class="listrow"><div class="thumb" style="flex:0 0 40px;height:40px">${ui("shield",18,"var(--ink-3)")}</div>
         <div style="flex:1 1 auto"><strong class="small">Card ending 4242</strong><div class="tiny muted">Expires 04/29</div></div>
         <span class="pill">Default</span></div>
       <p class="tiny muted" style="margin-top:12px">Demo store. No real payment method is stored, and Tally never asks the agent for card details.</p>`;
@@ -560,7 +560,7 @@ function profileBody(){
 }
 
 /* -------------------------------------------------------------- the plan */
-const SPLIT = ["#b45309","#a06a3c","#b99a74","#cfbb9b","#e0d2ba","#efe6d4"];
+const SPLIT = ["var(--accent-2)","#a06a3c","#b99a74","#cfbb9b","#e0d2ba","#efe6d4"];
 
 function runPlan(text){
   const panel = $("#planOut"); if (!panel) return;
@@ -624,7 +624,7 @@ function runPlan(text){
 const PV = { id: null, from: null, busy: false };
 
 const SIZES  = { wear:["S","M","L","XL"], active:["One size"], study:["Standard"] };
-const COLOUR = ["#2c2a31","#cfc9bd","#8d9bb0","#b45309"];
+const COLOUR = ["#2c2a31","#cfc9bd","#8d9bb0","var(--accent-2)"];
 
 function heroRect(){
   const w = innerWidth, h = innerHeight;
@@ -648,7 +648,7 @@ function openProduct(id, fromEl){
   hero.alt = it.name;
   placeHero(PV.from || { left: innerWidth/2 - 40, top: innerHeight/2 - 40, width: 80, height: 80 });
 
-  $("#pvBg").style.background = "rgba(236,234,240,.3)";
+  $("#pvBg").style.background = "rgba(var(--veil-rgb),.3)";
   paintStage(it);
   renderPanel(it);
   renderThumbs(it);
@@ -672,7 +672,7 @@ function paintStage(it){
   $("#pvStage").style.background =
     `radial-gradient(closest-side, ${shot} 58%, ${shot}00 100%)`;
   $("#pvTint").style.background =
-    `radial-gradient(70% 70% at 42% 48%, ${it.tint || "#b45309"}3d, transparent 74%)`;
+    `radial-gradient(70% 70% at 42% 48%, ${it.tint || "var(--accent-2)"}3d, transparent 74%)`;
 }
 
 /** Keep the backdrop a little larger than the hero, so the feather lands on it. */
@@ -873,7 +873,7 @@ function openCard(id, fromEl){
 
   const ec = $("#ec");
   $("#ecTint").style.background =
-    `radial-gradient(58% 58% at 50% 42%, ${r.item.tint || "#b45309"}44, transparent 72%)`;
+    `radial-gradient(58% 58% at 50% 42%, ${r.item.tint || "var(--accent-2)"}44, transparent 72%)`;
   $("#ecCard").innerHTML = cardHTML(r);
   ec.classList.add("on"); ec.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
@@ -1101,6 +1101,37 @@ $("#navNotif").onclick   = () => location.hash = "#notifications";
 $("#navFav").onclick     = () => location.hash = "#favourites";
 $("#navCart").onclick    = () => location.hash = "#cart";
 $("#navProfile").onclick = () => location.hash = "#profile";
+
+/* ------------------------------------------------------------------- theme
+   The attribute is already set by the inline script in index.html before the
+   first paint; this only flips it and records the choice. Writing to storage
+   is what makes the choice stick, and it also means a visitor who has chosen
+   is no longer moved by their operating system changing. */
+const themeBtn = $("#navTheme");
+const syncTheme = () => {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  themeBtn.setAttribute("aria-pressed", String(dark));
+  themeBtn.title = dark ? "Switch to light" : "Switch to dark";
+  themeBtn.setAttribute("aria-label", themeBtn.title);
+};
+themeBtn.onclick = () => {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  if (dark) document.documentElement.removeAttribute("data-theme");
+  else      document.documentElement.setAttribute("data-theme", "dark");
+  try { localStorage.setItem("tally.theme", dark ? "light" : "dark"); } catch (e) {}
+  syncTheme();
+};
+syncTheme();
+
+/* Follow the operating system only while the visitor has made no choice. */
+try {
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => {
+    if (localStorage.getItem("tally.theme")) return;
+    if (e.matches) document.documentElement.setAttribute("data-theme", "dark");
+    else           document.documentElement.removeAttribute("data-theme");
+    syncTheme();
+  });
+} catch (e) {}
 $("#agentDrawer").addEventListener("click", e => { if (e.target.id === "agentDrawer") e.currentTarget.classList.remove("open"); });
 
 Shop.onChange(paintNav);
