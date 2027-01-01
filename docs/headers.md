@@ -54,3 +54,21 @@ sensibly name. A visitor using Ollama will need to serve their own copy.
 
 The rest is ordinary hardening: no framing, no form posts, no referrer, no
 geolocation, microphone, camera or payment.
+
+## The bridge must be framable
+
+`/bridge/(.*)` carries its own policy, identical to the one above except that it
+ends `frame-ancestors *` instead of `frame-ancestors 'none'`. It is listed last
+so that it replaces the general rule for that folder.
+
+This is not a relaxation made for convenience. A site that wants to call Tally
+loads `bridge/action-bridge.html` in a hidden frame before it runs the network;
+with `frame-ancestors 'none'` the browser refuses, the caller waits ten seconds,
+and the network never runs. The failure is silent from Tally's side, which is
+exactly the kind of thing that only shows up once another team tries.
+
+Framing the bridge exposes nothing. It shares three reads — `get_store_state`,
+`search_products` and `compare_value` — and all three return facts the public
+catalogue already shows. The basket and the checkout are not shared at all: a
+write is never given to `"*"`, and both stay on Tally's own page where the
+visitor confirms them.
