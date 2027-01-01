@@ -284,7 +284,10 @@ details.log ol{margin:0;padding:0 14px 12px 32px;font-family:var(--mono);font-si
 @media (max-width:860px){
   .pv-panel{left:0;right:0;top:auto;width:auto;height:52vh;border-left:0;border-top:1px solid var(--edge);
     border-radius:var(--r) var(--r) 0 0;transform:translateY(28px)}
-  .pv.in .pv-panel{transform:none}}
+  .pv.in .pv-panel{transform:none}
+  /* The thumbnails were anchored to the foot of the viewport, which the sheet
+     now covers: they rendered behind it and could not be reached at all. */
+  .pv-thumbs{bottom:calc(52vh + 14px);left:14px;right:14px;overflow-x:auto;padding-bottom:2px}}
 .pv-thumbs{position:absolute;z-index:4;left:24px;bottom:24px;display:flex;gap:9px;opacity:0;
   transition:opacity .4s ease .14s}
 .pv.in .pv-thumbs{opacity:1}
@@ -463,7 +466,7 @@ details.log ol{margin:0;padding:0 14px 12px 32px;font-family:var(--mono);font-si
   .agentpanel{padding:18px 16px}
   .agentpanel h1{font-size:23px}
   /* 62px held two lines. The example prompts run to three and were clipped. */
-  .askrow textarea{flex:1 1 100%;min-height:94px}
+  .askrow textarea{flex:1 1 100%;min-height:104px}
   .askrow .primary{flex:1 1 100%;padding:12px 20px!important}
 
   /* 186px gave one card per row at this width, which wastes the screen. */
