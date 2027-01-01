@@ -231,27 +231,69 @@ export function deleteList(id){ state.lists = state.lists.filter(l => l.id !== i
  * Not a bestseller list: these are the items that win on true cost against a
  * rival that looks cheaper, which is the only thing this shop claims to know.
  */
+/**
+ * What Tally puts forward, and why each card is allowed to exist.
+ *
+ * There is exactly one kind of claim worth making here: something that looks
+ * dearer is actually cheaper, and the shop can prove it. Two shapes of that:
+ *
+ *   hidden-extra  a rival has a lower ticket but cannot be used without
+ *                 something else, so it costs more to own
+ *   running-cost  a rival is cheaper to buy but far dearer to keep using
+ *
+ * Anything else is not a recommendation. The previous version fell back to
+ * "does the same job as X for Y less" whenever neither held, which compared a
+ * single mattress with a queen, a fixed dumbbell with an adjustable set, and a
+ * cartridge printer with an ink tank — and so recommended the very trap this
+ * shop exists to expose. That fallback is gone. Fewer cards, all of them true.
+ */
 export function recommendations(limit = 4){
   const needs = Store.catalog().needs || {};
   const out = [];
+
   for (const list of Object.values(needs)) {
     for (const n of list) {
       if (n.candidates.length < 2) continue;
-      const ranked = n.candidates.map(id => ({ id, it: Store.item(id), cost: Store.trueCost(id).total }))
-        .filter(r => r.it).sort((a,b) => a.cost - b.cost);
-      const best = ranked[0], worst = ranked[ranked.length - 1];
-      if (!best || !worst || worst.cost <= best.cost) continue;
-      const looksCheaper = ranked.find(r => r.id !== best.id && r.it.price < best.it.price);
-      const saving = worst.cost - best.cost;
-      out.push({
-        item: best.it, need: n.need, saving, rival: looksCheaper?.it || worst.it,
-        why: looksCheaper
-          ? `${looksCheaper.it.name} is listed at ${money(looksCheaper.it.price)} — ${money(best.it.price - looksCheaper.it.price)} less — but it needs ${(looksCheaper.it.requires||[]).map(r => Store.item(r)?.name).join(" and ") || "extras"} to work, so it ends up costing more. This one is ${money(saving)} cheaper in total.`
-          : `Does the same job as ${worst.it.name} for ${money(saving)} less, with everything it needs included.`
-      });
+      const rows = n.candidates.map(id => ({ id, it: Store.item(id), cost: Store.trueCost(id).total }))
+        .filter(r => r.it).sort((a, b) => a.cost - b.cost);
+      if (rows.length < 2) continue;
+      const best = rows[0];
+
+      // A rival that is cheaper on the ticket yet dearer once it can be used.
+      const looksCheaper = rows.find(r => r.id !== best.id && r.it.price < best.it.price);
+      if (looksCheaper) {
+        const extras = (looksCheaper.it.requires || []).map(r => Store.item(r)?.name).filter(Boolean);
+        out.push({
+          kind: "hidden-extra", item: best.it, need: n.need, rival: looksCheaper.it,
+          saving: looksCheaper.cost - best.cost,
+          why: `${looksCheaper.it.name} is listed at ${money(looksCheaper.it.price)}, ` +
+               `${money(best.it.price - looksCheaper.it.price)} less than this. But it needs ` +
+               `${extras.join(" and ") || "extras"} before it works, which brings it to ` +
+               `${money(looksCheaper.cost)} — ${money(looksCheaper.cost - best.cost)} more than this one.`
+        });
+        continue;
+      }
+
+      // A rival that is cheaper to buy but dearer to keep using.
+      for (const r of rows) {
+        if (r.id === best.id) continue;
+        const mine = Store.runningCost(r.id), theirs = Store.runningCost(best.id);
+        if (!mine || !theirs || mine.unit !== theirs.unit) continue;
+        // r is worth putting forward only if it is the cheaper one to run.
+        if (mine.total >= theirs.total) continue;
+        out.push({
+          kind: "running-cost", item: r.it, need: n.need, rival: best.it,
+          saving: theirs.total - mine.total, horizon: `${theirs.uses.toLocaleString()} ${theirs.unit}s`,
+          why: `${best.it.name} costs ${money(best.cost)} against ${money(r.cost)} for this, so it looks ` +
+               `like the cheaper buy. Over ${theirs.uses.toLocaleString()} ${theirs.unit}s it comes to ` +
+               `${money(theirs.total)}, because ${theirs.note}. This one stays at ${money(mine.total)}.`
+        });
+        break;
+      }
     }
   }
-  return out.sort((a,b) => b.saving - a.saving).slice(0, limit);
+  // Only what can be shown honestly — the row is not padded to fill it.
+  return out.sort((a, b) => b.saving - a.saving).slice(0, limit);
 }
 
 /** A stable shuffle for the discovery grid: random order, same within a session. */

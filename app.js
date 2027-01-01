@@ -157,7 +157,7 @@ views.home = () => {
     <h1 style="margin-top:10px">Tell me what you need and what you can spend.</h1>
     <p class="lede">I'll split the budget across what matters, fill the basket from this store, and show you every trade-off I made. You press the last button.</p>
     <div class="askrow">
-      <textarea id="askInput" rows="2" placeholder="I'm moving into a bare flat with a $1,000 budget. Prioritise essentials and spread it across categories."></textarea>
+      <textarea id="askInput" rows="2" placeholder="I'm moving into a bare flat with a $750 budget. Prioritise essentials and spread it across categories."></textarea>
       <button class="primary" id="askBtn" style="padding:0 24px">${ui("spark",17,"#fff")} Plan my basket</button>
     </div>
     <div class="chips" id="chips"></div>
@@ -195,12 +195,12 @@ function recCard(r){
       ${ui("heart",15, Shop.isFavourite(it.id) ? "#fff" : "#86838f")}</button>
     <div class="ph">${pic(it,52)}</div>
     <div>
-      <span class="pill" style="margin-bottom:7px">Good buy</span>
+      <span class="pill" style="margin-bottom:7px">${r.kind === "running-cost" ? "Cheaper to run" : "Cheaper to own"}</span>
       <div style="font-weight:600;font-size:15px;line-height:1.3;cursor:pointer" data-open="${it.id}">${esc(it.name)}</div>
       <div class="tiny muted" style="margin-top:2px">${esc(CAT[it.category])} · for ${esc(r.need)}</div>
     </div>
     <div class="row"><span class="num" style="font-size:18px;font-weight:650">${money(it.price)}</span>
-      <span class="pill ok">saves ${money(r.saving)}</span></div>
+      <span class="pill ok">saves ${money(r.saving)}${r.horizon ? ` over ${esc(r.horizon)}` : " all in"}</span></div>
     <div class="why">${esc(r.why)}</div>
     <div class="cardactions">
       <button data-add="${it.id}">Add to cart</button>

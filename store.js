@@ -48,6 +48,51 @@ export function trueCost(id, owned = new Set(), seen = new Set()) {
 }
 
 /** Cost per unit, where "unit" means whatever the item is actually sold by. */
+/**
+ * What an item costs to keep using, as distinct from what it costs to own.
+ *
+ * `trueCost` answers "what must I buy before this works at all" — the lid, the
+ * bulb, the blades. It deliberately says nothing about what gets consumed
+ * afterwards, and that gap is how a cheap printer beats an ink tank: $134
+ * against $197 to buy, and $989 against $197 once 4,000 pages are printed.
+ *
+ * Returns null unless the catalogue actually states a consumption rate, because
+ * a running cost that is guessed at is worse than none.
+ */
+export function runningCost(id, uses) {
+  const it = BY_ID[id];
+  if (!it) return null;
+  const a = it.attrs || {};
+
+  // A printer: pages per cartridge, against the cartridge it requires.
+  if (a.pages_per_cart > 0) {
+    const refill = (it.requires || []).map(r => BY_ID[r]).find(Boolean);
+    if (!refill) return null;
+    const pages = uses || 4000;
+    const refills = Math.max(0, Math.ceil(pages / a.pages_per_cart) - 1);
+    return {
+      unit: "page", uses: pages,
+      perUse: refill.price / a.pages_per_cart,
+      total: trueCost(id).total + refills * refill.price,
+      note: `${a.pages_per_cart.toLocaleString()} pages per ${refill.name.toLowerCase()}`
+    };
+  }
+
+  // Anything that names a part to be replaced on a schedule.
+  const part = (it.requires || []).map(r => BY_ID[r]).find(r => r?.attrs?.lasts_months > 0);
+  if (part) {
+    const months = uses || 24;
+    const extra = Math.max(0, Math.ceil(months / part.attrs.lasts_months) - 1);
+    return {
+      unit: "month", uses: months,
+      perUse: part.price / part.attrs.lasts_months,
+      total: trueCost(id).total + extra * part.price,
+      note: `${part.name.toLowerCase()} replaced every ${part.attrs.lasts_months} month${part.attrs.lasts_months === 1 ? "" : "s"}`
+    };
+  }
+  return null;
+}
+
 export function unitCost(it) {
   const a = it.attrs || {};
   if (a.pack_size   > 1) return { per: it.price / a.pack_size,   unit: "each" };
@@ -264,7 +309,17 @@ export function planBasket(request) {
     for (const n of needs) {
       const cmp = compareValue({ candidate_ids: n.candidates });
       if (!cmp.ok || !cmp.best) continue;
-      const pick = cmp.ranked[0];
+      // Start from the best thing that answers the need, not the cheapest.
+      // A shopper puts what they actually want in the trolley and cuts back at
+      // the till; starting at the bottom leaves nothing to trade down to, so
+      // the planner could only ever delete. `ranked` is sorted by true cost
+      // ascending, so the last row is the most complete option — a proxy for
+      // "best", and an honest one in this catalogue, where the dearer candidate
+      // is the larger or better-equipped one.
+      const pick = cmp.ranked[cmp.ranked.length - 1];
+      if (cmp.ranked.length > 1) {
+        log.push(`buyer: ${n.need} → starting with ${pick.id} (${money(pick.trueCost)}), the best of ${cmp.ranked.length}`);
+      }
       if (pick.trueCost > pick.price) {
         log.push(`buyer: ${pick.id} requires extras → true cost ${pick.trueCost.toLocaleString()}, not ${pick.price.toLocaleString()}`);
       }

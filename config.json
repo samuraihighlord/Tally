@@ -13,7 +13,7 @@
     "decimals": 2
   },
   "budget": {
-    "default": 1000,
+    "default": 750,
     "min": 50,
     "max": 20000,
     "allow_overspend": false,
@@ -27,10 +27,10 @@
     "lighting"
   ],
   "examples": [
-    "I'm moving into a bare flat with a $1,000 budget. Prioritise essentials and spread it across categories.",
-    "Home office setup, $700, I type all day",
-    "Kitting out a kitchen for $450",
-    "Starting to train at home, $300"
+    "I'm moving into a bare flat with a $750 budget. Prioritise essentials and spread it across categories.",
+    "Home office setup, $150, I type all day",
+    "Kitting out a kitchen for $325",
+    "Starting to train at home, $380"
   ],
   "inference": {
     "zero_key_mode": true,
@@ -57,27 +57,27 @@
       "decimals": 2
     },
     "EUR": {
-      "symbol": "€",
+      "symbol": "\u20ac",
       "rate": 0.92,
       "decimals": 2
     },
     "GBP": {
-      "symbol": "£",
+      "symbol": "\u00a3",
       "rate": 0.79,
       "decimals": 2
     },
     "NGN": {
-      "symbol": "₦",
+      "symbol": "\u20a6",
       "rate": 1500,
       "decimals": 0
     },
     "INR": {
-      "symbol": "₹",
+      "symbol": "\u20b9",
       "rate": 83,
       "decimals": 0
     },
     "JPY": {
-      "symbol": "¥",
+      "symbol": "\u00a5",
       "rate": 157,
       "decimals": 0
     },
