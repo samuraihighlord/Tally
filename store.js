@@ -22,7 +22,12 @@ export const catalog  = () => CATALOG;
 export const config   = () => CONFIG;
 export const item     = id => BY_ID[id];
 export const label    = c => (CATALOG.categories.find(x => x.id === c) || {}).label || c;
-export const money    = n => (CONFIG?.currency?.symbol || "₦") + n.toLocaleString("en-US");
+// Pad to the currency's own decimals, so a total reads $744.50 and not $744.5.
+export const money    = n => {
+  const c = CONFIG?.currency || {};
+  const d = c.decimals ?? 2;
+  return (c.symbol || "$") + n.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+};
 
 /* ---------------------------------------------------------------- true cost */
 
