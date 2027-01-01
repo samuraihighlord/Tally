@@ -443,6 +443,45 @@ details.log ol{margin:0;padding:0 14px 12px 32px;font-family:var(--mono);font-si
 .iconbtn .moon{display:none}
 [data-theme="dark"] .iconbtn .moon{display:block}
 [data-theme="dark"] .iconbtn .sun{display:none}
+
+/* ---------------------------------------------------------------------- phone
+   The layout already reflowed at this width — no horizontal scrolling — but the
+   header did not. A pill holding a search field and five round buttons has no
+   room left at 390px: the field collapsed to nothing and the icon row painted
+   over its own Search button. Search gets its own row here, which is the shape
+   every phone storefront ends up at for the same reason. */
+@media (max-width:720px){
+  .wrap{padding:0 14px}
+  header{padding:10px 0 8px}
+  .navbar{flex-wrap:wrap;gap:10px;border-radius:24px;padding:10px 12px}
+  .brand{flex:1 1 auto;padding-left:2px}
+  .brand .wm{font-size:20px}
+  .navicons{gap:2px}
+  .searchwrap{order:3;flex:1 0 100%}
+  .iconbtn{width:42px;height:42px}      /* a finger, not a cursor */
+
+  .agentpanel{padding:18px 16px}
+  .agentpanel h1{font-size:23px}
+  /* 62px held two lines. The example prompts run to three and were clipped. */
+  .askrow textarea{flex:1 1 100%;min-height:94px}
+  .askrow .primary{flex:1 1 100%;padding:12px 20px!important}
+
+  /* 186px gave one card per row at this width, which wastes the screen. */
+  .grid{grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:11px}
+  .recgrid{gap:12px}
+  .featstrip{grid-template-columns:1fr;gap:13px;padding:16px}
+  .sectionhead{gap:10px}
+
+  /* A side sheet with nothing beside it is just a screen. */
+  .drawer .sheet{width:100%;border-radius:0;padding:18px 16px}
+}
+/* Notched phones: keep content clear of the rounded corners in landscape. */
+@supports (padding:max(0px)){
+  @media (max-width:720px){
+    .wrap{padding-left:max(14px,env(safe-area-inset-left));
+          padding-right:max(14px,env(safe-area-inset-right))}
+  }
+}
 </style>
 <script>
 /* Theme is resolved before anything paints: a stored choice wins, otherwise the
